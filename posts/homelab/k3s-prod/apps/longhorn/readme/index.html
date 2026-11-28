@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-30T17:24:46+02:00">
-		<meta property="article:modified_time" content="2026-11-17T10:51:01+01:00">
+		<meta property="article:modified_time" content="2026-11-27T00:36:38+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Longhorn">
 		<meta property="article:tag" content="Storage">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-30T17:24:46\u002b02:00",
     "datePublished": "2025-09-30T17:24:46\u002b02:00",
     
-    "dateModified": "2026-11-17T10:51:01\u002b01:00",
+    "dateModified": "2026-11-27T00:36:38\u002b01:00",
     
     "keywords": ["kubernetes","longhorn","storage"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/longhorn/readme/",
-    "wordCount": "1846"
+    "wordCount": "2030"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-17T10:51:01&#43;01:00">Aktualisiert: 17 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1846 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-27T00:36:38&#43;01:00">Aktualisiert: 27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2030 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1157,6 +1157,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
       </ul>
     </li>
   </ul>
@@ -1191,6 +1192,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
       </ul>
     </li>
   </ul>
@@ -1532,6 +1534,18 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <li><strong>Traefik</strong>: Wird als Ingress-Controller für den externen Zugriff auf die UI benötigt.</li>
 <li><strong>cert-manager</strong>: Wird für die automatische Bereitstellung von TLS-Zertifikaten für die UI benötigt.</li>
 </ul>
+
+<h3 class="relative group">Keine Wiederholungen der Recurring Jobs
+    <div id="keine-wiederholungen-der-recurring-jobs" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#keine-wiederholungen-der-recurring-jobs" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Longhorn legt für jeden RecurringJob einen CronJob mit <code>backoffLimit: 3</code> und <code>restartPolicy: OnFailure</code> an; weder der RecurringJob noch ein Setting kann das ändern (Longhorn 1.13). Ein gescheiterter Lauf startete deshalb bis zu drei weitere vollständige Läufe. Sie scheiterten an den Sperren, die der abgebrochene Lauf im Backupstore noch hielt, und verdrängten mit <code>retain</code> ältere Backups: cdp am 13.11.2026 248 statt 82 Backups in einer Nacht, zyria am 24.11.2026 drei Fehlschläge nach einem k3s-Neustart (pyrox/k3s-prod#1398).</p>
+<p>Seit 27.11.2026 setzt die <code>MutatingAdmissionPolicy</code> in <code>job-no-retry.yaml</code> beim Anlegen jedes Jobs mit dem Label <code>recurring-job.longhorn.io</code> in <code>longhorn-system</code> <code>backoffLimit: 0</code>. CronJob und Longhorn bleiben unberührt. Ein Fehlschlag bleibt ein einzelner Lauf: <code>KubeJobFailed</code> meldet ihn im Morgenbericht, der nächste reguläre Lauf holt nach, <code>BackupJobOverdue</code> meldet ein dauerhaft fehlendes Backup. Eine Laufzeitgrenze gibt es bewusst nicht (Entscheidung 26.11.2026): <code>concurrencyPolicy: Forbid</code> verhindert gestapelte Läufe, und die Laufzeiten reichen von Minuten bis zehn Stunden (cdp <code>backup</code> bis 593 Minuten in den 30 Tagen davor). <code>failurePolicy: Ignore</code>: Kann die Policy nicht ausgewertet werden, entsteht der Job wie bisher, statt gar nicht. Geprüft von der Suite <code>longhorn-job-policy</code> gegen einen echten kube-apiserver.</p>
 
           
           

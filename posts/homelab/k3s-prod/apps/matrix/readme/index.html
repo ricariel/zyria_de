@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-27T00:16:57+01:00">
-		<meta property="article:modified_time" content="2026-11-27T00:16:57+01:00">
+		<meta property="article:published_time" content="2026-11-27T17:48:03+01:00">
+		<meta property="article:modified_time" content="2026-11-27T17:48:03+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-27T00:16:57\u002b01:00",
-    "datePublished": "2026-11-27T00:16:57\u002b01:00",
+    "dateCreated": "2026-11-27T17:48:03\u002b01:00",
+    "datePublished": "2026-11-27T17:48:03\u002b01:00",
     
-    "dateModified": "2026-11-27T00:16:57\u002b01:00",
+    "dateModified": "2026-11-27T17:48:03\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/",
-    "wordCount": "2240"
+    "wordCount": "3085"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T00:16:57&#43;01:00">27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2240 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-11-27T17:48:03&#43;01:00">27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3085 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1243,6 +1243,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#hookshot-als-feedleser">Hookshot als Feedleser</a></li>
+            <li><a href="#transformationsfunktionen-der-webhooks">Transformationsfunktionen der Webhooks</a></li>
             <li><a href="#von-hand-angelegte-secrets">Von Hand angelegte Secrets</a></li>
             <li><a href="#element-call">Element Call</a></li>
             <li><a href="#worker">Worker</a></li>
@@ -1275,6 +1276,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#hookshot-als-feedleser">Hookshot als Feedleser</a></li>
+            <li><a href="#transformationsfunktionen-der-webhooks">Transformationsfunktionen der Webhooks</a></li>
             <li><a href="#von-hand-angelegte-secrets">Von Hand angelegte Secrets</a></li>
             <li><a href="#element-call">Element Call</a></li>
             <li><a href="#worker">Worker</a></li>
@@ -1601,18 +1603,131 @@ selbst erledigt:</p>
 			</tr>
 			<tr>
 					<td>Speicher</td>
-					<td>Kein Volume. Das Chart legt ein PVC nur bei <code>enableEncryption: true</code> an</td>
+					<td>Ein PVC von 1 Gi für den Crypto-Store der Verschlüsselung, siehe unten</td>
+			</tr>
+			<tr>
+					<td>Verschlüsselung</td>
+					<td><code>enableEncryption: true</code>, weil hier jeder Raum verschlüsselt ist. Ohne das sieht die Brücke einen Befehl nur als <code>m.room.encrypted</code> und antwortet nicht; Senden in einen verschlüsselten Raum geht auch ohne</td>
 			</tr>
 	</tbody>
 </table>
+<p>Zur Verschlüsselung (end-to-bridge, MSC3202 und MSC4203) gehören drei Dinge, von denen das
+Chart zwei selbst erledigt: Es schaltet in Synapse <code>msc2409_to_device_messages_enabled</code>,
+<code>msc3202_device_masquerading</code> und <code>msc3202_transaction_extensions</code> ein, sobald Hookshot läuft,
+und die Appservice-Registrierung trägt <code>receive_ephemeral</code>. Valkey ist eingebunden, und ein
+<code>queue</code> konfiguriert das Chart bewusst nicht, denn der Worker-Betrieb verträgt sich nicht mit
+Verschlüsselung. Das Dritte ist der Crypto-Store auf dem PVC.</p>
+<p>Der Store trägt die Geräteschlüssel der Brücke, keine Historie, deshalb genügt 1 Gi. Er darf
+aber nicht verloren gehen oder verändert werden: Dann startet Hookshot womöglich nicht mehr
+oder entschlüsselt keine Befehle, und es bleibt nur ein Reset (<code>pnpm start:resetcrypto</code>),
+nach dem alle Clients ein neues, unverifiziertes Brückengerät sehen. Das Volume liegt auf
+Longhorn in der Sicherungsgruppe <code>default</code> und trägt <code>resourcePolicy: keep</code>. Upstream nennt
+die Unterstützung stabil, die zugrundeliegenden Spezifikationsänderungen aber noch nicht.</p>
+<p>Geprüft wird am gerenderten Manifest, dass eingeschaltete Verschlüsselung die drei MSCs in
+Synapse und ein echtes Volume am Pfad des Stores vorfindet; ein <code>emptyDir</code> dort wird
+abgelehnt (<code>tests/charts/check_matrix_switches.py</code>).</p>
 <p>Einen Feed abonniert man aus dem Raum heraus: den Bot <code>@hookshot</code> einladen, ihm die Rechte
 eines Moderators geben und <code>!hookshot feed &lt;URL&gt;</code> schreiben. <code>!hookshot feed list</code> zeigt die
-Abos des Raums. Beim Einrichten erscheint zusätzlich ein Widget im Raum
-(<code>roomSetupWidget.addOnInvite</code> aus den Chart-Vorgaben).</p>
-<p>Bewusst aus bleiben die generischen Webhooks. Sie würden auf dem öffentlichen Namen von
-Synapse einen Endpunkt öffnen, dessen einziger Schutz das Geheimnis in der URL ist;
-nachrüsten wäre <code>generic: {enabled: true}</code> im selben Block. Die Rechte aus den Chart-Vorgaben
-erlauben jedem Konto dieses Servers, Verbindungen zu verwalten.</p>
+Abos des Raums.</p>
+<p>Beim Einladen legt Hookshot zusätzlich ein Konfigurations-Widget in den Raum
+(<code>roomSetupWidget.addOnInvite</code> aus den Chart-Vorgaben) und schreibt „Please open the Hookshot
+Configuration widget to set up integrations&quot;. <strong>Dieses Widget lässt sich hier nicht öffnen</strong>,
+und das ist keine Fehlkonfiguration von Hookshot: Die Middleware <code>default-headers</code> hängt an
+den Entrypoints und setzt auf jeder Route <code>X-Frame-Options: SAMEORIGIN</code>
+(<code>apps/traefik/traefik-middlewares.yaml</code>). Das Widget liegt unter
+<code>matrix.&lt;matrix-domain&gt;/_matrix/hookshot/widgetapi/v1/static/</code> und soll in Element Web unter
+<code>chat.&lt;matrix-domain&gt;</code> eingebettet werden, also in einer anderen Origin; der Browser lehnt
+das ab. Geprüft am 27.11.2026: Der Pfad antwortet von außen mit HTTP 200 und genau diesem
+Header, die CSP des Entrypoints ist dort durch <code>remove-csp</code> schon geleert, nur
+<code>X-Frame-Options</code> ist ein eigener Header und bleibt.</p>
+<p>Alles, was das Widget könnte, geht über die Textbefehle des Bots, deshalb bleibt es dabei.
+Soll das Widget nutzbar werden, bräuchte der Pfad <code>/_matrix/hookshot/widgetapi</code> eine eigene
+Middleware, die <code>X-Frame-Options</code> entfernt und stattdessen ein passendes <code>frame-ancestors</code>
+setzt; das lockert einen öffentlich erreichbaren Pfad und ist deshalb nicht geschehen.</p>
+<p>Die eingehenden Webhooks (<code>generic</code>) sind seit dem 27.11.2026 ebenfalls an, für die
+Rollout-Meldungen von Keel (siehe <code>apps/keel/README.md</code>). Dazu drei Punkte:</p>
+<ul>
+<li>Der Endpunkt liegt auf dem öffentlichen Namen von Synapse, und sein einziger Schutz ist das
+Geheimnis in der URL. Die URL gibt der Bot einmal je Verbindung im Raum aus; sie gehört
+behandelt wie ein Kennwort. Nichts außer Keel nutzt sie derzeit.</li>
+<li><code>enableHttpGet</code> bleibt aus. Der Upstream hat diesen Standard umgedreht, weil eine
+URL-Vorschau in einem Client oder Server den Hook sonst versehentlich auslösen kann.</li>
+<li><code>allowJsTransformationFunctions</code> ist an, weil Keels Nutzlast den Text unter <code>message</code> führt
+und nicht unter <code>text</code>. Ohne Transformationsfunktion landet das rohe JSON im Raum. Die
+Funktion steht im Zustandsereignis der Verbindung
+(<code>uk.half-shot.matrix-hookshot.generic.hook</code>, Schlüssel <code>transformationFunction</code>) und wird
+im Client bearbeitet, nicht hier; Hookshot führt sie in einer eigenen JS-Umgebung mit zwei
+Sekunden Zeitlimit aus.</li>
+</ul>
+<p>Die Rechte aus den Chart-Vorgaben erlauben jedem Konto dieses Servers, Verbindungen zu
+verwalten. Geprüft wird am gerenderten Manifest, dass eingeschaltete Webhooks nicht ohne den
+Pfad <code>/_matrix/hookshot</code> am Ingress stehen (<code>tests/charts/check_matrix_switches.py</code>), denn
+sonst gibt Hookshot URLs aus, die 404 antworten.</p>
+
+<h4 class="relative group">Transformationsfunktionen der Webhooks
+    <div id="transformationsfunktionen-der-webhooks" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#transformationsfunktionen-der-webhooks" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Eine Hookshot-Verbindung besteht aus einem Zustandsereignis im Raum
+(<code>uk.half-shot.matrix-hookshot.generic.hook</code>, <code>state_key</code> ist der Name der
+Verbindung) und der geheimen <code>hookId</code> im Account-Data des Bots. Beides ist
+Zustand im Homeserver, nicht im Repository; angelegt wird eine Verbindung aus
+dem Raum heraus mit <code>!hookshot webhook &lt;name&gt;</code>, und die URL schickt der Bot in
+den Administrationsraum, einen Direktchat mit <code>@hookshot</code>.</p>
+<p>Versioniert liegen hier nur die Transformationsfunktionen, denn sie sind Code
+und niemand soll sie aus einem Matrix-Ereignis rekonstruieren müssen:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Datei</th>
+					<th>Verbindung</th>
+					<th>Wofür</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>hookshot-transformations/keel.js</code></td>
+					<td><code>keel</code></td>
+					<td>Rollout-Meldungen von Keel, siehe <code>apps/keel/README.md</code></td>
+			</tr>
+			<tr>
+					<td><code>hookshot-transformations/forgejo.js</code></td>
+					<td><code>forgejo</code></td>
+					<td>Ereignisse der Forgejo-Instanz, siehe <code>apps/forgejo/README.md</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Sie werden von Hand in das Zustandsereignis der Verbindung geschrieben, in den
+Schlüssel <code>transformationFunction</code>. Dafür genügt das Appservice-Token aus dem
+Secret <code>matrix-generated</code> (Schlüssel <code>HOOKSHOT_REGISTRATION</code>, Feld <code>as_token</code>):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nv">AS</span><span class="o">=</span><span class="k">$(</span>kubectl -n matrix get secret matrix-generated <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  -o <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.data.HOOKSHOT_REGISTRATION}&#39;</span> <span class="p">|</span> base64 -d <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="p">|</span> python3 -c <span class="s1">&#39;import yaml,sys; print(yaml.safe_load(sys.stdin)[&#34;as_token&#34;])&#39;</span><span class="k">)</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">python3 - <span class="s2">&#34;</span><span class="nv">$AS</span><span class="s2">&#34;</span> <span class="s">&lt;&lt;&#39;PYEOF&#39;
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="s">import json, sys, urllib.request
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s">token, name = sys.argv[1], &#34;forgejo&#34;
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s">fn = open(f&#34;apps/matrix/hookshot-transformations/{name}.js&#34;).read()
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s">room = &#34;%21DIE_RAUM_ID&#34;   # ! als %21
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s">url = (&#34;https://matrix.kirchner.social/_matrix/client/v3/rooms/&#34;
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s">       f&#34;{room}/state/uk.half-shot.matrix-hookshot.generic.hook/{name}&#34;
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s">       &#34;?user_id=%40hookshot%3Amatrix.kirchner.social&#34;)
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s">req = urllib.request.Request(
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s">    url, data=json.dumps({&#34;name&#34;: name, &#34;transformationFunction&#34;: fn}).encode(),
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s">    headers={&#34;Authorization&#34;: f&#34;Bearer {token}&#34;,
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s">             &#34;Content-Type&#34;: &#34;application/json&#34;}, method=&#34;PUT&#34;)
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="s">with urllib.request.urlopen(req, timeout=20) as r:
+</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="s">    print(&#34;HTTP&#34;, r.status)
+</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="s">PYEOF</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="nb">unset</span> AS</span></span></code></pre></div></div>
+<p>Ohne Funktion schreibt Hookshot die rohe Nutzlast in den Raum, denn es rendert
+von sich aus nur einen Schlüssel <code>text</code>. Geändert wird eine Funktion in der
+Datei hier und danach erneut gesetzt; der Raum ist die einzige laufende
+Fassung, ein Abgleich lohnt also bei Änderungen.</p>
 
 <h4 class="relative group">Von Hand angelegte Secrets
     <div id="von-hand-angelegte-secrets" class="anchor"></div>
@@ -1690,22 +1805,32 @@ landet (das Kennwort ist dasselbe, das <code>matrix-smtp-config</code> trägt, a
 <p>Die Medien der SFU brauchen zwei öffentliche Ports und gehen nicht über Traefik. Beide
 Dienste hängen deshalb als <code>LoadBalancer</code> an der gemeinsamen Dienstadresse, die das Gateway
 schon nach außen führt; dort kommen nur die zwei Weiterleitungen dazu, TCP 32401 und UDP
-32402, je IPv4 und IPv6. Von außen sind die Medien noch nicht erreichbar, und die Ports sind
-nicht der Grund: Das Gateway protokolliert die Weiterleitung und erlaubt das Paket, über IPv4
-nach dem DNAT und über IPv6 ohne, aber auf dem Node, der die Adresse ankündigt, kommt nichts
-an, während Pakete an einen anderen Dienst auf derselben Adresse dort ankommen und beantwortet
-werden. Aus dem LAN antworten beide Ports. Die Ursache liegt im Gateway und ist offen
-(gemessen am 26. und 27.11.2026). Die Ports sind bei der Suche von den Chart-Standards 30001
-und 30002 weggezogen und bleiben im NodePort-Bereich, weil das Chart <code>nodePort</code> aus <code>port</code>
-ableitet. Die Adressteilung verlangt MetalLB ausdrücklich
+32402, je IPv4 und IPv6. Dazu müssen beide Ports auch auf dem Hypervisor in der
+Sicherheitsgruppe der k3s-Gäste stehen (Inventar, <code>group_vars/proxmox/pve_firewall.yml</code>):
+Die Weiterleitung am Gateway allein genügt nicht. Fehlt der Eintrag, schreibt das Gateway das
+Ziel um, erlaubt das Paket und protokolliert beides, und die Gast-Firewall verwirft es danach
+außerhalb der VM, wo kein Mitschnitt in der VM es sehen kann. Aus dem LAN antworten die Ports
+trotzdem, weil dort die Sammelregel greift; ein Test aus dem eigenen Netz beweist also nichts.
+Die Ports sind bei der Fehlersuche von den Chart-Standards 30001 und 30002 weggezogen und
+bleiben dort, weil ein Rückzug die Gast-Firewall erneut ändern müsste; sie bleiben im
+NodePort-Bereich, weil das Chart <code>nodePort</code> aus <code>port</code> ableitet. Die Adressteilung verlangt MetalLB ausdrücklich
 (<code>metallb.io/allow-shared-ip: services-ip</code>), sonst bleibt der zweite Dienst dauerhaft
 <code>pending</code>.</p>
 <p><code>port</code> und <code>targetPort</code> sind absichtlich gleich: LiveKit kündigt den Port an, auf dem es
 lauscht, als den Port, den Clients nehmen sollen. Eine Abbildung würde Clients an einen Port
-schicken, auf dem niemand antwortet. Die öffentliche Adresse ermittelt LiveKit per STUN
-(<code>useStunToDiscoverPublicIP</code>).</p>
+schicken, auf dem niemand antwortet.</p>
+<p>Die angekündigten Adressen stehen fest in <code>manualIP</code>, eine je Familie, durch Komma getrennt;
+LiveKit zerlegt den Wert selbst und ordnet die Familien zu. Die IPv4 ist die öffentliche
+Adresse der Leitung, die das Gateway auf die Dienstadresse weiterleitet, die IPv6 ist die
+Dienstadresse selbst, weil IPv6 ohne Übersetzung durchgeht. Die Ermittlung per STUN ist
+dafür abgeschaltet (<code>useStunToDiscoverPublicIP: false</code>), denn LiveKit lässt STUN über eine
+feste Adresse gewinnen und STUN liefert nur die IPv4. Ohne die IPv6 bekommt ein Client in
+einem Netz ohne IPv4 nur einen Kandidaten, den er nicht erreichen kann; eine rohe
+IPv4-Adresse hilft hinter NAT64 nicht. Preis dieser Festlegung: Ändert sich die öffentliche
+IPv4 der Leitung, muss sie hier mitgezogen werden, wie bei den A-Einträgen aller Apps.</p>
 <p>Geprüft wird das am gerenderten Manifest durch <code>tests/charts/check_matrix_rtc.py</code>: Typ,
-Adresse, Adressteilung, Vollständigkeit beider Dienste und die unveränderten Ports.</p>
+Adresse, Adressteilung, Vollständigkeit beider Dienste, die unveränderten Ports sowie je eine
+angekündigte Adresse pro Familie bei abgeschalteter STUN-Ermittlung.</p>
 <p>Zwei Einstellungen, die der Autorisierungsdienst 0.10.0 mitbringt und das Chart nicht
 schreibt, stehen als <code>matrixRTC.extraEnv</code>:</p>
 <table>

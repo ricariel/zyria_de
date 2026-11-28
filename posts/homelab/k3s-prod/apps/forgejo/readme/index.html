@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T11:57:17+02:00">
-		<meta property="article:modified_time" content="2026-11-27T00:22:24+01:00">
+		<meta property="article:modified_time" content="2026-11-27T17:55:54+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Forgejo">
 		<meta property="article:tag" content="Git">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T11:57:17\u002b02:00",
     "datePublished": "2025-10-17T11:57:17\u002b02:00",
     
-    "dateModified": "2026-11-27T00:22:24\u002b01:00",
+    "dateModified": "2026-11-27T17:55:54\u002b01:00",
     
     "keywords": ["kubernetes","forgejo","git"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/forgejo/readme/",
-    "wordCount": "1473"
+    "wordCount": "1688"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-27T00:22:24&#43;01:00">Aktualisiert: 27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1473 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-27T17:55:54&#43;01:00">Aktualisiert: 27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1688 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1572,55 +1572,75 @@ Datei.</p>
     </span>
     
 </h3>
-<p>Forgejo bringt einen eigenen Webhook-Typ <code>matrix</code> mit
-(<code>services/webhook/matrix.go</code>), und <code>[webhook] ALLOWED_HOST_LIST</code> steht auf
-<code>external,private</code>, lässt also Ziele im Internet und im LAN zu. Damit landen
-fehlgeschlagene Actions-Läufe, neue Pull Requests und Releases in einem
-Matrix-Raum, statt nur als Mail.</p>
-<p>Der Webhook ist Zustand in der Forgejo-Datenbank, nicht im Repository: Die
-API-Definition dieser Instanz führt im Feld <code>CreateHookOption.type</code> kein
-<code>matrix</code>, sodass der Webhook über die Oberfläche angelegt wird. Deshalb als
-Standard-Webhook im Administrationsbereich (Einstellungen, Webhooks), der für
-alle Repositories gilt, statt je Repository einen eigenen.</p>
+<p>Seit dem 27.11.2026 melden Pull Requests, Releases und fehlgeschlagene
+Actions-Läufe in einen Matrix-Raum. Der Weg führt nicht über Forgejos eigenen
+Matrix-Webhook, sondern über einen eingehenden Webhook von Hookshot
+(<code>apps/matrix</code>, Abschnitt Hookshot):</p>
 <table>
 	<thead>
 			<tr>
-					<th>Feld</th>
-					<th>Wert</th>
+					<th></th>
+					<th>Hookshot, hier im Einsatz</th>
+					<th>Forgejos Matrix-Webhook</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Homeserver-URL</td>
-					<td>der Homeserver des Bot-Kontos</td>
+					<td>Verschlüsselung</td>
+					<td>ja, Hookshot sendet selbst in den verschlüsselten Raum</td>
+					<td>nein, die Nachrichten liegen unverschlüsselt im Raum</td>
 			</tr>
 			<tr>
-					<td>Raum-ID</td>
-					<td>die interne ID des Ziel-Raums (<code>!abc:server</code>), nicht der Alias</td>
+					<td>Zugangsdaten</td>
+					<td>keine, das Geheimnis ist die Webhook-URL</td>
+					<td>ein Matrix-Bot-Konto mit Access-Token</td>
 			</tr>
 			<tr>
-					<td>Access-Token</td>
-					<td>Token des Bot-Kontos, siehe unten</td>
+					<td>Anlegen</td>
+					<td>über die API, Typ <code>forgejo</code> steht in der Enum</td>
+					<td>nur über die Oberfläche, die API-Enum führt <code>matrix</code> nicht</td>
 			</tr>
 			<tr>
-					<td>Nachrichtentyp</td>
-					<td><code>m.notice</code>, damit Clients die Nachricht nicht als Anrede behandeln</td>
-			</tr>
-			<tr>
-					<td>Ereignisse</td>
-					<td>mindestens Actions-Läufe, Pull Requests und Releases; Pushes nur, wenn der Raum sie tragen soll</td>
+					<td>Format</td>
+					<td>eigene Transformationsfunktion, hier gepflegt</td>
+					<td>16 Ereignistypen fertig formatiert, mit Links</td>
 			</tr>
 	</tbody>
 </table>
-<p>Das Token stellt der Homeserver aus. Läuft dort der Matrix Authentication
-Service, erzeugt ein Admin ein nicht ablaufendes Kompatibilitätstoken:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl <span class="nb">exec</span> -n matrix deploy/matrix-matrix-authentication-service -- <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  mas-cli manage issue-compatibility-token &lt;bot-konto&gt;</span></span></code></pre></div></div>
-<p>Das Bot-Konto muss Mitglied des Raums sein; anders als der Shoutrrr-Sender von
-Keel nimmt Forgejo keine Einladung selbst an. Fällt die Verfallsfrist für
-untätige Sitzungen auf das Token (180 Tage, siehe <code>apps/matrix/README.md</code>),
-muss ein neues her; bei einem Repository mit Actions-Läufen tritt das
-praktisch nicht ein.</p>
+<p>Der Vergleich beider Formate an echten Ereignissen steht noch aus; der
+zweite Weg bleibt deshalb dokumentiert.</p>
+<p>Der Webhook hängt am Benutzerkonto (<code>/user/hooks</code>, ID 261) und gilt damit für
+alle Repositories dieses Kontos. Angelegt wurden die Ereignisse
+<code>workflow_run_failure</code>, <code>pull_request</code> und <code>release</code>. Forgejo fächert
+<code>pull_request</code> dabei serverseitig auf zwölf Ereignisse auf, darunter jeden
+Kommentar, jedes Label und jeden Push auf den Branch
+(<code>pull_request_sync</code>). Gefiltert wird deshalb in der Transformationsfunktion
+(<code>apps/matrix/hookshot-transformations/forgejo.js</code>): Gemeldet werden nur
+<code>opened</code>, <code>reopened</code> und <code>closed</code>, und ein erfolgreicher Actions-Lauf bleibt
+ebenfalls stumm. Am laufenden Webhook geprüft: Ein <code>synchronized</code> erzeugt
+keine Nachricht, ein <code>opened</code> schon.</p>
+<p>Jede Meldung trägt einen Link auf das Objekt, um das es geht: den Pull
+Request, das Release, den Actions-Lauf, das Issue oder bei einem Push den
+Vergleich der Commits. Verlinkt wird bewusst nur dieses eine Ziel und nicht
+zusätzlich der Repository-Name, damit ein Klick dorthin führt, wo man hinwill.
+Die URLs stehen als <code>html_url</code> in der Nutzlast, beim Push als <code>compare_url</code>;
+fehlt eine, bleibt der Text ohne Link stehen. Dazu setzt die Funktion
+<code>hints.showUrlPreviews: false</code>: Die Instanz gibt ohne Anmeldung nichts her,
+eine Vorschau wäre also ein leerer Kasten unter jeder Meldung, und Synapse hat
+<code>url_preview_enabled</code> an.</p>
+<p>Die Funktion erkennt den Ereignistyp an Schlüsseln der Nutzlast, weil Hookshot
+ihr den Kopf <code>X-Forgejo-Event</code> nicht übergibt: <code>commits</code> und <code>pusher</code> heißt
+Push, <code>pull_request</code> ein Pull Request, <code>release</code> ein Release, <code>run</code> ein
+Actions-Lauf, <code>issue</code> ein Issue, <code>ref_type</code> das Anlegen oder Löschen einer
+Referenz. Das Repository selbst steht bei <code>create</code> und <code>delete</code> unter <code>repo</code>, bei den übrigen Ereignissen unter <code>repository</code>; die Funktion liest beide Felder. Ein Ereignis, das keiner dieser Fälle trifft, erscheint als knappe
+Zeile mit den Feldnamen, damit es auffällt und die Funktion nachgezogen werden
+kann.</p>
+<p>Für Forgejos eigenen Weg bräuchte es ein Bot-Konto mit Token, etwa über
+<code>mas-cli manage issue-compatibility-token &lt;konto&gt;</code> bei einem Homeserver mit
+Matrix Authentication Service, und das Konto müsste dem Raum selbst beitreten,
+weil Forgejo keine Einladung annimmt. Angelegt würde der Webhook mit Typ
+<code>matrix</code>, Homeserver-URL, Raum-ID und Nachrichtentyp (<code>1</code> ist <code>m.notice</code>,
+<code>2</code> ist <code>m.text</code>).</p>
 
 <h3 class="relative group">Bewusst nicht aktivierte Funktionen
     <div id="bewusst-nicht-aktivierte-funktionen" class="anchor"></div>
