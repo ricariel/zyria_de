@@ -3,6 +3,29 @@
 All notable changes to this repository.
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org) via [git-cliff](https://git-cliff.org).
 
+## [2026.48] - 2026-11-30 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.47...2026.48))
+
+### ⬆️ Dependencies
+
+- **deps**: Lock file maintenance
+- **deps**: Update pre-commit hook pyrox/pre-commit-hooks ( v1.1.3 → v1.2.0 )
+- **deps**: Update pre-commit hook igorshubovych/markdownlint-cli ( v0.50.0 → v0.50.1 )
+- **deps**: Lock file maintenance
+
+### 🔧 CI/Build
+
+- **workflows**: Gate renovate branches and cache the test deps ([20b03f2](https://git.zyria.de/pyrox/zyria_de/commit/20b03f2e3f1f47572591783e56e4087425bdaf8a))
+
+### 🧹 Miscellaneous
+
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+
 ## [2026.47] - 2026-11-23 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.46...2026.47))
 
 ### ⬆️ Dependencies
