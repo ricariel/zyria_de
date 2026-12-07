@@ -3,6 +3,22 @@
 All notable changes to this repository.
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org) via [git-cliff](https://git-cliff.org).
 
+## [2026.49] - 2026-12-07 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.48...2026.49))
+
+### ⬆️ Dependencies
+
+- **deps**: Lock file maintenance
+- **deps**: Update dependency autoprefixer ( 10.7.0 → 10.7.1 )
+
+### 🧹 Miscellaneous
+
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+
 ## [2026.48] - 2026-11-30 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.47...2026.48))
 
 ### ⬆️ Dependencies
