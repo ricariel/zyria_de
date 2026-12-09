@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Update the Hugo modules
-        uses: https://git.zyria.de/pyrox/actions/hugo-mod-update@v1
+        uses: https://git.zyria.de/pyrox/actions/hugo-mod-update@v2
         with:
           # Not the built-in token: the action writes a .netrc and sets
           # GOPRIVATE to fetch Hugo modules. If a module lives in a private

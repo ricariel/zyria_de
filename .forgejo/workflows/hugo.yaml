@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: https://git.zyria.de/pyrox/actions/hugo@v1
+      - uses: https://git.zyria.de/pyrox/actions/hugo@v2
         with:
           # Access to this repository: the built-in token of the run. It has
           # to be maintained nowhere and is valid for exactly the

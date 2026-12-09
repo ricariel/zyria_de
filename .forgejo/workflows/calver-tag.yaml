@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Create the CalVer tag
-        uses: https://git.zyria.de/pyrox/actions/calver-tag@v1
+        uses: https://git.zyria.de/pyrox/actions/calver-tag@v2
         with:
           token: ${{ secrets.token || secrets.GITHUB_TOKEN }}
           branch: ${{ inputs.branch }}
