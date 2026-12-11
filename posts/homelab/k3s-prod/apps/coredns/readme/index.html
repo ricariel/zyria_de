@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-08-18T14:52:07+02:00">
-		<meta property="article:modified_time" content="2026-11-25T23:22:15+01:00">
+		<meta property="article:modified_time" content="2026-12-09T12:43:04+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Coredns">
 		<meta property="article:tag" content="Dns">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-08-18T14:52:07\u002b02:00",
     "datePublished": "2025-08-18T14:52:07\u002b02:00",
     
-    "dateModified": "2026-11-25T23:22:15\u002b01:00",
+    "dateModified": "2026-12-09T12:43:04\u002b01:00",
     
     "keywords": ["kubernetes","coredns","dns"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/coredns/readme/",
-    "wordCount": "707"
+    "wordCount": "765"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-25T23:22:15&#43;01:00">Aktualisiert: 25 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>707 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T12:43:04&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>765 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1147,6 +1147,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#split-dns-für-die-eigenen-öffentlichen-namen">Split-DNS für die eigenen öffentlichen Namen</a></li>
+            <li><a href="#domänencontroller-in-der-ad-zone">Domänencontroller in der AD-Zone</a></li>
           </ul>
         </li>
         <li><a href="#installation">Installation</a></li>
@@ -1175,6 +1176,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#split-dns-für-die-eigenen-öffentlichen-namen">Split-DNS für die eigenen öffentlichen Namen</a></li>
+            <li><a href="#domänencontroller-in-der-ad-zone">Domänencontroller in der AD-Zone</a></li>
           </ul>
         </li>
         <li><a href="#installation">Installation</a></li>
@@ -1403,8 +1405,8 @@ Median 90,15 ms statt 6,26 ms, beim Verbindungsaufbau unter Last p99
 jeden A-Record mit einer öffentlichen Adresse aus <code>apps/*/dns-records.yaml</code>
 und leitet die interne IPv4 aus dem AAAA desselben Namens ab. Nach einer
 Änderung an einer <code>dns-records.yaml</code> den Generator mit <code>--write</code> laufen
-lassen; der Pre-commit-Hook <code>split-dns-region</code> und die Suite <code>split-dns</code>
-halten Datei und Records zusammen.</li>
+lassen; der Pre-commit-Hook <code>split-dns-region</code> hält Datei und Records
+zusammen.</li>
 <li>Die Einträge stehen <strong>inline im vorhandenen <code>hosts</code>-Plugin</strong>. Ein zweites
 <code>hosts</code> im selben Serverblock lässt CoreDNS nicht mehr starten
 (<code>plugin.ErrOnce</code> in <code>hostsParse</code>), und das Cluster wäre ohne DNS.</li>
@@ -1425,6 +1427,22 @@ dortigen <code>apps/coredns</code>.</li>
 Cluster, die nach dieser Umlenkung den internen Weg misst, sondern bei
 HetrixTools (Liste in <code>ansible-inventory</code>, Playbook in <code>ansible-main</code>).</li>
 </ul>
+
+<h4 class="relative group">Domänencontroller in der AD-Zone
+    <div id="domänencontroller-in-der-ad-zone" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#dom%c3%a4nencontroller-in-der-ad-zone" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Im Serverblock der AD-Zone nennt ein eigenes <code>hosts</code>-Plugin <code>dc1.ad.zyria.de</code>
+und <code>dc2.ad.zyria.de</code> mit den ClusterIPs aus <a href="../samba-ad/" ><code>apps/samba-ad</code></a>.
+Das AD-DNS führt für sie die macvlan-Adresse, die der Knoten eines DCs und
+dessen Pods nicht erreichen. Die DCs haben kein IPv6, die AAAA-Frage endet
+deshalb zu Recht mit NODATA. Alles andere der Zone, auch die SRV-Einträge,
+geht weiter an <code>apps/nameserver</code>.</p>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>

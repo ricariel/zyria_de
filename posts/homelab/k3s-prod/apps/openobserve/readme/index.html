@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-06T15:13:27+01:00">
-		<meta property="article:modified_time" content="2026-11-06T15:13:27+01:00">
+		<meta property="article:published_time" content="2026-12-07T08:08:36+01:00">
+		<meta property="article:modified_time" content="2026-12-07T08:08:36+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-06T15:13:27\u002b01:00",
-    "datePublished": "2026-11-06T15:13:27\u002b01:00",
+    "dateCreated": "2026-12-07T08:08:36\u002b01:00",
+    "datePublished": "2026-12-07T08:08:36\u002b01:00",
     
-    "dateModified": "2026-11-06T15:13:27\u002b01:00",
+    "dateModified": "2026-12-07T08:08:36\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/",
-    "wordCount": "2329"
+    "wordCount": "3150"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-06T15:13:27&#43;01:00">6 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2329 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T08:08:36&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3150 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1241,7 +1241,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#funktion">Funktion</a></li>
         <li><a href="#speicher">Speicher</a></li>
         <li><a href="#zugang">Zugang</a></li>
-        <li><a href="#lizenz-und-datenabfluss">Lizenz und Datenabfluss</a></li>
+        <li><a href="#lizenz-und-datenabfluss">Lizenz und Datenabfluss</a>
+          <ul>
+            <li><a href="#kaltstart-von-o2ai">Kaltstart von o2ai</a></li>
+          </ul>
+        </li>
         <li><a href="#secrets">Secrets</a></li>
         <li><a href="#logs-durchsuchen">Logs durchsuchen</a></li>
         <li><a href="#logs-für-ein-crowdsec-replay-exportieren">Logs für ein CrowdSec-Replay exportieren</a></li>
@@ -1269,7 +1273,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#funktion">Funktion</a></li>
         <li><a href="#speicher">Speicher</a></li>
         <li><a href="#zugang">Zugang</a></li>
-        <li><a href="#lizenz-und-datenabfluss">Lizenz und Datenabfluss</a></li>
+        <li><a href="#lizenz-und-datenabfluss">Lizenz und Datenabfluss</a>
+          <ul>
+            <li><a href="#kaltstart-von-o2ai">Kaltstart von o2ai</a></li>
+          </ul>
+        </li>
         <li><a href="#secrets">Secrets</a></li>
         <li><a href="#logs-durchsuchen">Logs durchsuchen</a></li>
         <li><a href="#logs-für-ein-crowdsec-replay-exportieren">Logs für ein CrowdSec-Replay exportieren</a></li>
@@ -1631,6 +1639,110 @@ bubblewrap-Sandbox, die <code>mount</code> braucht; das AppArmor-Profil von cont
 verbietet das, deshalb läuft der o2ai-Container mit
 <code>appArmorProfile: Unconfined</code> (Patch in <code>kustomization.yaml</code>). Die anderen
 Container behalten das Profil.</p>
+
+<h4 class="relative group">Kaltstart von o2ai
+    <div id="kaltstart-von-o2ai" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#kaltstart-von-o2ai" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>o2ai verweigert den Dienst, bis beide Bash-Wächter des Images sich melden,
+denn seine <code>opencode.json</code> erlaubt jedes Bash-Kommando, und ein nicht
+geladener Wächter würde Bash ungesandboxt mit dem API-Key in der Umgebung
+laufen lassen. opencode lädt seine Plugins erst beim ersten
+verzeichnisbezogenen Aufruf, und eines davon, <code>opencode-sandbox</code>, ist ein
+npm-Paket ohne Version, das es dabei installiert. Auf einem Start ohne
+vorgehaltene Verzeichnisse liegen zwischen dem Start von opencode und den
+Bannern der Wächter gemessene 190 s; der Pod ist dann nach etwa 205 s bereit.</p>
+<p>Die Spanne ist die Abhängigkeitsauflösung von npm, und zwar für
+<code>~/.config/opencode</code>. opencode installiert <code>@opencode-ai/plugin</code> in jedes
+Konfigurationsverzeichnis, das es lädt, und diese eine Abhängigkeit zieht die
+Packumente von <code>@opencode-ai/plugin</code> und <code>@opencode-ai/sdk</code> nach sich, je rund
+12.000 veröffentlichte Versionen und 28 MB, weil der Upstream mehrmals täglich
+Snapshots veröffentlicht. Arborist von npm löst das einfädig auf: 185 s auf
+einem Kern, ohne eine einzige Schreiboperation und ohne weiteren
+Registry-Abruf dazwischen, danach 64 MB in <code>node_modules</code>, und die Wächter
+laden in derselben Sekunde, weil sie <code>@opencode-ai/plugin</code> importieren
+(gemessen 06.12.2026, Einzelheiten in #1635). Netz und <code>opencode-sandbox</code>
+sind es nicht: Mit gefülltem Plugin-Cache blieb das Paketverzeichnis unberührt
+und der Start gleich lang, und <code>registry.npmjs.org</code> antwortet aus dem Pod in
+0,64 s.</p>
+<p>Sechs Stellen halten das zusammen, jede allein nützt nichts:</p>
+<ul>
+<li><code>O2_OPENCODE_GUARD_BANNER_TIMEOUT</code> (300 s, <code>values.yaml</code>) hebt die Frist,
+die das Image sonst auf 90 s setzt.</li>
+<li>Die <code>startupProbe</code> (<code>failureThreshold</code> 42 bei 10 s, Patch in
+<code>kustomization.yaml</code>) muss länger laufen als diese Frist, sonst beendet
+das kubelet den Container mitten im Warten und das Protokoll nennt den
+Grund nicht.</li>
+<li>Das Volume <code>openobserve-o2ai-cache</code> (<code>storage.yaml</code>) hält den
+Plugin-Cache unter <code>/home/appuser/.cache/opencode</code>, damit die Installation
+von <code>opencode-sandbox</code> einmalig bleibt. Das spart einen Registry-Abruf und
+eine zweite Auflösung derselben Packumente, nicht die 185 s.</li>
+<li>Das Volume <code>openobserve-o2ai-config</code> (<code>storage.yaml</code>) hält
+<code>/home/appuser/.config/opencode</code>. Das ist die Stelle, die die 185 s aus
+jedem Start nimmt: Findet opencode dort <code>node_modules</code> und
+<code>package-lock.json</code>, überspringt es die Installation. Einzeln reicht keines
+von beiden, weil der Dirty-Check die Paketnamen aus <code>package.json</code> gegen die
+Wurzel des Lockfiles vergleicht.</li>
+<li>Der Init-Container <code>seed-opencode-config</code> (Patch in <code>kustomization.yaml</code>)
+legt <code>opencode.json</code> und die Wächter aus <code>o2/</code> bei jedem Start auf dieses
+Volume, weil der Mount die Dateien des Images sonst verdeckt und der
+Supervisor ohne sie den Dienst verweigert. Er verwirft die Installation,
+wenn <code>opencode --version</code> nicht zur Markierung auf dem Volume passt, denn
+der Dirty-Check vergleicht nur Namen, nicht Versionen. <code>agents</code>, <code>skills</code>
+und <code>tools</code> räumt er bei jedem Start ab, weil o2-ai sie selbst schreibt.
+Sein Image kommt per <code>replacements</code> aus dem o2ai-Container, damit ein
+Chart-Update die beiden nicht auseinanderlaufen lässt.</li>
+<li>Beide Claims sind ReadWriteOnce, deshalb steht
+<code>maxSurge</code> auf 0: Sonst entsteht der neue Pod, während der alte die Volumes
+noch hält, und wartet darauf. Nicht <code>type: Recreate</code>, obwohl es dasselbe
+aussagt: Der API-Server setzt am lebenden Deployment einen Standardwert
+für <code>spec.strategy.rollingUpdate</code>, den kein Feldbesitzer hält. Ein
+Server-Side-Apply behält ihn deshalb, <code>Recreate</code> daneben ist verboten, und
+Argo CD vergleicht die ganze App nicht mehr (<code>ComparisonError</code>, so
+gescheitert am 06.12.2026).</li>
+</ul>
+<p>Die Fassung von <code>opencode-sandbox</code> steht damit nicht fest. Das Image nennt
+das npm-Paket ohne Version, opencode löst <code>latest</code> auf, und weil <code>Npm.add</code>
+abbricht, sobald <code>packages/opencode-sandbox@latest/node_modules/opencode-sandbox</code>
+auf dem Cache-Volume liegt, bleibt die Fassung des ersten Installs stehen:
+eingefroren, nicht gepinnt; ein leeres Cache-Volume nimmt die neueste. Das
+bleibt bewusst so (entschieden am 07.12.2026, #1635), nachdem zwei Wege
+geprüft und verworfen wurden:</p>
+<ul>
+<li>Der Init-Container kann <code>opencode.json</code> auf dem Volume nicht umschreiben.
+<code>_install_permission_config</code> in <code>/app/src/opencode/agents.py</code> spiegelt die
+Datei bei jedem Start aus dem Image zurück und entfernt die Zieldatei
+vorher (versucht und zurückgenommen am 07.12.2026).</li>
+<li><code>OPENCODE_CONFIG_CONTENT</code> am Container trägt die Version, kostet aber die
+Reihenfolge der Plugins. opencode fügt <code>plugin</code> über alle Quellen an statt
+zu ersetzen und entdoppelt über <code>deduplicatePluginOrigins</code>: Schlüssel ist
+bei npm-Paketen der Paketname ohne Version, bei Datei-Plugins die
+aufgelöste Zeichenkette, und das letzte Vorkommen gewinnt samt Position.
+Ein einzelner Eintrag <code>opencode-sandbox@&lt;version&gt;</code> rutscht damit hinter
+<code>./o2/bash-post.mjs</code>, und dieser Wächter lässt nur Aufrufe durch, die den
+<code>bwrap</code>-Wrapper schon tragen: o2ai würde jeden Bash-Aufruf verweigern. Die
+Reihenfolge bleibt nur erhalten, wenn die ganze Plugin-Liste in der
+Variablen steht und die vier lokalen Wächter als <code>file://</code>-URLs genau so,
+wie <code>resolvePluginSpec</code> die relativen Pfade des Images abbildet (am Pod mit
+<code>opencode debug config</code> belegt, 07.12.2026). Damit läge die Plugin-Liste
+des Images in <code>values.yaml</code> und bräuchte einen Wächter gegen ihre Drift;
+das wiegt den Gewinn nicht auf.</li>
+</ul>
+<p>Soll eine Fassung doch erzwungen werden, ist die vollständige Liste mit
+<code>file://</code>-URLs der belegte Weg.</p>
+<p>Anlass: Am 06.12.2026 hob Renovate das Chart von 1.1.8 auf 1.1.9. Inhaltlich
+änderte das nur Kommentare und eine HTTPRoute bei abgeschaltetem Gateway,
+aber das Label <code>helm.sh/chart</code> der o2ai-ConfigMap geht in die Annotation
+<code>checksum/config</code> des Deployments ein, und der Rollout überstieg die 90 s.
+o2ai lief dreieinhalb Stunden im CrashLoop, 47 Versuche, keiner erfolgreich;
+der Dienst hing am Pod vom 30.11. Dessen Kaltstart hatte 67 s gebraucht, die
+Luft war also schon vorher weg, nur startet zwischen zwei Chart-Updates
+nichts den Pod neu. Jedes Chart-Update rollt o2ai aus demselben Grund neu.</p>
 <p>Die Ressourcen von o2ai (768Mi bis 2Gi; mit 1Gi wurde er beim ersten Chat
 beendet) setzt ein Patch in <code>kustomization.yaml</code>, weil das Chart sie aus
 <code>resources.o2ai</code> liest und damit mit dem Hauptcontainer vermischt. OpenObserve
@@ -2308,14 +2420,14 @@ Prüfen ohne Anwenden:</p>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/matrix-admin/readme/">
+              href="/posts/homelab/k3s-prod/apps/unpoller/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Matrix Synapse Admin
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;unpoller
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-02T11:15:34&#43;01:00">2 November 2026</time>
+                <time datetime="2026-12-03T09:44:31&#43;01:00">3 Dezember 2026</time>
               </span>
             
           
@@ -2324,14 +2436,14 @@ Prüfen ohne Anwenden:</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/scrypted/readme/">
+              href="/posts/homelab/k3s-prod/apps/rustdesk/readme/">
               <span class="leading-6">
-                Scrypted&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                RustDesk-Server - Fernwartung im Tailnet&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-07T15:06:59&#43;01:00">7 November 2026</time>
+                <time datetime="2026-12-07T09:26:09&#43;01:00">7 Dezember 2026</time>
               </span>
             
           

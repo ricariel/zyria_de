@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-30T17:49:43+02:00">
-		<meta property="article:modified_time" content="2026-10-18T10:17:56+02:00">
+		<meta property="article:modified_time" content="2026-12-09T17:08:19+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Cert-Manager">
 		<meta property="article:tag" content="Tls">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-30T17:49:43\u002b02:00",
     "datePublished": "2025-09-30T17:49:43\u002b02:00",
     
-    "dateModified": "2026-10-18T10:17:56\u002b02:00",
+    "dateModified": "2026-12-09T17:08:19\u002b01:00",
     
     "keywords": ["kubernetes","cert-manager","tls"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/cert-manager/readme/",
-    "wordCount": "368"
+    "wordCount": "361"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-30T17:49:43&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-10-18T10:17:56&#43;02:00">Aktualisiert: 18 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><span>368 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-30T17:49:43&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T17:08:19&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>361 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1356,10 +1356,9 @@ Das Helm-Chart stammt aus dem <a href="https://charts.jetstack.io"  target="_bla
 <p>Die Konfiguration erfolgt über die <code>values.yaml</code>-Datei sowie zusätzliche Manifeste wie <code>clusterissuer.yaml</code>.</p>
 <ul>
 <li>Die <code>values.yaml</code>-Datei konfiguriert globale Einstellungen für Cert-Manager, einschließlich der Leader-Election und der Standard-Issuer-Einstellungen für <code>letsencrypt-production</code>.</li>
-<li><code>clusterissuer.yaml</code> definiert die ClusterIssuer <code>letsencrypt-production</code> und <code>letsencrypt-staging</code> (HTTP-01) sowie <code>acmedns</code> (DNS-01 über acme-dns.io) und <code>corenetworks</code> (DNS-01 über den ACME-Webhook aus <code>apps/corenetworks-dns-operator</code>, ohne CNAME pro Name).</li>
+<li><code>clusterissuer.yaml</code> definiert die ClusterIssuer <code>letsencrypt-production</code> und <code>letsencrypt-staging</code> (HTTP-01) sowie <code>corenetworks</code> (DNS-01 über den ACME-Webhook aus <code>apps/corenetworks-dns-operator</code>, ohne CNAME pro Name).</li>
 <li><code>clusterissuer.yaml</code> enthält außerdem das Secret <code>core-networks-api</code>. Es gehört zu <code>apps/corenetworks-dns-operator</code>; kein Issuer nutzt es.</li>
 <li>Zertifikate für spezifische Dienste werden über <code>certs.yaml</code> definiert.</li>
-<li>Ein Secret wird aus <code>acmedns.json</code> generiert, das der Rückfall-Issuer <code>acmedns</code> braucht.</li>
 </ul>
 
 <h4 class="relative group">Wichtige Einstellungen
@@ -1373,7 +1372,7 @@ Das Helm-Chart stammt aus dem <a href="https://charts.jetstack.io"  target="_bla
 </h4>
 <ul>
 <li><strong>ClusterIssuer</strong>: Es ist ein <code>ClusterIssuer</code> namens <code>letsencrypt-production</code> konfiguriert, der für die Ausstellung von Zertifikaten für den gesamten Cluster zuständig ist.</li>
-<li><strong>DNS01-Challenge</strong>: Zur Validierung der Domain-Inhaberschaft bei Let&rsquo;s Encrypt wird die DNS01-Challenge-Methode verwendet. Dies geschieht über den ClusterIssuer <code>corenetworks</code>: Der ACME-Webhook aus <code>apps/corenetworks-dns-operator</code> legt den TXT-Eintrag als <code>DNSRecord</code> an, der Operator schreibt ihn über die API des DNS-Anbieters und entfernt ihn danach wieder. Der frühere Weg über den öffentlichen Dienst <a href="https://github.com/joohoi/acme-dns"  target="_blank" rel="noreferrer">acme-dns.io</a> bleibt als Issuer <code>acmedns</code> stehen, wird aber von keinem Zertifikat mehr genutzt; dafür bräuchte jede Domain wieder einen CNAME <code>_acme-challenge.&lt;domain&gt;</code> auf ihre Subdomain bei acme-dns.io. Dies ermöglicht die Ausstellung von Wildcard-Zertifikaten und erfordert keine öffentlichen Ingress-Endpunkte während des Validierungsprozesses.</li>
+<li><strong>DNS01-Challenge</strong>: Zur Validierung der Domain-Inhaberschaft bei Let&rsquo;s Encrypt wird die DNS01-Challenge-Methode verwendet. Dies geschieht über den ClusterIssuer <code>corenetworks</code>: Der ACME-Webhook aus <code>apps/corenetworks-dns-operator</code> legt den TXT-Eintrag als <code>DNSRecord</code> an, der Operator schreibt ihn über die API des DNS-Anbieters und entfernt ihn danach wieder. Der frühere Weg über den öffentlichen Dienst acme-dns.io (Issuer <code>acmedns</code>) ist aufgegeben. Dies ermöglicht die Ausstellung von Wildcard-Zertifikaten und erfordert keine öffentlichen Ingress-Endpunkte während des Validierungsprozesses. Zone und Propagation prüft cert-manager nur über die öffentlichen Resolver aus <code>dns01RecursiveNameservers</code> in <code>values.yaml</code>, weil das Cluster-DNS Teilbäume wie die AD-Zone an interne Server weitergibt, die eine eigene Zone melden.</li>
 <li><strong>Ingress Shim</strong>: Das <code>ingress-shim</code> ist so konfiguriert, dass es automatisch Zertifikate für Ingress-Ressourcen anfordert, die entsprechend annotiert sind.</li>
 <li><strong>Prometheus</strong>: Metriken von cert-manager werden für das Monitoring via Prometheus exportiert.</li>
 </ul>

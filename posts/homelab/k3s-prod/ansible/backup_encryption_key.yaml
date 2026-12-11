@@ -1,0 +1,58 @@
+---
+# Haelt eine mit Ansible Vault verschluesselte Kopie des Schluessels der
+# k3s-Secrets-Verschluesselung im Repository, neben dem Cluster-Token. Jeder
+# etcd-Snapshot traegt den Schluessel (mit dem Token verschluesselt), und die
+# Systemplatte der Server steckt in der Proxmox-Sicherung; diese Kopie haengt
+# an keinem von beiden. Siehe ansible/README.md, "Verschlüsselung der Secrets".
+#
+# Der Schluessel erscheint nie in der Ausgabe: Lesen und Schreiben laufen mit
+# no_log, die abschliessende Pruefung vergleicht Hashes. Geschrieben wird nur,
+# wenn der Schluessel abweicht, weil Vault jede Verschluesselung salzt und die
+# Datei sonst bei jedem Lauf aendern wuerde. Nach jedem rotate-keys erneut
+# laufen lassen.
+#
+#   ansible-playbook ansible/backup_encryption_key.yaml           # aktualisieren
+#   ansible-playbook ansible/backup_encryption_key.yaml --check   # nur pruefen
+- name: Schlüssel der Secrets-Verschlüsselung im Vault sichern
+  hosts: server[0]
+  gather_facts: false
+  become: true
+  vars:
+    encryption_key_source: /var/lib/rancher/k3s/server/cred/encryption-config.json
+    encryption_key_backup: "{{ playbook_dir }}/secrets-encryption-key.vault"
+
+  tasks:
+    - name: Schlüssel auf dem Server lesen
+      ansible.builtin.slurp:
+        src: "{{ encryption_key_source }}"
+      register: encryption_key
+      no_log: true
+
+    - name: Gesicherte Fassung entschlüsseln
+      ansible.builtin.set_fact:
+        encryption_key_saved: >-
+          {{ lookup('ansible.builtin.unvault', encryption_key_backup)
+             if encryption_key_backup is exists else '' }}
+      no_log: true
+
+    - name: Sicherung schreiben
+      when: (encryption_key.content | b64decode) != encryption_key_saved
+      delegate_to: localhost
+      become: false
+      ansible.builtin.command:
+        cmd: ansible-vault encrypt --output {{ encryption_key_backup | quote }}
+        stdin: "{{ encryption_key.content | b64decode }}"
+        stdin_add_newline: false
+      changed_when: true
+      no_log: true
+
+    # Im Check-Modus entfaellt das Schreiben, eine veraltete Kopie scheitert hier.
+    - name: Sicherung entspricht dem Schlüssel
+      ansible.builtin.assert:
+        that:
+          - >-
+            (lookup('ansible.builtin.unvault', encryption_key_backup) | hash('sha256'))
+            == (encryption_key.content | b64decode | hash('sha256'))
+        fail_msg: "{{ encryption_key_backup }} fehlt oder ist veraltet."
+        success_msg: "{{ encryption_key_backup }} ist aktuell."
+        quiet: true

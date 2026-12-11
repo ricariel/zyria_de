@@ -9,7 +9,17 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Thu, 26 Nov 2026 23:28:01 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/dns/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 09 Dec 2026 12:43:04 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/dns/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Infra</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/infra/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/infra/readme/</guid>
+      <description>Sammelstelle für Objekte, die zur Infrastruktur gehören, aber keiner Anwendung im Cluster zugeordnet sind. Derzeit sind das die DNS-Einträge eines Hosts, den dnssetup.sh nicht pflegt.</description>
+      
+    </item>
     
     <item>
       <title>UCG DNS</title>

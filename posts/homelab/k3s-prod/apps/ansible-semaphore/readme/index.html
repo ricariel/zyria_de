@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-25T12:15:58+01:00">
-		<meta property="article:modified_time" content="2026-11-25T12:15:58+01:00">
+		<meta property="article:published_time" content="2026-12-07T14:01:00+01:00">
+		<meta property="article:modified_time" content="2026-12-07T14:01:00+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-25T12:15:58\u002b01:00",
-    "datePublished": "2026-11-25T12:15:58\u002b01:00",
+    "dateCreated": "2026-12-07T14:01:00\u002b01:00",
+    "datePublished": "2026-12-07T14:01:00\u002b01:00",
     
-    "dateModified": "2026-11-25T12:15:58\u002b01:00",
+    "dateModified": "2026-12-07T14:01:00\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/",
-    "wordCount": "2366"
+    "wordCount": "2683"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-25T12:15:58&#43;01:00">25 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2366 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T14:01:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2683 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1246,6 +1246,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#secrets">Secrets</a></li>
         <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
+        <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
         <li><a href="#tailnet-zugang-zu-thw">Tailnet-Zugang zu THW</a></li>
         <li><a href="#datenbank">Datenbank</a></li>
         <li><a href="#datenbanksicherung">Datenbanksicherung</a>
@@ -1293,6 +1294,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#secrets">Secrets</a></li>
         <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
+        <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
         <li><a href="#tailnet-zugang-zu-thw">Tailnet-Zugang zu THW</a></li>
         <li><a href="#datenbank">Datenbank</a></li>
         <li><a href="#datenbanksicherung">Datenbanksicherung</a>
@@ -1559,6 +1561,49 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </table>
 <p>Antwortet der Endpunkt nicht oder mit 401, meldet das die Standardregel <code>TargetDown</code>.</p>
 
+<h3 class="relative group">Metriken der Datenbank
+    <div id="metriken-der-datenbank" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-der-datenbank" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die MariaDB <code>ansible-semaphore-mariadb</code> trägt einen mysqld-exporter als Sidecar
+(<code>metrics.enabled</code> in <code>values-database.yaml</code>), den <code>servicemonitor.yaml</code>
+abfragt; der Chart bringt keinen ServiceMonitor mit. Job <code>ansible-semaphore-mariadb</code>,
+Alarme <code>...MariadbDown</code> und <code>...MariadbMetricsMissing</code> in
+<code>prometheus-rules.yaml</code>. Der Exporter meldet sich als Datenbankbenutzer
+<code>exporter</code> an. Sein Passwort steht im Schlüssel <code>metricsExporterPassword</code>
+des Secrets <code>ansible-semaphore-mariadb-auth</code>; ohne diesen Schlüssel startet der Pod nicht. Den
+Benutzer selbst legt der CronJob <code>mariadb-exporter-user.yaml</code> an, alle
+15 Minuten und idempotent, auch ohne Sync: Der Chart tut das nur in einem leeren
+Datenverzeichnis, auf einer bestehenden oder aus einem Dump wiederhergestellten
+Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel legt, wie die übrigen Secrets dieser
+App, einmal jemand von Hand an:</p>
+<ol>
+<li>
+<p>Secret anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet. Es ist eine Kopie des bisherigen, vom Chart erzeugten Secrets <code>ansible-semaphore-mariadb</code> (gleiche Root- und Benutzerpasswörter) plus dem neuen Schlüssel. Mit <code>auth.existingSecret</code> rendert der Chart kein eigenes Secret mehr, und der Argo-CD-Sync räumt das alte ab; der Dump-CronJob liest bereits das neue.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;pw=$(openssl rand -hex 24 | tr -d &#34;\n&#34; | base64); kubectl -n ansible-semaphore get secret ansible-semaphore-mariadb -o json | jq --arg pw &#34;$pw&#34; &#34;{apiVersion:\&#34;v1\&#34;,kind:\&#34;Secret\&#34;,metadata:{name:\&#34;ansible-semaphore-mariadb-auth\&#34;,namespace:\&#34;ansible-semaphore\&#34;},type:\&#34;Opaque\&#34;,data:(.data + {metricsExporterPassword:\$pw})}&#34; | kubectl apply -f -&#39;</span></span></span></code></pre></div></div>
+<p>Ein neues Secret löst keinen Neustart aus (Reloader lädt nur bei
+Änderung nach), das Umhängen im Merge ist ohnehin ein Neustart.</p>
+</li>
+<li>
+<p>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
+legt der CronJob den Benutzer beim nächsten Lauf an (höchstens 15 Minuten). Bis dahin meldet der Exporter
+<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</p>
+</li>
+<li>
+<p>Prüfen: Job <code>ansible-semaphore-mariadb</code> in Prometheus auf <code>up == 1</code> und
+<code>mysql_up == 1</code>. Fehlt der Benutzer, steht der Grund im Log des Jobs
+<code>ansible-semaphore-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</p>
+</li>
+</ol>
+<p>Auf einer frischen Instanz gibt man den Schlüssel gleich beim Anlegen des
+Secrets mit. Das Pod-Label <code>app.kubernetes.io/name: mariadb-exporter-user</code> des
+CronJobs bleibt hier ohne Wirkung, weil dieser Namespace keine NetworkPolicy hat.</p>
+
 <h3 class="relative group">Tailnet-Zugang zu THW
     <div id="tailnet-zugang-zu-thw" class="anchor"></div>
     
@@ -1692,7 +1737,7 @@ demselben Image bindet es ein:</p>
 </span></span></span><span class="line"><span class="ln">2</span><span class="cl">  --image<span class="o">=</span>docker.io/library/mariadb:11.8 <span class="se">\
 </span></span></span><span class="line"><span class="ln">3</span><span class="cl">  --overrides<span class="o">=</span><span class="s1">&#39;{&#34;spec&#34;:{&#34;securityContext&#34;:{&#34;fsGroup&#34;:999},&#34;containers&#34;:[{&#34;name&#34;:&#34;dbrestore&#34;,&#34;image&#34;:&#34;docker.io/library/mariadb:11.8&#34;,&#34;stdin&#34;:true,&#34;tty&#34;:true,&#34;command&#34;:[&#34;bash&#34;],&#34;volumeMounts&#34;:[{&#34;name&#34;:&#34;backup&#34;,&#34;mountPath&#34;:&#34;/backup&#34;}]}],&#34;volumes&#34;:[{&#34;name&#34;:&#34;backup&#34;,&#34;persistentVolumeClaim&#34;:{&#34;claimName&#34;:&#34;ansible-semaphore-db-backup&#34;}}]}}&#39;</span> <span class="se">\
 </span></span></span><span class="line"><span class="ln">4</span><span class="cl">  -- bash</span></span></code></pre></div></div>
-<p>Im Pod, Passwort aus dem Secret <code>ansible-semaphore-mariadb</code>, Schlüssel <code>mariadb-root-password</code>:</p>
+<p>Im Pod, Passwort aus dem Secret <code>ansible-semaphore-mariadb-auth</code>, Schlüssel <code>mariadb-root-password</code>:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ls -lh /backup
 </span></span><span class="line"><span class="ln">2</span><span class="cl">gunzip -c /backup/ansible-semaphore-&lt;Zeitstempel&gt;.sql.gz <span class="p">|</span> mariadb -h db -u root -p</span></span></code></pre></div></div>
 <p>Die Dumps enthalten <code>CREATE DATABASE</code>, die Zieldatenbank muss also nicht vorher angelegt werden. Ein
@@ -2133,14 +2178,14 @@ Snapshot, das nächtliche Backup auf dem NFS-Ziel und die sieben Dump-Generation
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/music-assistant/readme/">
+              href="/posts/homelab/k3s-prod/apps/infra/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Music Assistant
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Infra
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-25T02:23:12&#43;01:00">25 November 2026</time>
+                <time datetime="2026-12-07T12:00:00&#43;01:00">7 Dezember 2026</time>
               </span>
             
           
@@ -2156,7 +2201,7 @@ Snapshot, das nächtliche Backup auf dem NFS-Ziel und die sieben Dump-Generation
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-25T18:23:49&#43;01:00">25 November 2026</time>
+                <time datetime="2026-12-07T15:24:30&#43;01:00">7 Dezember 2026</time>
               </span>
             
           

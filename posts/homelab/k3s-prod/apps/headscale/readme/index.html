@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-02T09:39:40+02:00">
-		<meta property="article:modified_time" content="2026-11-21T22:34:39+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:55:31+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Headscale">
 		<meta property="article:tag" content="Tailscale">
@@ -161,8 +161,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-02T09:39:40\u002b02:00",
     "datePublished": "2025-09-02T09:39:40\u002b02:00",
     
-    "dateModified": "2026-11-21T22:34:39\u002b01:00",
+    "dateModified": "2026-12-09T02:55:31\u002b01:00",
     
     "keywords": ["kubernetes","headscale","tailscale","vpn"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/headscale/readme/",
-    "wordCount": "1073"
+    "wordCount": "1368"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-02T09:39:40&#43;02:00">2 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-21T22:34:39&#43;01:00">Aktualisiert: 21 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1073 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-02T09:39:40&#43;02:00">2 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:55:31&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1368 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1171,6 +1171,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#acl-policy-setzen">ACL-Policy setzen</a></li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
       </ul>
     </li>
   </ul>
@@ -1199,6 +1200,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#acl-policy-setzen">ACL-Policy setzen</a></li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
       </ul>
     </li>
   </ul>
@@ -1477,6 +1479,47 @@ Sekunden auf den Knoten; ein Subnet-Router eignet sich am besten dafür:</p>
 <li>MetalLB für LoadBalancer-IP-Zuweisung.</li>
 <li><strong>Longhorn</strong> als Storage-Provider für die PersistentVolumes.</li>
 </ul>
+
+<h3 class="relative group">Metriken und Alarme
+    <div id="metriken-und-alarme" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-und-alarme" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Headscale liefert Metriken auf dem Port <code>metrics</code> (9090) seines Services, eingeschaltet über <code>headscale.metrics_listen_addr</code> in <code>values.yaml</code>. Abgefragt wird er vom ServiceMonitor aus <code>servicemonitor.yaml</code>, nicht vom Chart: Dessen Vorlage hängt an <code>.Capabilities.APIVersions.Has &quot;monitoring.coreos.com/v1&quot;</code>, und Kustomize bläst das Chart mit einem einfachen <code>helm template</code> ohne Clusterzugriff auf. Gemessen am 06.12.2026 rendert <code>helm template</code> das Objekt mit <code>--api-versions monitoring.coreos.com/v1</code> und ohne diesen Schalter nicht. Der Chart-Schalter bliebe also wirkungslos und steht deshalb auf <code>false</code>.</p>
+<p>Die Alarmregeln des Charts bleiben ebenfalls aus. Ihre Vorlage rückt mit Tabulatoren ein, was YAML nicht zulässt, und die einzige Regel darin liest <code>headscale_last_update_seconds</code>, eine Serie, die diese Version nicht ausliefert (am laufenden Endpunkt geprüft).</p>
+<p>Eigene Regeln in <code>prometheus-rules.yaml</code>, Gruppe <code>headscale</code>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Alarm</th>
+					<th>Bedingung</th>
+					<th>Schwere</th>
+					<th>Warum</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>HeadscaleMapChangesDropped</code></td>
+					<td><code>increase(headscale_mapper_changes_dropped_total{reason!=&quot;empty&quot;}[1h]) &gt; 0</code>, 5 min</td>
+					<td>warning</td>
+					<td>Ein verworfener Peer-Wechsel lässt Knoten mit veralteter Peer-Liste arbeiten</td>
+			</tr>
+			<tr>
+					<td><code>HeadscaleNodeStoreEmpty</code></td>
+					<td><code>headscale_nodestore_nodes == 0</code>, 15 min</td>
+					<td>warning</td>
+					<td>Leerer Knotenspeicher, kein Gerät kann sich verbinden</td>
+			</tr>
+	</tbody>
+</table>
+<p>Beide Grenzen sind Bedingungen und keine gemessenen Werte: Die eine zählt ein Ereignis, das außerhalb seines Routinegrundes nicht vorkommen darf, die andere vergleicht gegen Null. Eine Messung gegen den Verlauf gibt es nicht, weil der Cluster Headscale erst seit dem 06.12.2026 abfragt. Ein ausgefallenes Ziel deckt <code>TargetDown</code> aus den Standardregeln ab, deshalb gibt es hier keinen <code>absent</code>-Wächter.</p>
+<p><code>reason=&quot;empty&quot;</code> ist ausgenommen, und genau darum geht es bei dem Matcher: Der Batcher zählt einen Änderungssatz ohne Inhalt als verworfen, und das gehört zum Normalbetrieb. Am laufenden Endpunkt gemessen am 06.12.2026: 389 verworfene Sätze, alle mit <code>reason=&quot;empty&quot;</code>, etwa zehn je Stunde. Ohne den Matcher stünde die Regel dauerhaft in Matrix und sagte nichts. Jeder andere Grund alarmiert, ein neuer Grund einer künftigen Headscale-Version wird also nicht stillschweigend mitausgenommen.</p>
+<p>Die beiden Objekte müssen im Render landen: Der Chart-Schalter wäre hier
+wirkungslos, und ein verlorener ServiceMonitor fällt im Betrieb nicht auf.</p>
 
           
           

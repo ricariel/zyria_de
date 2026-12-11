@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Openbao on Zyria</title>
+    <link>https://zyria.de/tags/openbao/</link>
+    <description>Recent content in Openbao on Zyria</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>de-de</language>
+    <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
+    <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
+    
+    <lastBuildDate>Wed, 09 Dec 2026 02:42:48 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/openbao/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>OpenBao-Test</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openbao-test/readme/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openbao-test/readme/</guid>
+      <description>Ein Namespace ohne Workload, der jeden Weg eines Secrets aus OpenBao einmal geht: von Hand gesetzter Wert, generierter Wert per PushSecret, geteilter Wert über openbao-shared. Dazu eine Gegenprobe, die von Hand angewendet wird und scheitern muss.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenBao</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 20:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/</guid>
+      <description>OpenBao hält die Werte aller App-Secrets verschlüsselt; der External Secrets Operator (apps/external-secrets) legt daraus die Kubernetes-Secrets an. Entsperren per Static-Seal, Konfiguration per Self-Init, Zugang nur über das Tailnet.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

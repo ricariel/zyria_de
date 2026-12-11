@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-30T17:24:46+02:00">
-		<meta property="article:modified_time" content="2026-11-27T00:36:38+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Longhorn">
 		<meta property="article:tag" content="Storage">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-30T17:24:46\u002b02:00",
     "datePublished": "2025-09-30T17:24:46\u002b02:00",
     
-    "dateModified": "2026-11-27T00:36:38\u002b01:00",
+    "dateModified": "2026-12-09T02:42:48\u002b01:00",
     
     "keywords": ["kubernetes","longhorn","storage"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/longhorn/readme/",
-    "wordCount": "2030"
+    "wordCount": "2330"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-27T00:36:38&#43;01:00">Aktualisiert: 27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2030 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2330 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1158,6 +1158,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
         <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
+        <li><a href="#filesystem-trim">Filesystem-Trim</a></li>
       </ul>
     </li>
   </ul>
@@ -1193,6 +1194,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
         <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
+        <li><a href="#filesystem-trim">Filesystem-Trim</a></li>
       </ul>
     </li>
   </ul>
@@ -1545,7 +1547,25 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Longhorn legt für jeden RecurringJob einen CronJob mit <code>backoffLimit: 3</code> und <code>restartPolicy: OnFailure</code> an; weder der RecurringJob noch ein Setting kann das ändern (Longhorn 1.13). Ein gescheiterter Lauf startete deshalb bis zu drei weitere vollständige Läufe. Sie scheiterten an den Sperren, die der abgebrochene Lauf im Backupstore noch hielt, und verdrängten mit <code>retain</code> ältere Backups: cdp am 13.11.2026 248 statt 82 Backups in einer Nacht, zyria am 24.11.2026 drei Fehlschläge nach einem k3s-Neustart (pyrox/k3s-prod#1398).</p>
-<p>Seit 27.11.2026 setzt die <code>MutatingAdmissionPolicy</code> in <code>job-no-retry.yaml</code> beim Anlegen jedes Jobs mit dem Label <code>recurring-job.longhorn.io</code> in <code>longhorn-system</code> <code>backoffLimit: 0</code>. CronJob und Longhorn bleiben unberührt. Ein Fehlschlag bleibt ein einzelner Lauf: <code>KubeJobFailed</code> meldet ihn im Morgenbericht, der nächste reguläre Lauf holt nach, <code>BackupJobOverdue</code> meldet ein dauerhaft fehlendes Backup. Eine Laufzeitgrenze gibt es bewusst nicht (Entscheidung 26.11.2026): <code>concurrencyPolicy: Forbid</code> verhindert gestapelte Läufe, und die Laufzeiten reichen von Minuten bis zehn Stunden (cdp <code>backup</code> bis 593 Minuten in den 30 Tagen davor). <code>failurePolicy: Ignore</code>: Kann die Policy nicht ausgewertet werden, entsteht der Job wie bisher, statt gar nicht. Geprüft von der Suite <code>longhorn-job-policy</code> gegen einen echten kube-apiserver.</p>
+<p>Seit 27.11.2026 setzt die <code>MutatingAdmissionPolicy</code> in <code>job-no-retry.yaml</code> beim Anlegen jedes Jobs mit dem Label <code>recurring-job.longhorn.io</code> in <code>longhorn-system</code> <code>backoffLimit: 0</code>. CronJob und Longhorn bleiben unberührt. Ein Fehlschlag bleibt ein einzelner Lauf: <code>KubeJobFailed</code> meldet ihn im Morgenbericht, der nächste reguläre Lauf holt nach, <code>BackupJobOverdue</code> meldet ein dauerhaft fehlendes Backup. Eine Laufzeitgrenze gibt es bewusst nicht (Entscheidung 26.11.2026): <code>concurrencyPolicy: Forbid</code> verhindert gestapelte Läufe, und die Laufzeiten reichen von Minuten bis zehn Stunden (cdp <code>backup</code> bis 593 Minuten in den 30 Tagen davor). <code>failurePolicy: Ignore</code>: Kann die Policy nicht ausgewertet werden, entsteht der Job wie bisher, statt gar nicht.</p>
+<p>Ausgenommen ist <code>run-trim</code>: Der Trim hält keine Sperre im Backupstore und hat kein <code>retain</code>, eine Wiederholung kostet also nichts. Longhorns Client bricht <code>trimFilesystem</code> aber nach fest 60 Sekunden ab, und die großen Volumes laufen beim ersten Versuch hinein; erst die Wiederholung trimmt sie in Sekunden (21.11.2026: 6 bis 78 s). Ohne Wiederholung scheiterte ab dem 28.11.2026 jeder Wochenlauf (pyrox/k3s-prod#1649). Ein neuer RecurringJob mit <code>task: filesystem-trim</code> gehört in dieselbe Liste in <code>job-no-retry.yaml</code>.</p>
+
+<h3 class="relative group">Filesystem-Trim
+    <div id="filesystem-trim" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#filesystem-trim" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p><code>run-trim</code> (Samstag 23:40) gibt in jedem Volume die gelöschten Blöcke frei; Longhorn stanzt dazu Löcher in die Datei von <code>volume-head</code> der Replikate. Blöcke, die ein Snapshot noch hält, bleiben belegt, bis der Snapshot rotiert. Seit 07.12.2026 steht <code>removeSnapshotsDuringFilesystemTrim</code> auf <code>false</code>. Eingeschaltet markierte jeder Unmap die ganze Snapshot-Kette des Volumes als entfernt: Der Wochenlauf purgte am 05.12.2026 rund 360 Snapshots (die stündlichen und die Backup-Snapshots), schrieb dabei rund 390 GB in die Replikate und ließ etcd in jedem Trim-Fenster die Leader-Wahl verlieren. Das nächste Backup fand danach seine inkrementelle Basis nicht mehr. Der Trim selbst dauert 1 bis 9 s je Volume; die ZFS-Frees auf den Hosts kommen erst mit dem <code>fstrim.timer</code> der Nodes am Montag und belasten etcd nicht, weil das Dateisystem unter <code>defaultDataPath</code> ohne <code>discard</code> gemountet ist.</p>
+<p>Die Einstellung wirkt nur auf Volumes mit <code>spec.unmapMarkSnapChainRemoved: ignored</code>. Ein Volume mit <code>enabled</code> überstimmt sie; das trugen am 07.12.2026 26 Volumes, ohne dass ein Manifest den Wert setzt. Sie wurden einmalig auf <code>ignored</code> gestellt. Prüfen:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n longhorn-system get volumes.longhorn.io <span class="se">\
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  -o custom-columns<span class="o">=</span>NAME:.metadata.name,UNMAP:.spec.unmapMarkSnapChainRemoved <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="p">|</span> grep -v ignored</span></span></code></pre></div></div>
+<p>Zurückstellen mit <code>kubectl -n longhorn-system patch volumes.longhorn.io &lt;name&gt; --type=merge -p '{&quot;spec&quot;:{&quot;unmapMarkSnapChainRemoved&quot;:&quot;ignored&quot;}}'</code>.</p>
+<p>Caches ohne Sicherungsbedarf gehören in die Gruppe <code>no-backup</code> (siehe Lokale Anpassungen): Der Runner-Cache <code>forgejo-cache</code> erzeugte mit seinen stündlichen Snapshots den größten Purge im Trim-Fenster (230 bis 400 s). In <code>no-backup</code> wird er weder gesnapshottet noch getrimmt; er kann so bis zu seiner vollen Größe je Replikat belegen.</p>
 
           
           

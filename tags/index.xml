@@ -9,12 +9,12 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Fri, 27 Nov 2026 18:25:18 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 02:26:29 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Argocd</title>
       <link>https://zyria.de/tags/argocd/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/argocd/</guid>
       <description></description>
@@ -24,7 +24,7 @@
     <item>
       <title>Gitops</title>
       <link>https://zyria.de/tags/gitops/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/gitops/</guid>
       <description></description>
@@ -34,7 +34,7 @@
     <item>
       <title>Helm</title>
       <link>https://zyria.de/tags/helm/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/helm/</guid>
       <description></description>
@@ -44,7 +44,7 @@
     <item>
       <title>Homelab</title>
       <link>https://zyria.de/tags/homelab/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/homelab/</guid>
       <description></description>
@@ -54,7 +54,7 @@
     <item>
       <title>K3s</title>
       <link>https://zyria.de/tags/k3s/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/k3s/</guid>
       <description></description>
@@ -64,7 +64,7 @@
     <item>
       <title>Kubernetes</title>
       <link>https://zyria.de/tags/kubernetes/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/kubernetes/</guid>
       <description></description>
@@ -74,7 +74,7 @@
     <item>
       <title>Kustomize</title>
       <link>https://zyria.de/tags/kustomize/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/kustomize/</guid>
       <description></description>
@@ -84,9 +84,89 @@
     <item>
       <title>Produktion</title>
       <link>https://zyria.de/tags/produktion/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/produktion/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>External-Secrets</title>
+      <link>https://zyria.de/tags/external-secrets/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/external-secrets/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Openbao</title>
+      <link>https://zyria.de/tags/openbao/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/openbao/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Test</title>
+      <link>https://zyria.de/tags/test/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/test/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Secrets</title>
+      <link>https://zyria.de/tags/secrets/</link>
+      <pubDate>Mon, 07 Dec 2026 20:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/secrets/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Dns</title>
+      <link>https://zyria.de/tags/dns/</link>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/dns/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Eck</title>
+      <link>https://zyria.de/tags/eck/</link>
+      <pubDate>Wed, 02 Dec 2026 05:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/eck/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Elasticsearch</title>
+      <link>https://zyria.de/tags/elasticsearch/</link>
+      <pubDate>Wed, 02 Dec 2026 05:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/elasticsearch/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Operator</title>
+      <link>https://zyria.de/tags/operator/</link>
+      <pubDate>Wed, 02 Dec 2026 05:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/operator/</guid>
       <description></description>
       
     </item>
@@ -102,16 +182,6 @@
     </item>
     
     <item>
-      <title>Dns</title>
-      <link>https://zyria.de/tags/dns/</link>
-      <pubDate>Thu, 26 Nov 2026 00:30:00 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/dns/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Unifi</title>
       <link>https://zyria.de/tags/unifi/</link>
       <pubDate>Thu, 26 Nov 2026 00:30:00 +0100</pubDate>
@@ -122,7 +192,7 @@
     </item>
     
     <item>
-      <title>Active Directory</title>
+      <title>Active-Directory</title>
       <link>https://zyria.de/tags/active-directory/</link>
       <pubDate>Tue, 10 Nov 2026 09:42:16 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
@@ -462,26 +532,6 @@
     </item>
     
     <item>
-      <title>Helpdesk</title>
-      <link>https://zyria.de/tags/helpdesk/</link>
-      <pubDate>Mon, 20 Oct 2025 14:50:44 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/helpdesk/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Zammad</title>
-      <link>https://zyria.de/tags/zammad/</link>
-      <pubDate>Mon, 20 Oct 2025 14:50:44 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/zammad/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Dateien</title>
       <link>https://zyria.de/tags/dateien/</link>
       <pubDate>Mon, 20 Oct 2025 14:23:44 +0200</pubDate>
@@ -702,16 +752,6 @@
     </item>
     
     <item>
-      <title>Test</title>
-      <link>https://zyria.de/tags/test/</link>
-      <pubDate>Fri, 17 Oct 2025 12:34:22 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/test/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Uptime-Kuma</title>
       <link>https://zyria.de/tags/uptime-kuma/</link>
       <pubDate>Fri, 17 Oct 2025 12:20:08 +0200</pubDate>
@@ -787,16 +827,6 @@
       <pubDate>Sat, 04 Oct 2025 15:34:52 +0200</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/networking/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Operator</title>
-      <link>https://zyria.de/tags/operator/</link>
-      <pubDate>Sat, 04 Oct 2025 15:34:52 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/operator/</guid>
       <description></description>
       
     </item>

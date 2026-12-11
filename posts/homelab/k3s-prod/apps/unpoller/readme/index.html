@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-14T04:48:59+01:00">
-		<meta property="article:modified_time" content="2026-11-14T04:48:59+01:00">
+		<meta property="article:published_time" content="2026-12-03T09:44:31+01:00">
+		<meta property="article:modified_time" content="2026-12-03T09:44:31+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-14T04:48:59\u002b01:00",
-    "datePublished": "2026-11-14T04:48:59\u002b01:00",
+    "dateCreated": "2026-12-03T09:44:31\u002b01:00",
+    "datePublished": "2026-12-03T09:44:31\u002b01:00",
     
-    "dateModified": "2026-11-14T04:48:59\u002b01:00",
+    "dateModified": "2026-12-03T09:44:31\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/unpoller/readme/",
-    "wordCount": "944"
+    "wordCount": "1109"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-14T04:48:59&#43;01:00">14 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>944 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-03T09:44:31&#43;01:00">3 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1109 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1242,6 +1242,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#dashboard">Dashboard</a></li>
         <li><a href="#alarme">Alarme</a></li>
         <li><a href="#versionen">Versionen</a></li>
+        <li><a href="#warum-app-template-statt-des-charts-von-unpoller">Warum app-template statt des Charts von unpoller</a></li>
         <li><a href="#prüfen">Prüfen</a></li>
         <li><a href="#grenzen">Grenzen</a></li>
       </ul>
@@ -1267,6 +1268,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#dashboard">Dashboard</a></li>
         <li><a href="#alarme">Alarme</a></li>
         <li><a href="#versionen">Versionen</a></li>
+        <li><a href="#warum-app-template-statt-des-charts-von-unpoller">Warum app-template statt des Charts von unpoller</a></li>
         <li><a href="#prüfen">Prüfen</a></li>
         <li><a href="#grenzen">Grenzen</a></li>
       </ul>
@@ -1595,6 +1597,35 @@ aus dem Zeitfenster von zwei Stunden gefallen ist.</p>
 veröffentlicht häufig; ein Update sollte mit einem Blick auf die Zielseite
 des Exporters abgenommen werden.</p>
 
+<h3 class="relative group">Warum app-template statt des Charts von unpoller
+    <div id="warum-app-template-statt-des-charts-von-unpoller" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#warum-app-template-statt-des-charts-von-unpoller" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Das Projekt gibt ein eigenes Chart heraus, neue Versionen nur noch per OCI
+(<code>oci://ghcr.io/unpoller/helm-chart/unpoller</code>; das Helm-Repo auf GitHub
+Pages endet bei 2.4.0 und führt ältere Versionen, die höher sortieren). Die
+App bleibt trotzdem bewusst auf <code>app-template</code>, entschieden am 03.12.2026
+nach einem Render-Vergleich gegen Chart 2.10.0:</p>
+<ul>
+<li>Das Chart kennt weder <code>hostAliases</code> noch die Strategie <code>Recreate</code> und
+legt einen PodMonitor ohne Intervall und Timeout an. Alle drei bräuchten
+Kustomize-Patches, die an Namen und Positionen im Chart hängen und bei
+einem Chart-Update unbemerkt ins Leere laufen können.</li>
+<li>Es hängt immer eine eigene <code>up.conf</code> aus einem Secret ein, kennt kein
+<code>envFrom</code> und liefert Dashboards nur für den grafana-operator.</li>
+<li>Seine appVersion hinkt dem Image hinterher, der Tag bliebe also ohnehin
+gepinnt. Dazu käme je Release von unpoller ein Chart-Update.</li>
+</ul>
+<p>Weniger Wartung brächte der Umzug damit nicht, eher mehr: Der Aufwand
+entsteht durch die Image-Updates, nicht durch das Chart. Neu prüfen, wenn
+das Chart <code>hostAliases</code>, eine wählbare Strategie und einen konfigurierbaren
+Monitor anbietet.</p>
+
 <h3 class="relative group">Prüfen
     <div id="prüfen" class="anchor"></div>
     
@@ -1865,14 +1896,14 @@ kurz mit 429. Nach einem Fehlversuch also nicht sofort erneut starten.</li>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/unbound/readme/">
+              href="/posts/homelab/k3s-prod/apps/eck-operator/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Unbound
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;ECK-Operator
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-11T11:49:22&#43;01:00">11 November 2026</time>
+                <time datetime="2026-12-02T05:00:00&#43;01:00">2 Dezember 2026</time>
               </span>
             
           
@@ -1881,14 +1912,14 @@ kurz mit 429. Nach einem Fehlversuch also nicht sofort erneut starten.</li>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/zyria-de/readme/">
+              href="/posts/homelab/k3s-prod/apps/openobserve/readme/">
               <span class="leading-6">
-                zyria.de Webseite&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                OpenObserve&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-07T08:08:36&#43;01:00">7 Dezember 2026</time>
               </span>
             
           

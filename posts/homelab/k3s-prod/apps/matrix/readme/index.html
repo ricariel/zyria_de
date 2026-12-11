@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-27T17:48:03+01:00">
-		<meta property="article:modified_time" content="2026-11-27T17:48:03+01:00">
+		<meta property="article:published_time" content="2026-12-09T02:55:31+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:55:31+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-27T17:48:03\u002b01:00",
-    "datePublished": "2026-11-27T17:48:03\u002b01:00",
+    "dateCreated": "2026-12-09T02:55:31\u002b01:00",
+    "datePublished": "2026-12-09T02:55:31\u002b01:00",
     
-    "dateModified": "2026-11-27T17:48:03\u002b01:00",
+    "dateModified": "2026-12-09T02:55:31\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/",
-    "wordCount": "3085"
+    "wordCount": "4139"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-27T17:48:03&#43;01:00">27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3085 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-09T02:55:31&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4139 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1246,6 +1246,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#transformationsfunktionen-der-webhooks">Transformationsfunktionen der Webhooks</a></li>
             <li><a href="#von-hand-angelegte-secrets">Von Hand angelegte Secrets</a></li>
             <li><a href="#element-call">Element Call</a></li>
+            <li><a href="#metriken">Metriken</a></li>
+            <li><a href="#alarmregeln">Alarmregeln</a></li>
+            <li><a href="#alarmregeln-der-datenbank">Alarmregeln der Datenbank</a></li>
             <li><a href="#worker">Worker</a></li>
           </ul>
         </li>
@@ -1279,6 +1282,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#transformationsfunktionen-der-webhooks">Transformationsfunktionen der Webhooks</a></li>
             <li><a href="#von-hand-angelegte-secrets">Von Hand angelegte Secrets</a></li>
             <li><a href="#element-call">Element Call</a></li>
+            <li><a href="#metriken">Metriken</a></li>
+            <li><a href="#alarmregeln">Alarmregeln</a></li>
+            <li><a href="#alarmregeln-der-datenbank">Alarmregeln der Datenbank</a></li>
             <li><a href="#worker">Worker</a></li>
           </ul>
         </li>
@@ -1468,7 +1474,18 @@ bleiben daneben bestehen.</li>
 <li><strong>Matrix Authentication Service</strong>: Übernimmt die Anmeldung. Als Upstream-Anbieter ist
 Authentik per OIDC eingebunden; der Matrix-Benutzername kommt aus <code>preferred_username</code>.</li>
 <li><strong>Element Admin</strong>: Web-Oberfläche zur Verwaltung des Homeservers unter
-<code>admin.&lt;matrix-domain&gt;</code>.</li>
+<code>admin.&lt;matrix-domain&gt;</code>. Wer sie benutzen darf, hängt am Attribut
+<code>can_request_admin</code> des Kontos im Authentication Service, nicht an einer
+Einstellung in diesem Verzeichnis. Es trägt genau ein Konto, aus der
+Migration mit syn2mas übernommen; nachsehen und setzen mit
+<code>mas-cli manage list-admin-users</code> beziehungsweise
+<code>mas-cli manage promote-admin &lt;konto&gt;</code> im Pod des Dienstes
+(<code>demote-admin</code> nimmt es zurück). Die Chart-Alternative
+<code>policy.data.admin_users</code> bleibt bewusst leer: Die Dokumentation des
+Dienstes nennt sie die zweite Wahl (&ldquo;If possible, use the
+<code>can_request_admin</code> flag on users instead&rdquo;), und zwei Quellen für dieselbe
+Berechtigung wären eine Falle. Ein Neuaufbau ohne die MAS-Datenbank
+braucht den Befehl also erneut.</li>
 <li><strong>Hookshot</strong>: Brücke, hier nur als Leser von RSS- und Atom-Feeds, erreichbar unter
 <code>/_matrix/hookshot</code> am Namen von Synapse, siehe den Abschnitt Hookshot.</li>
 <li><strong>MatrixRTC</strong> (Element Call): Der Autorisierungsdienst antwortet wie die übrigen
@@ -1516,14 +1533,18 @@ gelöscht, eigene nach 5 Jahren. Die Dateien liegen weiter auf dem PVC <code>mat
 <code>storage.yaml</code>, das als <code>existingClaim</code> übergeben wird; das Chart mountet es auf <code>/media</code> und
 liest <code>/media/media_store</code>.</li>
 <li><strong>Mailversand</strong>: Über Submission (Port 587) mit Anmeldung als <code>matrix@zyria.de</code>,
-<code>require_transport_security: true</code>. Der Mailserver kennt die Absenderadresse
-<code>noreply@matrix.kirchner.social</code> als Eigentum des Kontos <code>matrix</code>, und
-<code>reject_sender_login_mismatch</code> lehnt sie unangemeldet dauerhaft mit 553 ab. Synapse kennt
+<code>require_transport_security: true</code>. Absender ist <code>noreply@kirchner.social</code>, dieselbe
+Adresse wie beim Authentication Service. Sie gehört keinem Postfach, sondern ist dem Konto
+<code>matrix</code> über die Gruppe <code>SendAs-noreply@kirchner.social</code> als Absender erlaubt (siehe
+<code>apps/mailstack/postfix/ldap/ldap_sender_login_match.cf</code>); <code>reject_sender_login_mismatch</code>
+lehnt eine fremde Adresse dauerhaft mit 553 ab. Bis zum 03.12.2026 stand hier
+<code>noreply@matrix.kirchner.social</code>, das Postfix wegen <code>masquerade_domains</code> beim Einliefern
+ohnehin auf die Hauptdomain umgeschrieben hat; Konfiguration und ausgelieferte Adresse
+gehen damit nicht mehr auseinander (pyrox/k3s-prod#1464). Synapse kennt
 kein <code>smtp_pass_path</code> und liest nur, was in der Datei steht, deshalb liegt der ganze
 <code>email</code>-Block im Secret <code>matrix-smtp-config</code> (Schlüssel <code>smtp.yaml</code>), das von Hand angelegt
 wird; das Chart bindet die Datei in die Konfigurationskette jedes Synapse-Prozesses ein. Der
-Init-Container, den die alte Installation dafür brauchte, entfällt. Geprüft wird das am
-gerenderten Manifest durch <code>tests/charts/check_matrix_smtp.py</code> in der Suite <code>charts</code>.</li>
+Init-Container, den die alte Installation dafür brauchte, entfällt.</li>
 <li><strong>Synapse-Einstellungen</strong>: Abweichungen von den Chart-Vorgaben stehen unter
 <code>synapse.additional</code> (Präsenz, öffentliches Raumverzeichnis, Benutzerverzeichnis,
 automatisches Annehmen von Einladungen lokaler Benutzer). <code>suppress_key_server_warning</code>
@@ -1544,14 +1565,14 @@ können, der nie einen Kontakt hinterlegt hat.</li>
 <code>transport: blackhole</code> und sendet von sich aus nichts. Der <code>email</code>-Block liegt wegen des
 SMTP-Kennworts im Secret <code>matrix-mas-mail</code> (Schlüssel <code>3mail.yaml</code>), das von Hand angelegt
 wird, wie <code>matrix-smtp-config</code> bei Synapse. Absender ist <code>noreply@kirchner.social</code>, nicht die
-Subdomain: Postfix schreibt <code>matrix.kirchner.social</code> wegen <code>masquerade_domains</code> ohnehin auf
-die Hauptdomain um (pyrox/k3s-prod#1464), und die hier eingetragene Adresse ist damit die,
-die auch ausgeliefert wird. Darauf setzt <code>account.password_recovery_enabled</code> auf: Die Konten
+Subdomain, seit dem 03.12.2026 übereinstimmend mit Synapse. Erlaubt ist die Adresse über die
+Gruppe <code>SendAs-noreply@kirchner.social</code> mit dem Konto <code>matrix</code> als Mitglied; ohne sie lehnt
+Postfix den Versand mit 553 „not owned“ ab, wie am 25.11.2026 für die Subdomain geschehen,
+bevor deren Gruppe angelegt war (pyrox/k3s-prod#1464). Darauf setzt <code>account.password_recovery_enabled</code> auf: Die Konten
 mit lokalem Passwort können es über einen Mail-Link selbst zurücksetzen. Das wirkt nur für
 ein Konto, das im Dienst eine Adresse hinterlegt hat; am 27.11.2026 war das eines von sechs.
 Die Ratenbegrenzung des Dienstes steht dafür schon vorbelegt (drei Versuche je IP und
-Adresse). Geprüft wird am gerenderten Manifest, dass die Wiederherstellung nicht ohne die
-Mail-Datei eingeschaltet ist (<code>tests/charts/check_matrix_switches.py</code>).</li>
+Adresse). Die Wiederherstellung darf nicht ohne die Mail-Datei eingeschaltet sein.</li>
 <li><strong>Sitzungen und Auftritt des Authentication Service</strong>: <code>matrixAuthenticationService.additional</code>
 trägt neben dem Upstream-Anbieter einen Block mit <code>branding</code> (Name des Dienstes sowie Links
 auf Datenschutz und Impressum auf der öffentlich erreichbaren Anmeldeseite) und
@@ -1623,9 +1644,8 @@ oder entschlüsselt keine Befehle, und es bleibt nur ein Reset (<code>pnpm start
 nach dem alle Clients ein neues, unverifiziertes Brückengerät sehen. Das Volume liegt auf
 Longhorn in der Sicherungsgruppe <code>default</code> und trägt <code>resourcePolicy: keep</code>. Upstream nennt
 die Unterstützung stabil, die zugrundeliegenden Spezifikationsänderungen aber noch nicht.</p>
-<p>Geprüft wird am gerenderten Manifest, dass eingeschaltete Verschlüsselung die drei MSCs in
-Synapse und ein echtes Volume am Pfad des Stores vorfindet; ein <code>emptyDir</code> dort wird
-abgelehnt (<code>tests/charts/check_matrix_switches.py</code>).</p>
+<p>Eingeschaltete Verschlüsselung braucht die drei MSCs in Synapse und ein echtes Volume am
+Pfad des Stores; ein <code>emptyDir</code> dort ist nicht zulässig.</p>
 <p>Einen Feed abonniert man aus dem Raum heraus: den Bot <code>@hookshot</code> einladen, ihm die Rechte
 eines Moderators geben und <code>!hookshot feed &lt;URL&gt;</code> schreiben. <code>!hookshot feed list</code> zeigt die
 Abos des Raums.</p>
@@ -1658,11 +1678,14 @@ Funktion steht im Zustandsereignis der Verbindung
 (<code>uk.half-shot.matrix-hookshot.generic.hook</code>, Schlüssel <code>transformationFunction</code>) und wird
 im Client bearbeitet, nicht hier; Hookshot führt sie in einer eigenen JS-Umgebung mit zwei
 Sekunden Zeitlimit aus.</li>
+<li><code>waitForComplete</code> ist an. Ohne den Schalter antwortet Hookshot sofort mit 202 und schreibt
+die Nachricht trotzdem; Keel 0.21.0 nimmt nur 200 oder 201 als Erfolg, schickte deshalb
+jede Meldung zehnmal und jede Kopie landete im Raum. Mit dem Schalter antwortet Hookshot
+erst nach dem Schreiben, mit 200, und mit 500, wenn die Transformationsfunktion scheitert.</li>
 </ul>
 <p>Die Rechte aus den Chart-Vorgaben erlauben jedem Konto dieses Servers, Verbindungen zu
-verwalten. Geprüft wird am gerenderten Manifest, dass eingeschaltete Webhooks nicht ohne den
-Pfad <code>/_matrix/hookshot</code> am Ingress stehen (<code>tests/charts/check_matrix_switches.py</code>), denn
-sonst gibt Hookshot URLs aus, die 404 antworten.</p>
+verwalten. Eingeschaltete Webhooks brauchen den Pfad <code>/_matrix/hookshot</code> am Ingress, denn
+sonst gibt Hookshot URLs aus, die 404 antworten, und <code>waitForComplete</code>.</p>
 
 <h4 class="relative group">Transformationsfunktionen der Webhooks
     <div id="transformationsfunktionen-der-webhooks" class="anchor"></div>
@@ -1695,13 +1718,12 @@ und niemand soll sie aus einem Matrix-Ereignis rekonstruieren müssen:</p>
 					<td><code>keel</code></td>
 					<td>Rollout-Meldungen von Keel, siehe <code>apps/keel/README.md</code></td>
 			</tr>
-			<tr>
-					<td><code>hookshot-transformations/forgejo.js</code></td>
-					<td><code>forgejo</code></td>
-					<td>Ereignisse der Forgejo-Instanz, siehe <code>apps/forgejo/README.md</code></td>
-			</tr>
 	</tbody>
 </table>
+<p>Für Forgejo gab es hier bis zum 29.11.2026 eine zweite Funktion. Nach einem
+Tag Parallelbetrieb fiel die Entscheidung für Forgejos eigenen Webhook-Typ
+<code>matrix</code>, der ohne eigenen Code auskommt; die Verbindung ist entfernt und die
+Begründung steht in <code>apps/forgejo/README.md</code>.</p>
 <p>Sie werden von Hand in das Zustandsereignis der Verbindung geschrieben, in den
 Schlüssel <code>transformationFunction</code>. Dafür genügt das Appservice-Token aus dem
 Secret <code>matrix-generated</code> (Schlüssel <code>HOOKSHOT_REGISTRATION</code>, Feld <code>as_token</code>):</p>
@@ -1724,6 +1746,9 @@ Secret <code>matrix-generated</code> (Schlüssel <code>HOOKSHOT_REGISTRATION</co
 </span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="s">    print(&#34;HTTP&#34;, r.status)
 </span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="s">PYEOF</span>
 </span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="nb">unset</span> AS</span></span></code></pre></div></div>
+<p>Neben der Funktion trägt das Zustandsereignis die Einstellungen der
+Verbindung. <code>waitForComplete: true</code> ist bei <code>keel</code> nötig, damit Hookshot mit
+HTTP 200 statt 202 antwortet; warum, steht in <code>apps/keel/README.md</code>.</p>
 <p>Ohne Funktion schreibt Hookshot die rohe Nutzlast in den Raum, denn es rendert
 von sich aus nur einen Schlüssel <code>text</code>. Geändert wird eine Funktion in der
 Datei hier und danach erneut gesetzt; der Raum ist die einzige laufende
@@ -1792,6 +1817,33 @@ landet (das Kennwort ist dasselbe, das <code>matrix-smtp-config</code> trägt, a
 </span></span></span><span class="line"><span class="ln">16</span><span class="cl">  --from-file<span class="o">=</span>3mail.yaml<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/3mail.yaml&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="se">\
 </span></span></span><span class="line"><span class="ln">17</span><span class="cl">  <span class="p">|</span> kubectl -n matrix apply -f -
 </span></span><span class="line"><span class="ln">18</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
+<p><code>matrix-smtp-config</code> neu anlegen oder die Absenderadresse ändern, ohne dass das Kennwort auf
+dem Terminal landet. Der Lauf holt die vorhandene Datei, tauscht nur <code>notif_from</code> und zeigt
+die neue Zeile; alles andere bleibt, wie es war:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nv">T</span><span class="o">=</span><span class="k">$(</span>mktemp -d<span class="k">)</span> <span class="o">&amp;&amp;</span> chmod <span class="m">700</span> <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria kubectl -n matrix get secret matrix-smtp-config <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  -o go-template<span class="o">=</span><span class="s1">&#39;{{index .data &#34;smtp.yaml&#34; | base64decode}}&#39;</span> &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/smtp.yaml&#34;</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">cat &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/sender.py&#34;</span> <span class="s">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="s">import sys
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s">
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s">import yaml
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s">
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s">path = sys.argv[1]
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s">with open(path, encoding=&#34;utf-8&#34;) as handle:
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s">    config = yaml.safe_load(handle)
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s">config[&#34;email&#34;][&#34;notif_from&#34;] = &#39;&#34;Matrix kirchner.social&#34; &lt;noreply@kirchner.social&gt;&#39;
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s">with open(path, &#34;w&#34;, encoding=&#34;utf-8&#34;) as handle:
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s">    yaml.safe_dump(config, handle, allow_unicode=True, sort_keys=False)
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s">print(&#34;notif_from:&#34;, config[&#34;email&#34;][&#34;notif_from&#34;])
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">python3 <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/sender.py&#34;</span> <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/smtp.yaml&#34;</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria kubectl -n matrix create secret generic matrix-smtp-config <span class="se">\
+</span></span></span><span class="line"><span class="ln">19</span><span class="cl">  --from-file<span class="o">=</span>smtp.yaml<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/smtp.yaml&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="se">\
+</span></span></span><span class="line"><span class="ln">20</span><span class="cl">  <span class="p">|</span> direnv <span class="nb">exec</span> ~/git/zyria kubectl -n matrix apply -f -
+</span></span><span class="line"><span class="ln">21</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
+<p>Reloader startet Synapse danach von selbst neu, weil das Secret in der Konfigurationskette
+hängt. Eine neue Absenderadresse braucht vorher ihre SendAs-Gruppe im AD, sonst lehnt Postfix
+jeden Versand mit 553 ab.</p>
 
 <h4 class="relative group">Element Call
     <div id="element-call" class="anchor"></div>
@@ -1828,9 +1880,6 @@ feste Adresse gewinnen und STUN liefert nur die IPv4. Ohne die IPv6 bekommt ein 
 einem Netz ohne IPv4 nur einen Kandidaten, den er nicht erreichen kann; eine rohe
 IPv4-Adresse hilft hinter NAT64 nicht. Preis dieser Festlegung: Ändert sich die öffentliche
 IPv4 der Leitung, muss sie hier mitgezogen werden, wie bei den A-Einträgen aller Apps.</p>
-<p>Geprüft wird das am gerenderten Manifest durch <code>tests/charts/check_matrix_rtc.py</code>: Typ,
-Adresse, Adressteilung, Vollständigkeit beider Dienste, die unveränderten Ports sowie je eine
-angekündigte Adresse pro Familie bei abgeschalteter STUN-Ermittlung.</p>
 <p>Zwei Einstellungen, die der Autorisierungsdienst 0.10.0 mitbringt und das Chart nicht
 schreibt, stehen als <code>matrixRTC.extraEnv</code>:</p>
 <table>
@@ -1857,6 +1906,150 @@ schreibt, stehen als <code>matrixRTC.extraEnv</code>:</p>
 			</tr>
 	</tbody>
 </table>
+
+<h4 class="relative group">Metriken
+    <div id="metriken" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Die ServiceMonitors bringt das Chart mit, eines je Komponente. Sieben Ziele entstehen daraus:
+Synapse (Prozess <code>main</code>, Port <code>synapse-metrics</code>), PostgreSQL, Valkey, HAProxy, Hookshot, der
+Autorisierungsdienst und die SFU. Am 06.12.2026 lieferten alle sieben Daten, 12281 Zeitreihen
+im Namespace, darunter 176 verschiedene <code>synapse_*</code>-Metriknamen und 367 des
+PostgreSQL-Exporters.</p>
+<p>Das Chart hängt jedes dieser Objekte an</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">.Capabilities.APIVersions.Has &#34;monitoring.coreos.com/v1/ServiceMonitor&#34;</span></span></code></pre></div></div>
+<p>und diese Prüfung ist unter dem <code>helm template</code> von Kustomize falsch. Argo CD gibt die
+API-Versionen des Clusters mit und rendert die Monitore, ein Arbeitsplatz und die CI nicht:
+Der Render war sieben Ziele kürzer als das Cluster, ohne dass etwas gemeldet wurde, und der
+Patch, der die Relabeling-Regex von Synapse festnagelt, prüfte ein Objekt, das es im Render
+nicht gab. Deshalb nennt der <code>helmCharts</code>-Eintrag in <code>kustomization.yaml</code> die Fähigkeit
+ausdrücklich im Feld <code>apiVersions</code>. Seitdem rendern beide Seiten dasselbe, und der Patch
+schlägt an, wenn das Chart die Regex ändert.</p>
+<p>Im Render müssen alle sieben Monitore da sein, keiner doppelt, und jeder trifft über Labels
+einen Dienst, der den genannten Port auch definiert. Synapse behält die Umschrift auf das
+Label <code>index</code>, mit ausgeschriebenem <code>action</code>. Ohne das <code>action</code> meldet Argo CD den Monitor
+dauerhaft als <code>OutOfSync</code>, weil das CRD den Wert vorbelegt und das gerenderte Manifest nicht.</p>
+<p>Die Datenbankmetriken haben noch keine Alarmregel, siehe das Issue zum
+PostgreSQL-Exporter von Matrix.</p>
+
+<h4 class="relative group">Alarmregeln
+    <div id="alarmregeln" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#alarmregeln" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p><code>prometheus-rules.yaml</code> trägt vier Regeln auf die Synapse-Metriken, alle mit
+<code>area: workloads</code>. Dass ein Prozess ganz fehlt, meldet schon <code>TargetDown</code> aus dem
+kube-prometheus-stack; hier geht es um den laufenden Homeserver. Die Schwellen sind an dieser
+Instanz gemessen, im Fenster vom Cutover (27.11.2026 12:00 UTC) bis zum 02.12.2026 03:00 UTC,
+1333 Messpunkte im Abstand von fünf Minuten:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Regel</th>
+					<th>Schwelle</th>
+					<th>gemessen: p50, p95, Höchstwert</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>SynapseServerErrors</code></td>
+					<td>5xx-Anteil über 2 Prozent, 15 Minuten</td>
+					<td>0, 0, einmal 8 Prozent in einem Messpunkt</td>
+			</tr>
+			<tr>
+					<td><code>SynapseReactorBlocked</code></td>
+					<td>Tickdauer p99 über 200 ms, 15 Minuten</td>
+					<td>1,7 ms, 4,7 ms, 28 ms</td>
+			</tr>
+			<tr>
+					<td><code>SynapseDatabaseSlow</code></td>
+					<td>mittlere Abfragedauer über 100 ms, 15 Minuten</td>
+					<td>2,0 ms, 4,5 ms, 54 ms</td>
+			</tr>
+			<tr>
+					<td><code>SynapseBackgroundProcessesPiling</code></td>
+					<td>über 100 gleichzeitig, 30 Minuten</td>
+					<td>2, 8, einmal 791 in einem Messpunkt</td>
+			</tr>
+	</tbody>
+</table>
+<p>Von 574418 Antworten in dem Fenster waren 33 ein 500 und eine ein 503, also 0,006 Prozent.
+Die beiden Ausreißer sind je ein einzelner Fünf-Minuten-Punkt, deshalb wartet jede Regel
+mindestens eine Viertelstunde.</p>
+<p>Zwei Kandidaten aus dem Issue haben keine Regel bekommen, und das ist Absicht: Das Staging der
+eingehenden Föderation (<code>synapse_federation_server_number_inbound_pdu_in_staging</code> und
+<code>..._oldest_inbound_pdu_in_staging</code>) steht über das ganze Fenster auf null, dort lässt sich
+weder eine Schwelle noch die Einheit des Alters messen. Und das Histogramm der Antwortzeit
+endet bei einem Eimer von zehn Sekunden, wodurch sein p99 in jedem Messpunkt genau auf 10
+liegt; Tickdauer und Datenbankzeit tragen dieselbe Aussage ohne diesen Effekt.</p>
+
+<h4 class="relative group">Alarmregeln der Datenbank
+    <div id="alarmregeln-der-datenbank" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#alarmregeln-der-datenbank" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Die zweite Gruppe <code>matrix-postgres</code> derselben Datei wacht über PostgreSQL. Die Schwellen sind
+am Verlauf dieser Instanz gemessen, im Fenster vom Cutover (27.11.2026 12:00 UTC) bis zum
+06.12.2026 11:30 UTC, 2587 Messpunkte im Abstand von fünf Minuten:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Regel</th>
+					<th>Schwelle</th>
+					<th>gemessen: p50, p95, Höchstwert</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>MatrixPostgresConnectionsHigh</code></td>
+					<td>über 60 Prozent von 256 Verbindungen, 15 Minuten</td>
+					<td>5,5 Prozent, 5,9 Prozent, 8,2 Prozent (etwa 21 Verbindungen)</td>
+			</tr>
+			<tr>
+					<td><code>MatrixPostgresLongTransaction</code></td>
+					<td>offene Transaktion über 300 s, 10 Minuten</td>
+					<td>0 s, 0 s, 0,38 s</td>
+			</tr>
+			<tr>
+					<td><code>MatrixPostgresCacheHitLow</code></td>
+					<td>Trefferquote unter 97 Prozent, 30 Minuten</td>
+					<td>100 Prozent, 100 Prozent, niedrigster Wert 99,07 Prozent</td>
+			</tr>
+			<tr>
+					<td><code>MatrixPostgresDeadlocks</code></td>
+					<td>über vier je Stunde, 5 Minuten</td>
+					<td>kein Ereignis im Fenster, Schwelle nicht gemessen</td>
+			</tr>
+			<tr>
+					<td><code>MatrixPostgresExporterFailing</code></td>
+					<td>Fehler beim Auslesen, 15 Minuten</td>
+					<td>kein Ereignis im Fenster, Schwelle nicht gemessen</td>
+			</tr>
+	</tbody>
+</table>
+<p>Die letzten zwei Regeln haben also keine Messung hinter sich, weil das Ereignis im Fenster nie
+eintrat. Bei den Deadlocks ist die Vier eine Setzung: Ein einzelner Deadlock ist kein Vorfall,
+PostgreSQL bricht eine Transaktion ab und Synapse wiederholt sie. Beim Exporter gibt es nur
+die eine sinnvolle Grenze, nämlich jeden Fehler, denn solange er scheitert, bleiben die vier
+anderen Regeln stumm statt zu feuern; diese Regel trägt deshalb <code>area: monitoring</code>, nicht
+<code>workloads</code>.</p>
+<p>Keine Regel bekam die Größe der Datenbank. <code>synapse</code> lag über das ganze Fenster bei 1,02 GiB
+und wuchs in neun Tagen um 5 MiB; daraus lässt sich weder eine Grenze noch eine Wachstumsrate
+ableiten, die etwas aussagt. Ein Volume, das vollläuft, meldet
+<code>LonghornDiskUsageHigh</code> aus <code>apps/prometheus/cluster-rules.yaml</code>.</p>
 
 <h4 class="relative group">Worker
     <div id="worker" class="anchor"></div>
@@ -2239,14 +2432,14 @@ ServiceMonitore für Synapse, PostgreSQL und HAProxy an.</li>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/vpn-site-a/readme/">
+              href="/posts/homelab/k3s-prod/apps/mastodon/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;VPN Standort A - Tailscale Subnet Router
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Mastodon
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-26T23:37:51&#43;01:00">26 November 2026</time>
+                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
               </span>
             
           
@@ -2255,14 +2448,14 @@ ServiceMonitore für Synapse, PostgreSQL und HAProxy an.</li>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/ansible/shutdown-startup/">
+              href="/posts/homelab/k3s-prod/apps/fritzbox/readme/">
               <span class="leading-6">
-                Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                fritzbox&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2024-10-27T10:00:00&#43;01:00">27 Oktober 2024</time>
+                <time datetime="2026-12-09T02:55:31&#43;01:00">9 Dezember 2026</time>
               </span>
             
           

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Eck on Zyria</title>
+    <link>https://zyria.de/tags/eck/</link>
+    <description>Recent content in Eck on Zyria</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>de-de</language>
+    <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
+    <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
+    
+    <lastBuildDate>Wed, 09 Dec 2026 02:42:48 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/eck/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>ECK-Operator</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/eck-operator/readme/</link>
+      <pubDate>Wed, 02 Dec 2026 05:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/eck-operator/readme/</guid>
+      <description>Dieses Dokument beschreibt den ECK-Operator, der Elasticsearch-Cluster als Kubernetes-Ressourcen betreibt.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

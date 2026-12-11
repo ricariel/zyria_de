@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T13:11:41+02:00">
-		<meta property="article:modified_time" content="2026-11-27T16:36:33+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:55:31+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Keel">
 		<meta property="article:tag" content="Updates">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T13:11:41\u002b02:00",
     "datePublished": "2025-10-17T13:11:41\u002b02:00",
     
-    "dateModified": "2026-11-27T16:36:33\u002b01:00",
+    "dateModified": "2026-12-09T02:55:31\u002b01:00",
     
     "keywords": ["kubernetes","keel","updates"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/keel/readme/",
-    "wordCount": "737"
+    "wordCount": "1299"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T13:11:41&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-27T16:36:33&#43;01:00">Aktualisiert: 27 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>737 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T13:11:41&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:55:31&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1299 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1151,6 +1151,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
       </ul>
     </li>
   </ul>
@@ -1179,6 +1180,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
+        <li><a href="#metriken-und-alarme">Metriken und Alarme</a></li>
       </ul>
     </li>
   </ul>
@@ -1364,7 +1366,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <ul>
 <li><strong>Polling</strong>: Keel ist so konfiguriert, dass es stündlich nach Updates sucht (<code>@every 1h</code>).</li>
 <li><strong>Helm-Provider</strong>: Die Unterstützung für Helm v3 ist aktiviert, sodass Keel auch Helm-Releases aktualisieren kann.</li>
-<li><strong>Ressourcen</strong>: Das CPU-Limit steht auf 500m statt auf dem Chart-Standard 100m, der beim stündlichen Polling rund 72 % der CFS-Perioden drosselte (<code>CPUThrottlingHigh</code>).</li>
+<li><strong>Ressourcen</strong>: Das CPU-Limit steht auf einem Kern statt auf dem Chart-Standard 100m, der beim stündlichen Polling rund 72 % der CFS-Perioden drosselte (<code>CPUThrottlingHigh</code>); 500m drosselten noch rund 30 %. Die Speichergrenze liegt bei 256Mi statt 128Mi: Am 06.12.2026 lag der Working Set im Mittel bei 96 MiB und in der Spitze über 30 Tage bei 126,3 MiB, also knapp unter dem Chart-Standard.</li>
 <li><strong>Updates von Keel selbst</strong>: Das Image <code>latest</code> ist per Digest gepinnt und wird von Renovate gepflegt. Einen Self-Update-Mechanismus nutzt das Setup nicht.</li>
 <li><strong>Ingress</strong>: Der Zugriff auf die Keel-Weboberfläche wird über einen Ingress mit einem Hostnamen ermöglicht. Der Zugriff ist durch Authentik geschützt.</li>
 <li><strong>Benachrichtigungen</strong>: Keel rollt eigene Images ohne Pull Request aus, sobald derselbe Tag neu gebaut wurde. Damit das nicht unbemerkt bleibt, meldet es jede Aktualisierung als Webhook an Hookshot, das sie in einen Matrix-Raum schreibt (<code>NOTIFICATION_LEVEL</code> steht auf <code>info</code>, also auch Erfolge).</li>
@@ -1394,12 +1396,30 @@ Er kommt aus dem Secret <code>keel-notifications</code>, das ein Kustomize-Patch
 <code>kustomization.yaml</code> als zweites <code>envFrom</code> anhängt, <code>optional: true</code>. Deshalb bleibt
 <code>webhook.enabled</code> in <code>values.yaml</code> auf <code>false</code>, denn sonst schriebe das Chart die Variable
 mit einem leeren Wert aus den Werten und würde das Secret überdecken.</p>
+<p>Der Webhook-Sender wertet nur 200 und 201 als Erfolg und versucht es sonst bis zu zehnmal,
+mit Pausen von einer Sekunde bis gut vier Minuten. Solange er wiederholt, wartet die nächste
+Aktualisierung. Hookshot muss deshalb mit <code>waitForComplete: true</code> laufen
+(<code>apps/matrix/values.yaml</code>); mit der Vorgabe antwortet es 202, und jede Meldung steht
+zehnmal im Raum. Ein Log mit <code>got status 202, expected 200/201</code> heißt, dass der Schalter fehlt.</p>
 <blockquote><p><strong>Die URL steht im Log.</strong> Keel 0.21.0 protokolliert beim Start den vollständigen Endpunkt
 (<code>&quot;endpoint&quot;: s.endpoint</code> ohne Redaktion; erst eine spätere Fassung kürzt ihn mit
 <code>notification.SafeURL</code>). Das Pod-Log geht über Fluent Bit nach OpenObserve und liegt dort
 90 Tage. Wer dieses Log lesen kann, kann in den Zielraum schreiben. Bewusst in Kauf
 genommen am 27.11.2026; wird das Log breiter zugänglich oder gelangt es nach außen, ist
 die Verbindung im Raum zu löschen und neu anzulegen, damit die URL sich ändert.</p>
+</blockquote><p>Eine zweite Eigenheit steckt im Statuscode der Antwort.</p>
+<blockquote><p><strong>Die Verbindung braucht <code>waitForComplete</code>.</strong> Keel 0.21.0 wertet nur HTTP
+200 und 201 als Erfolg (<code>resp.StatusCode != 200 &amp;&amp; resp.StatusCode != 201</code>
+in <code>extension/notification/webhook/webhook.go</code>). Hookshot antwortet aber mit
+202, solange es nicht auf die Verarbeitung wartet: In <code>src/generic/Router.ts</code>
+fällt die Antwort ohne gesetztes <code>response.successful</code> auf
+<code>StatusCodes.ACCEPTED</code>. Keel hält die Zustellung dann für gescheitert und
+wiederholt sie zehnmal mit wachsendem Abstand, wobei jeder Versuch eine
+Nachricht im Raum erzeugt; am 30.11.2026 wurden so aus einer Rollout-Meldung
+elf. Mit <code>waitForComplete: true</code> im Zustandsereignis der Verbindung kommt 200
+und Keel ist zufrieden. Gemessen danach: Antwortzeit 0,29 bis 0,33 Sekunden,
+bei einem HTTP-Timeout von 5 Sekunden in Keel und einem
+Verarbeitungs-Zeitlimit von 5 Sekunden in Hookshot.</p>
 </blockquote><p>Einrichten in dieser Reihenfolge:</p>
 <ol>
 <li>
@@ -1425,8 +1445,9 @@ Konfigurations-Widget, auf das der Bot beim Einladen verweist, ist hier nicht nu
 <code>webhook</code> nennen.</p>
 </li>
 <li>
-<p>Im Zustandsereignis der Verbindung eine Transformationsfunktion setzen, sonst steht das
-rohe JSON im Raum. Keels Nutzlast führt die Felder <code>name</code>, <code>message</code>, <code>createdAt</code>, <code>type</code>,
+<p>Im Zustandsereignis der Verbindung <code>waitForComplete: true</code> und eine
+Transformationsfunktion setzen; ohne die Funktion steht das rohe JSON im
+Raum, ohne den Schalter kommt jede Meldung elffach. Keels Nutzlast führt die Felder <code>name</code>, <code>message</code>, <code>createdAt</code>, <code>type</code>,
 <code>level</code>, <code>resourceKind</code>, <code>identifier</code> und <code>metadata</code>:</p>
 </li>
 </ol>
@@ -1462,6 +1483,47 @@ rohe JSON im Raum. Keels Nutzlast führt die Felder <code>name</code>, <code>mes
 <li><strong>Authentik</strong>: Wird zur Absicherung des Web-Frontends verwendet.</li>
 <li><strong>cert-manager</strong>: Wird für die automatische Bereitstellung von TLS-Zertifikaten benötigt.</li>
 </ul>
+
+<h3 class="relative group">Metriken und Alarme
+    <div id="metriken-und-alarme" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-und-alarme" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Keel liefert Prometheus-Metriken auf seinem einzigen Port (9300, Portname <code>keel</code>). Das Chart bringt keinen ServiceMonitor mit, deshalb steht er als <code>servicemonitor.yaml</code> im Repository.</p>
+<p>Vier Serien sind Keels eigene, und keine davon trägt ein Präfix: <code>kubernetes_versioned_updates_total</code>, <code>pending_approvals</code>, <code>poll_trigger_tracked_images</code> und <code>registries_scanned_total</code>. Namen wie <code>pending_approvals</code> sagen in einer gemeinsamen Datenbank nichts und kollidieren mit jedem anderen Exporter, der dasselbe Wort wählt; der ServiceMonitor zieht sie deshalb per <code>metricRelabelings</code> auf <code>keel_*</code>. Alles weitere am Endpunkt ist <code>go_*</code> und <code>process_*</code>.</p>
+<p>Einen Zähler für fehlgeschlagene Updates hat Keel nicht. Ein Alarm auf „Update gescheitert&quot; ist damit unmöglich, und die beiden Regeln in <code>prometheus-rules.yaml</code> (Gruppe <code>keel</code>) prüfen stattdessen, dass Keel überhaupt noch arbeitet. Das ist nötig, weil ein stillgelegtes Keel genauso aussieht wie ein Keel ohne Arbeit: Der Pod läuft, der Endpunkt antwortet, und eigene Images werden einfach nicht mehr ausgerollt.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Alarm</th>
+					<th>Bedingung</th>
+					<th>Schwere</th>
+					<th>Warum</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>KeelPollingStalled</code></td>
+					<td><code>increase(keel_registries_scanned_total[3h]) == 0 and keel_registries_scanned_total offset 3h</code>, 10 min</td>
+					<td>warning</td>
+					<td>Drei verpasste Abfragen bei <code>@every 1h</code>; neue Builds kommen nicht mehr an</td>
+			</tr>
+			<tr>
+					<td><code>KeelTracksNoImages</code></td>
+					<td><code>keel_poll_trigger_tracked_images == 0</code>, 30 min</td>
+					<td>warning</td>
+					<td>Keel führt keine Images mehr, etwa weil Annotationen oder API-Rechte fehlen</td>
+			</tr>
+	</tbody>
+</table>
+<p>Die Fenster stammen aus <code>polling.defaultSchedule</code> in <code>values.yaml</code> (<code>@every 1h</code>), nicht aus einer Messung des Verlaufs: Die Serien entstehen erst seit dem 06.12.2026. Auf <code>keel_pending_approvals</code> gibt es bewusst keinen Alarm, weil Keel hier im Auto-Modus läuft und Freigaben nicht vorkommen.</p>
+<p>Der Zusatz <code>offset 3h</code> in <code>KeelPollingStalled</code> ist der Wächter gegen eine junge Zeitreihe. <code>increase</code> über drei Stunden einer Reihe, die Prometheus seit fünf Minuten führt, ist Null; ohne den Zusatz feuert die Regel nach jedem Rollout von Keel oder von Prometheus und bleibt eine Stunde laut. Am 06.12.2026 direkt nach dem ersten Scrape gemessen: Der Zähler stand bei 142 je Image und stieg, die Regel war trotzdem für alle fünf Images <code>pending</code>. Der Offset-Vektor trifft dieselbe Reihe, eine Reihe ohne Vergangenheit liefert also keinen Treffer und keinen Alarm.</p>
+<p>ServiceMonitor und PrometheusRule müssen im Render landen, und jeder Alarm
+trägt ein <code>area</code> mit Panel.</p>
 
           
           

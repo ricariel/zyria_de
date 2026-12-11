@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-08-18T14:52:07+02:00">
-		<meta property="article:modified_time" content="2026-11-25T23:58:49+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Coredns">
 		<meta property="article:tag" content="Dns">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-08-18T14:52:07\u002b02:00",
     "datePublished": "2025-08-18T14:52:07\u002b02:00",
     
-    "dateModified": "2026-11-25T23:58:49\u002b01:00",
+    "dateModified": "2026-12-09T02:42:48\u002b01:00",
     
     "keywords": ["kubernetes","coredns","dns"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/nameserver/readme/",
-    "wordCount": "703"
+    "wordCount": "699"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-25T23:58:49&#43;01:00">Aktualisiert: 25 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>703 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>699 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1398,7 +1398,7 @@ beantwortet dieser Resolver die eigenen öffentlichen Namen mit ihrer internen
 Adresse, genau wie das CoreDNS des Clusters in <code>apps/coredns</code>. Beide Blöcke
 erzeugt <code>bin/split-dns-build.py</code> aus <code>apps/*/dns-records.yaml</code>; nach einer
 Änderung dort den Generator mit <code>--write</code> laufen lassen, der Pre-commit-Hook
-<code>split-dns-region</code> und die Suite <code>split-dns</code> halten beide Dateien nach.</p>
+<code>split-dns-region</code> hält beide Dateien nach.</p>
 <p>Wen das betrifft: alles, was diesen Resolver fragt, also das Tailnet-DNS,
 homer und was statisch auf die LoadBalancer-Adresse dieses Services zeigt.
 <strong>Nicht</strong> die LAN-Clients per

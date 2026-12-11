@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-21T22:34:39+01:00">
-		<meta property="article:modified_time" content="2026-11-21T22:34:39+01:00">
+		<meta property="article:published_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-21T22:34:39\u002b01:00",
-    "datePublished": "2026-11-21T22:34:39\u002b01:00",
+    "dateCreated": "2026-12-09T02:42:48\u002b01:00",
+    "datePublished": "2026-12-09T02:42:48\u002b01:00",
     
-    "dateModified": "2026-11-21T22:34:39\u002b01:00",
+    "dateModified": "2026-12-09T02:42:48\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/",
-    "wordCount": "354"
+    "wordCount": "579"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-21T22:34:39&#43;01:00">21 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>354 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>579 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1411,7 +1411,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Anwendung wird als generisches <code>app-template</code> Helm-Chart von <a href="https://bjw-s-labs.github.io/helm-charts"  target="_blank" rel="noreferrer">BJW-S Labs</a> bereitgestellt. Das verwendete Docker-Image ist <code>ghcr.io/linuxserver/plex</code>.</p>
+<p>Die Anwendung wird mit dem Helm-Chart <code>plex-media-server</code> bereitgestellt, das Plex selbst herausgibt (<a href="https://github.com/plexinc/pms-docker"  target="_blank" rel="noreferrer">plexinc/pms-docker</a>, Verzeichnis <code>charts/plex-media-server</code>). Das Chart liegt gevendort unter <code>charts/plex-media-server-&lt;version&gt;/</code>. Das Image ist <code>plexinc/pms-docker</code>. Bis Dezember 2026 lief die App auf <code>app-template</code> mit <code>linuxserver/plex</code>; der Umzug ist in pyrox/k3s-prod#1564 beschrieben.</p>
 
 <h3 class="relative group">Dokumentation
     <div id="dokumentation" class="anchor"></div>
@@ -1456,12 +1456,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h4>
 <ul>
-<li><strong>LoadBalancer</strong>: Der Plex-Server ist über einen <code>LoadBalancer</code>-Service auf Port <code>32400</code> im lokalen Netzwerk erreichbar, um eine optimale Streaming-Leistung zu gewährleisten.</li>
-<li><strong>Ingress</strong>: Zusätzlich ist die Weboberfläche über einen Ingress mit einem Hostnamen erreichbar.</li>
-<li><strong>Hardware-Transcoding</strong>: Das <code>/dev/dri</code>-Gerät des Host-Systems wird in den Pod durchgereicht. Dies ermöglicht es Plex, die integrierte GPU (Intel Quick Sync Video) für die Hardware-beschleunigte Videotranskodierung zu nutzen, was die CPU-Last erheblich reduziert.</li>
-<li><strong>Speicher</strong>: Konfiguration und Medienbibliotheken liegen auf Longhorn-Volumes, eingebunden über bestehende PVCs. Als <code>hostPath</code> wird nur <code>/dev/dri</code> durchgereicht.</li>
+<li><strong>Workload</strong>: Das Chart legt ein StatefulSet <code>plex</code> mit einem Replikat an. Bei einem Update wird der alte Pod beendet, bevor der neue startet, sodass nie zwei Server dieselbe Datenbank öffnen.</li>
+<li><strong>LoadBalancer</strong>: Der Service <code>plex</code> ist über MetalLB auf Port <code>32400</code> im lokalen Netz erreichbar, per IPv4 und IPv6. Das Chart kennt kein <code>ipFamilyPolicy</code>; <code>kustomization.yaml</code> setzt <code>RequireDualStack</code> per Patch.</li>
+<li><strong>Ingress</strong>: Die Weboberfläche ist zusätzlich über einen Ingress mit TLS erreichbar. <code>ADVERTISE_IP</code> hält <code>customConnections</code> auf dem öffentlichen Namen mit Port 443; das Image schreibt den Wert bei jedem Start in <code>Preferences.xml</code>. Plex nimmt ihn nur als URL mit <code>https://</code> an.</li>
+<li><strong>Speicher</strong>: Konfiguration und Medien liegen auf Longhorn-Volumes mit statisch angelegten PVs (<code>storage.yaml</code>). <code>plex-config</code> ist per <code>pms.configExistingClaim</code> eingebunden, die Medien per <code>extraVolumes</code>. <code>/transcode</code> ist ein <code>emptyDir</code> des Charts auf der Platte des Nodes, ohne Größengrenze.</li>
+<li><strong>Benutzer</strong>: <code>PLEX_UID</code> und <code>PLEX_GID</code> entsprechen dem Besitzer der vorhandenen Dateien in <code>plex-config</code>. Mit anderen Werten ändert das Image beim Start den Besitzer des ganzen Volumes.</li>
+<li><strong>Transcoding</strong>: Plex transkodiert in Software. Die k3s-Nodes sind VMs, deren einzige GPU die virtuelle virtio-GPU ist; die iGPU der Hosts ist an keine VM durchgereicht. <code>/dev/dri</code> wird trotzdem in den Pod gereicht, damit ein späteres Passthrough nur den Node betrifft. Plex findet dort heute kein nutzbares Gerät (<code>opening hw device failed</code> im Log bei jedem Transcode); das Image nimmt seinen Benutzer beim Start in die Gruppen der Geräte auf.</li>
 <li><strong>Datenlokalität</strong>: <code>plex-tv</code> und <code>plex-movies</code> stehen in Longhorn auf <code>dataLocality: disabled</code>, abweichend vom Cluster-Standard <code>best-effort</code>. Zieht der Pod auf einen anderen Node, liest er die Medien über das Storage-Netz, statt dass Longhorn ein lokales Replikat der großen Volumes kopiert. Eine solche Kopie hat am 19.10.2026 etcd blockiert. Die Einstellung liegt am Longhorn-Volume, nicht in diesem Verzeichnis, weil die PVs statisch angelegt sind: <code>kubectl patch volumes.longhorn.io -n longhorn-system plex-tv --type merge -p '{&quot;spec&quot;:{&quot;dataLocality&quot;:&quot;disabled&quot;}}'</code>. <code>plex-config</code> bleibt auf <code>best-effort</code>.</li>
-<li><strong>Updates</strong>: Das Image ist per Digest gepinnt, Renovate schlägt neue Builds als PR vor. Keel ist für Plex abgeschaltet, weil LinuxServer denselben Versionstag regelmäßig neu baut und jeder neue Digest einen Neustart ausgelöst hätte.</li>
+<li><strong>Ressourcen und Probes</strong>: Requests und die Speichergrenze beruhen auf 30 Tagen Messung vor dem Umzug; eine CPU-Grenze fehlt bewusst, weil Drosselung einen Transcode stocken lässt. Alle Probes fragen <code>/identity</code> ab, das ohne Token antwortet.</li>
+<li><strong>Updates</strong>: Das Image ist per Digest am Tag gepinnt, Renovate schlägt neue Versionen als PR vor. Die Tags tragen den Build-Hash als Suffix; die Regel dafür steht in <code>renovate.json5</code>. Das Image aktualisiert PMS mit festem Versionstag nicht selbst. Keel ist für Plex abgeschaltet, weil früher jeder neue Digest des LinuxServer-Images einen Neustart auslöste.</li>
 </ul>
 
 <h3 class="relative group">Installation
@@ -1474,7 +1477,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Die Anwendung wird mittels Kustomize und Helm durch ArgoCD im Kubernetes-Cluster bereitgestellt. Die Konfiguration befindet sich im <code>apps/plex</code>-Verzeichnis. Eine manuelle Installation kann mit folgendem Befehl durchgeführt werden:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl kustomize --enable-helm apps/plex <span class="p">|</span> kubectl apply -n plex -f -</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl kustomize --enable-helm --load-restrictor LoadRestrictionsNone apps/plex <span class="p">|</span> kubectl apply -n plex -f -</span></span></code></pre></div></div>
 
 <h3 class="relative group">Abhängigkeiten
     <div id="abhängigkeiten" class="anchor"></div>
@@ -1724,14 +1727,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/paperless/readme/">
+              href="/posts/homelab/k3s-prod/apps/vpn-site-a/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Paperless-ngx
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;VPN Standort A - Tailscale Subnet Router
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T11:44:21&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
               </span>
             
           
@@ -1740,14 +1743,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/localkit/readme/">
+              href="/posts/homelab/k3s-prod/apps/mastodon/readme/">
               <span class="leading-6">
-                Localkit&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Mastodon&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-21T22:34:39&#43;01:00">21 November 2026</time>
+                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
               </span>
             
           

@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-20T14:23:44+02:00">
-		<meta property="article:modified_time" content="2026-11-25T22:40:33+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Nextcloud">
 		<meta property="article:tag" content="Dateien">
@@ -160,8 +160,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-20T14:23:44\u002b02:00",
     "datePublished": "2025-10-20T14:23:44\u002b02:00",
     
-    "dateModified": "2026-11-25T22:40:33\u002b01:00",
+    "dateModified": "2026-12-09T02:42:48\u002b01:00",
     
     "keywords": ["kubernetes","nextcloud","dateien"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/nextcloud/readme/",
-    "wordCount": "5939"
+    "wordCount": "6579"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-20T14:23:44&#43;02:00">20 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-25T22:40:33&#43;01:00">Aktualisiert: 25 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5939 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-20T14:23:44&#43;02:00">20 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>6579 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1143,17 +1143,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#quelle">Quelle</a></li>
         <li><a href="#komponenten">Komponenten</a></li>
         <li><a href="#dokumentation">Dokumentation</a></li>
-        <li><a href="#funktion">Funktion</a></li>
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#sftp-zugang-zum-datenvolumen">SFTP-Zugang zum Datenvolumen</a></li>
             <li><a href="#app-updates">App-Updates</a></li>
-            <li><a href="#php-fpm-tuning">php-fpm-Tuning</a></li>
-            <li><a href="#nachtrag-24082026--cpu-limit-opcache-ptrace">Nachtrag 24.08.2026 — CPU-Limit, Opcache, ptrace</a></li>
-            <li><a href="#aufloesung-25082026--es-war-dns">Aufloesung 25.08.2026 — es war DNS</a></li>
-            <li><a href="#abgleich-mit-der-nextcloud-doku">Abgleich mit der Nextcloud-Doku</a></li>
-            <li><a href="#request-protokollierung">Request-Protokollierung</a></li>
+            <li><a href="#php-und-php-fpm">PHP und php-fpm</a></li>
             <li><a href="#caching-und-file-locking">Caching und File-Locking</a></li>
             <li><a href="#trusted-proxies">Trusted Proxies</a></li>
             <li><a href="#collabora-online-nextcloud-office">Collabora Online (Nextcloud Office)</a></li>
@@ -1163,7 +1158,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#icloud-drive-und-notizen-icloud-backup">iCloud Drive und Notizen (icloud-backup)</a></li>
           </ul>
         </li>
-        <li><a href="#installation">Installation</a></li>
+        <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
+        <li><a href="#metriken-der-anwendung">Metriken der Anwendung</a></li>
+        <li><a href="#secrets">Secrets</a></li>
+        <li><a href="#umstieg-auf-das-offizielle-chart">Umstieg auf das offizielle Chart</a></li>
+        <li><a href="#lokale-validierung">Lokale Validierung</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
     </li>
@@ -1185,17 +1184,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#quelle">Quelle</a></li>
         <li><a href="#komponenten">Komponenten</a></li>
         <li><a href="#dokumentation">Dokumentation</a></li>
-        <li><a href="#funktion">Funktion</a></li>
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#sftp-zugang-zum-datenvolumen">SFTP-Zugang zum Datenvolumen</a></li>
             <li><a href="#app-updates">App-Updates</a></li>
-            <li><a href="#php-fpm-tuning">php-fpm-Tuning</a></li>
-            <li><a href="#nachtrag-24082026--cpu-limit-opcache-ptrace">Nachtrag 24.08.2026 — CPU-Limit, Opcache, ptrace</a></li>
-            <li><a href="#aufloesung-25082026--es-war-dns">Aufloesung 25.08.2026 — es war DNS</a></li>
-            <li><a href="#abgleich-mit-der-nextcloud-doku">Abgleich mit der Nextcloud-Doku</a></li>
-            <li><a href="#request-protokollierung">Request-Protokollierung</a></li>
+            <li><a href="#php-und-php-fpm">PHP und php-fpm</a></li>
             <li><a href="#caching-und-file-locking">Caching und File-Locking</a></li>
             <li><a href="#trusted-proxies">Trusted Proxies</a></li>
             <li><a href="#collabora-online-nextcloud-office">Collabora Online (Nextcloud Office)</a></li>
@@ -1205,7 +1199,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#icloud-drive-und-notizen-icloud-backup">iCloud Drive und Notizen (icloud-backup)</a></li>
           </ul>
         </li>
-        <li><a href="#installation">Installation</a></li>
+        <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
+        <li><a href="#metriken-der-anwendung">Metriken der Anwendung</a></li>
+        <li><a href="#secrets">Secrets</a></li>
+        <li><a href="#umstieg-auf-das-offizielle-chart">Umstieg auf das offizielle Chart</a></li>
+        <li><a href="#lokale-validierung">Lokale Validierung</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
     </li>
@@ -1345,7 +1343,16 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Anwendung wird als generisches <code>app-template</code> Helm-Chart von <a href="https://bjw-s-labs.github.io/helm-charts"  target="_blank" rel="noreferrer">BJW-S Labs</a> bereitgestellt. Das verwendete Docker-Image ist <code>ghcr.io/linuxserver/nextcloud</code>.</p>
+<p>Nextcloud kommt aus dem offiziellen Chart
+<a href="https://github.com/nextcloud/helm"  target="_blank" rel="noreferrer">nextcloud/helm</a> mit dem Image
+<code>git.zyria.de/pyrox/nextcloud</code> aus pyrox/nextcloud-docker: das offizielle
+Image <code>nextcloud</code> in der Variante <code>fpm</code> (Debian) plus smbclient. php-fpm im
+Container <code>nextcloud</code>, davor nginx als Sidecar (<code>nginx-unprivileged</code>, Port
+8080). zyria braucht kein SMB; das eigene Image läuft hier, damit zyria und
+cdp gleich gebaut bleiben, und php-fpm und Cron laufen darauf. Bis Dezember
+2026 lief alles in einem Pod aus <code>app-template</code> mit dem Image von
+LinuxServer; der Wechsel ist unter „Umstieg auf das offizielle Chart“
+beschrieben, Plan und Stand in pyrox/ops#78.</p>
 
 <h3 class="relative group">Komponenten
     <div id="komponenten" class="anchor"></div>
@@ -1356,18 +1363,86 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Diese Nextcloud-Instanz besteht aus mehreren Komponenten, die zusammenarbeiten:</p>
-<ul>
-<li><strong>Nextcloud:</strong> Die Hauptanwendung, die die Dateihosting- und Kollaborationsfunktionen bereitstellt.</li>
-<li><strong>MariaDB:</strong> Die relationale Datenbank, die zur Speicherung der Metadaten von Nextcloud verwendet wird.</li>
-<li><strong>Redis:</strong> Ein In-Memory-Datenspeicher, der für Caching und Dateisperren verwendet wird, um die Leistung zu verbessern.</li>
-<li><strong>ClamAV:</strong> Eine Antiviren-Engine, die hochgeladene Dateien auf Malware scannt.</li>
-<li><strong>PhpMyAdmin:</strong> Ein webbasiertes Verwaltungstool für die MariaDB-Datenbank, verfügbar unter <code>/php</code>.</li>
-<li><strong>icloudpd:</strong> spiegelt iCloud-Fotos in die Nextcloud, siehe „iCloud-Fotos (icloudpd)“.</li>
-<li><strong>vdirsyncer:</strong> kopiert iCloud-Kontakte und -Kalender in die Nextcloud, siehe „iCloud-Kontakte und -Kalender (vdirsyncer)“.</li>
-<li><strong>icloud-backup:</strong> kopiert iCloud Drive und iCloud-Notizen in die Nextcloud, siehe „iCloud Drive und Notizen (icloud-backup)“.</li>
-<li><strong>app-update:</strong> aktualisiert nachts die Nextcloud-Apps und rollt gescheiterte Updates zurück, siehe „App-Updates“.</li>
-</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Workload</th>
+					<th>Quelle</th>
+					<th>Werte</th>
+					<th>Aufgabe</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Deployment <code>nextcloud</code></td>
+					<td>Chart <code>nextcloud</code></td>
+					<td><code>values.yaml</code></td>
+					<td>php-fpm und nginx</td>
+			</tr>
+			<tr>
+					<td>CronJob <code>nextcloud-cron</code></td>
+					<td>Chart <code>nextcloud</code></td>
+					<td><code>values.yaml</code></td>
+					<td><code>cron.php</code> alle fünf Minuten</td>
+			</tr>
+			<tr>
+					<td>StatefulSet <code>nextcloud-mariadb</code></td>
+					<td>CloudPirates <code>mariadb</code></td>
+					<td><code>values-database.yaml</code></td>
+					<td>Datenbank</td>
+			</tr>
+			<tr>
+					<td>StatefulSet <code>nextcloud-redis</code></td>
+					<td>CloudPirates <code>redis</code></td>
+					<td><code>values-redis.yaml</code></td>
+					<td>verteilter Cache und File-Locking, ohne Volume; Exporter als Sidecar (Job <code>nextcloud-redis</code>, Alarme in <code>prometheus-rules.yaml</code>)</td>
+			</tr>
+			<tr>
+					<td>Deployment <code>nextcloud-clamav</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-services.yaml</code></td>
+					<td>Virenscanner für files_antivirus</td>
+			</tr>
+			<tr>
+					<td>Deployment <code>nextcloud-ssh</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-services.yaml</code></td>
+					<td>SFTP auf die Nutzdaten</td>
+			</tr>
+			<tr>
+					<td>Deployment <code>nextcloud-icloudpd</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-services.yaml</code></td>
+					<td>iCloud-Fotos, siehe „iCloud-Fotos (icloudpd)“</td>
+			</tr>
+			<tr>
+					<td>CronJob <code>nextcloud-app-update</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-app-update.yaml</code></td>
+					<td>App-Updates mit Rollback, siehe „App-Updates“</td>
+			</tr>
+			<tr>
+					<td>CronJob <code>nextcloud-vdirsyncer</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-vdirsyncer.yaml</code></td>
+					<td>iCloud-Kontakte und -Kalender</td>
+			</tr>
+			<tr>
+					<td>CronJob <code>nextcloud-icloud-backup</code></td>
+					<td><code>app-template</code></td>
+					<td><code>values-icloud-backup.yaml</code></td>
+					<td>iCloud Drive und Notizen</td>
+			</tr>
+			<tr>
+					<td>Deployment <code>collabora-online</code></td>
+					<td>Chart <code>collabora-online</code></td>
+					<td><code>values-collabora.yaml</code></td>
+					<td>Nextcloud Office</td>
+			</tr>
+	</tbody>
+</table>
+<p>phpMyAdmin gibt es nicht mehr; die Datenbank erreicht man per
+<code>kubectl exec</code> in <code>sts/nextcloud-mariadb</code>.</p>
 
 <h3 class="relative group">Dokumentation
     <div id="dokumentation" class="anchor"></div>
@@ -1379,29 +1454,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <ul>
-<li><a href="https://docs.nextcloud.com/"  target="_blank" rel="noreferrer">Nextcloud Documentation</a></li>
-<li><a href="https://mariadb.com/kb/en/"  target="_blank" rel="noreferrer">MariaDB Documentation</a></li>
-<li><a href="https://redis.io/documentation"  target="_blank" rel="noreferrer">Redis Documentation</a></li>
-<li><a href="https://www.clamav.net/documents"  target="_blank" rel="noreferrer">ClamAV Documentation</a></li>
-<li><a href="https://www.phpmyadmin.net/docs/"  target="_blank" rel="noreferrer">PhpMyAdmin Documentation</a></li>
-</ul>
-
-<h3 class="relative group">Funktion
-    <div id="funktion" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#funktion" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Nextcloud ist die zentrale Plattform für das Datei-Hosting und die Zusammenarbeit. Sie besteht aus mehreren Diensten, die in einem Pod zusammengefasst sind:</p>
-<ul>
-<li><strong>Nextcloud</strong>: Die Hauptanwendung (PHP), die die Weboberfläche und die APIs bereitstellt.</li>
-<li><strong>MariaDB</strong>: Die Datenbank, in der alle Metadaten, Benutzerinformationen und Konfigurationen gespeichert werden.</li>
-<li><strong>Redis</strong>: Dient als schneller In-Memory-Cache und für das Transactional File Locking, um die Leistung zu verbessern.</li>
-<li><strong>ClamAV</strong>: Ein Virenscanner, der hochgeladene Dateien automatisch auf Malware überprüft.</li>
-<li><strong>phpMyAdmin</strong>: Eine Weboberfläche zur Verwaltung der MariaDB-Datenbank wird ebenfalls bereitgestellt.</li>
+<li><a href="https://docs.nextcloud.com/server/latest/admin_manual/"  target="_blank" rel="noreferrer">Nextcloud Admin Manual</a></li>
+<li><a href="https://github.com/nextcloud/helm"  target="_blank" rel="noreferrer">Nextcloud Helm Chart</a></li>
+<li><a href="https://github.com/nextcloud/docker"  target="_blank" rel="noreferrer">Offizielles Image</a></li>
+<li><a href="https://github.com/CloudPirates-io/helm-charts"  target="_blank" rel="noreferrer">CloudPirates Charts</a></li>
+<li><a href="https://docs.clamav.net/"  target="_blank" rel="noreferrer">ClamAV Documentation</a></li>
 </ul>
 
 <h3 class="relative group">Lokale Anpassungen
@@ -1413,7 +1470,6 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Konfiguration erfolgt über die <code>values.yaml</code>-Datei.</p>
 
 <h4 class="relative group">Wichtige Einstellungen
     <div id="wichtige-einstellungen" class="anchor"></div>
@@ -1425,23 +1481,51 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h4>
 <ul>
-<li><strong>Ingress</strong>: Der Zugriff auf die Weboberfläche wird über einen Ingress mit einem Hostnamen ermöglicht.</li>
+<li><strong>Volumes</strong>: <code>nextcloud-html</code> (10Gi) trägt den Webroot, also Code,
+<code>config.php</code> und die Apps aus dem App Store, dazu den Zustand von
+app-update. Die Nutzdaten liegen auf <code>nextcloud-data</code> unter <code>data/</code>, weil
+das Chart dieses Volume fest mit <code>subPath: data</code> einhängt; jeder andere
+Pod, der es einhängt (sftp, icloudpd), braucht denselben Versatz. Alle Dateien gehören <code>www-data</code>
+(uid 33).</li>
+<li><strong>Rechte von <code>data/</code></strong>: Nextcloud verlangt für das Datenverzeichnis
+Besitzer <code>www-data</code> und <code>0770</code>. <code>fsGroup</code> erreicht es nicht, weil das
+kubelet mit <code>OnRootMismatch</code> nur die Wurzel des Volumes ansieht. Der
+Init-Container <code>data-permissions</code> setzt deshalb vor jedem Start Besitzer
+und Rechte von <code>data/</code>, nur auf der obersten Ebene. Ohne ihn scheitert
+eine Installation auf einem frischen Volume oder nach einer
+Wiederherstellung an <code>Cannot create or write into the data directory</code>
+oder <code>Environment not properly prepared</code>.</li>
 <li><strong>Datenbank</strong>: Das MariaDB-Image folgt bewusst <code>lts</code>, ist aber per Digest
 festgehalten. Renovate schlägt neue Digests als PR ohne Automerge vor, weil
 <code>lts</code> auch die Hauptversion wechselt und <code>MARIADB_AUTO_UPGRADE</code> das
 Datenverzeichnis beim Start hochzieht.</li>
+<li><strong>Redis</strong> hält nur Cache und Sperren und läuft ohne Volume; ein Neustart
+verliert nichts, was Nextcloud nicht neu aufbaut.</li>
 <li><strong>Image-Updates</strong>: Alle Images pflegt Renovate, Keel ist nicht im Spiel.
-Nextcloud ist per Digest auf den Versionstag gepinnt, weil LinuxServer
-denselben Tag (<code>35.0.2</code>) mit jedem Build (<code>-lsNNN</code>) neu vergibt; jeder neue
-Build kommt als Digest-Update. Redis hat einen festen Patch-Tag. ClamAV
-bleibt auf dem Versionstag: Das Image wird täglich mit neuen Signaturen neu
-gebaut, <code>freshclam</code> im Container hält die Signaturen aber ohnehin aktuell.
-Jedes Update startet den ganzen Pod und damit Nextcloud kurz neu. Bis
-Oktober 2026 startete Keel den Pod bei neuen Digests beweglicher Tags neu;
-bei <code>IfNotPresent</code> (Redis, ClamAV) nahm der Node dabei das alte Image.</li>
-<li><strong>Speicher</strong>: Alle persistenten Daten (Benutzerdateien, Konfiguration, Datenbank, Redis, ClamAV-Signaturen) liegen auf Longhorn-Volumes.</li>
+Nextcloud steht auf einem festen Versionstag des eigenen Images (<code>0.1.1</code>
+trägt Nextcloud 35.0.3), damit die App-Version nicht still mit dem Chart
+wandert; eine neue Nextcloud-Version kommt als neues Release von
+pyrox/nextcloud-docker. Das Image wird wöchentlich unter demselben Tag mit
+Debian-Updates neu gebaut, <code>pullPolicy: Always</code> holt den Neubau beim
+nächsten Neustart. Ein neuer Tag startet nur den Nextcloud-Pod neu; der
+Entrypoint führt dabei <code>occ upgrade</code> aus.</li>
 <li><strong>Datenlokalität</strong>: <code>nextcloud-data</code> steht in Longhorn auf <code>dataLocality: disabled</code>, abweichend vom Cluster-Standard <code>best-effort</code>. Zieht der Pod auf einen anderen Node, etwa nach einem Neustart, liest er die Daten über das Storage-Netz, statt dass Longhorn ein lokales Replikat des 400-GiB-Volumes kopiert. Eine solche Kopie hat am 19.10.2026 bei Plex etcd blockiert. Die Einstellung liegt am Longhorn-Volume, nicht in diesem Verzeichnis, weil das PV statisch angelegt ist: <code>kubectl patch volumes.longhorn.io -n longhorn-system nextcloud-data --type merge -p '{&quot;spec&quot;:{&quot;dataLocality&quot;:&quot;disabled&quot;}}'</code>. Die übrigen Volumes der App bleiben auf <code>best-effort</code>.</li>
-<li><strong>Virenscanner</strong>: Der integrierte ClamAV-Dienst ist so konfiguriert, dass er über einen Socket mit der Nextcloud-Anwendung kommuniziert.</li>
+<li><strong>Node-Bindung</strong>: <code>nextcloud-data</code> ist ReadWriteOnce. sftp, icloudpd und
+der Cron-Job laufen deshalb per Pod-Affinität auf dem Node des
+Nextcloud-Pods, icloud-backup auf dem von icloudpd.</li>
+<li><strong>Cron im Rollout-Fenster</strong>: <code>nextcloud-cron</code> wartet vor <code>cron.php</code> darauf,
+dass <code>occ status</code> die App ohne Wartungsmodus meldet, und überspringt den
+Slot nach zwei Minuten mit Exit 0. Rollt die App aus, scheiterte der Job
+vorher: am 05.12.2026 fünf Slots zwischen 08:40 und 09:00 UTC, vier davon
+mit <code>KubeJobFailed</code>, obwohl ein Lauf in diesem Fenster ohnehin nichts tun
+kann und der nächste fünf Minuten später folgt (pyrox/k3s-prod#1605). Preis
+der Lösung: Ein dauerhaft gestörtes Nextcloud lässt den Cron still
+aussetzen, statt zu alarmieren. Sichtbar wird das an der Zeile
+<code>cron: nextcloud is not ready, skipping this slot</code> im Job-Log und an der
+Warnung „Letzter Cron-Lauf&quot; in der Administrationsübersicht.</li>
+<li><strong>Virenscanner</strong>: files_antivirus spricht clamd im Daemon-Modus über TCP
+an (<code>av_host</code> <code>nextcloud-clamav</code>, Port 3310). Den Port öffnet die
+NetworkPolicy nur für Nextcloud und den Cron-Job.</li>
 </ul>
 
 <h4 class="relative group">SFTP-Zugang zum Datenvolumen
@@ -1453,10 +1537,13 @@ bei <code>IfNotPresent</code> (Redis, ClamAV) nahm der Node dabei das alte Image
     </span>
     
 </h4>
-<p>Der Container <code>ssh</code> (<code>lscr.io/linuxserver/openssh-server</code>) gibt das Volume
-<code>nextcloud-data</code> per SFTP heraus, nur mit Schluessel. Nach aussen haengt er
-ueber <code>nextcloud-ssh-service</code> an der geteilten Dienstadresse, nicht an der
-Adresse von Traefik (Adressen und Port in <code>values.yaml</code>, 4022 nach 2222).</p>
+<p>Das Deployment <code>nextcloud-ssh</code> (<code>lscr.io/linuxserver/openssh-server</code>) gibt
+die Nutzdaten (<code>data/</code> auf <code>nextcloud-data</code>) per SFTP heraus, nur mit
+Schluessel und als uid 33 (<code>PUID</code>), damit Nextcloud die Dateien weiter
+verwalten kann. Nach aussen haengt es ueber <code>nextcloud-ssh-service</code> an der
+geteilten Dienstadresse, nicht an der Adresse von Traefik (Adressen und Port
+in <code>values-services.yaml</code>, 4022 nach 2222). Die Hostkeys liegen weiter im
+PVC <code>nextcloud</code>, das <code>app-template</code> fuer den frueheren Pod angelegt hatte.</p>
 <p>Deshalb hat der Zugang in <code>dns-records.yaml</code> seinen eigenen Namen
 <code>sftp.cloud.zyria.de</code>. <code>cloud.zyria.de</code> taugt nicht: Dessen AAAA zeigt seit dem
 21.11.2026 auf Traefik, und dort hoert nichts auf 4022, ein IPv6-Client laeuft
@@ -1491,7 +1578,7 @@ aktualisiert weiter Renovate über das Image.</p>
 <ol>
 <li>Ist die Instanz vor dem Lauf gestört (<code>occ status</code>, <code>status.php</code>,
 Login-Seite), bricht der Job ohne Update ab.</li>
-<li>Das App-Verzeichnis wird nach <code>/config/app-update/backup/&lt;app&gt;</code> kopiert,
+<li>Das App-Verzeichnis wird nach <code>/var/www/app-update/backup/&lt;app&gt;</code> kopiert,
 die alte Version steht daneben in <code>&lt;app&gt;.version</code>.</li>
 <li><code>occ app:update &lt;app&gt;</code>, danach 70 Sekunden Wartezeit, weil Opcache
 geänderte Dateien erst nach <code>opcache.revalidate_freq</code> (60 s) neu liest.</li>
@@ -1500,9 +1587,9 @@ die Route <code>/index.php/apps/&lt;app&gt;/</code> liefert ohne Anmeldung keine
 (vorher nicht schon 5xx), und in <code>nextcloud.log</code> steht seit dem Update kein
 Eintrag der Stufe 3 oder 4 zu dieser App.</li>
 <li>Scheitert eine Prüfung: Wartungsmodus an, das neue Verzeichnis nach
-<code>/config/app-update/failed/&lt;app&gt;</code>, die Sicherung zurück, <code>installed_version</code>
+<code>/var/www/app-update/failed/&lt;app&gt;</code>, die Sicherung zurück, <code>installed_version</code>
 auf die alte Version, Wartungsmodus aus, App wenn nötig wieder aktivieren.
-Die Version kommt auf die Sperrliste <code>/config/app-update/skip</code> und wird
+Die Version kommt auf die Sperrliste <code>/var/www/app-update/skip</code> und wird
 nicht erneut versucht. Alle Mitglieder der Gruppe <code>admin</code> bekommen eine
 Nextcloud-Benachrichtigung, und der Job endet mit Fehler (Alarm
 <code>KubeJobFailed</code>).</li>
@@ -1536,279 +1623,86 @@ die Instanz braucht Handarbeit.</p>
 	</tbody>
 </table>
 <p>Eine gesperrte Version erneut versuchen: die Zeile <code>&lt;app&gt; &lt;version&gt;</code> aus
-<code>/config/app-update/skip</code> entfernen. Von Hand prüfen, was anstünde, ohne
+<code>/var/www/app-update/skip</code> entfernen. Von Hand prüfen, was anstünde, ohne
 etwas zu ändern:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria kubectl -n nextcloud <span class="nb">exec</span> deploy/nextcloud -c nextcloud -- occ app:update --showonly</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria kubectl -n nextcloud <span class="nb">exec</span> deploy/nextcloud -c nextcloud -- php occ app:update --showonly</span></span></code></pre></div></div>
 <p>Einen Lauf außer der Reihe starten:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria kubectl -n nextcloud create job --from<span class="o">=</span>cronjob/nextcloud-app-update app-update-manual</span></span></code></pre></div></div>
 <p>Das Skript kennt zum Testen <code>DRY_RUN=1</code> (nur Gesundheit und anstehende
 Updates), <code>APPS=&quot;&lt;app&gt; ...&quot;</code> (nur diese Apps) und <code>FAIL_CHECK=1</code> (jede
 Prüfung scheitert, um den Rollback zu üben).</p>
 
-<h4 class="relative group">php-fpm-Tuning
-    <div id="php-fpm-tuning" class="anchor"></div>
+<h4 class="relative group">PHP und php-fpm
+    <div id="php-und-php-fpm" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#php-fpm-tuning" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#php-und-php-fpm" aria-label="Anker">#</a>
     </span>
     
 </h4>
-<p><code>php/www2.conf</code> wird als ConfigMap nach <code>/config/php/www2.conf</code> gemountet und
-überschreibt die Pool-Defaults des Images.</p>
-<p>Hintergrund: Das Image liefert <code>pm.max_children = 5</code> aus, und weder
-<code>request_terminate_timeout</code> noch <code>pm.max_requests</code> sind gesetzt. In dieser
-Kombination genügen fünf hängende Requests, um die Instanz bis zum manuellen
-Neustart lahmzulegen — jeder weitere Request läuft dann in den
-60-Sekunden-Timeout von nginx und wird als 504 beantwortet, auch das leere
-<code>/index.php/204</code>. Am 20.08.2026 ist genau das passiert: 5/5 Worker auf 100 %
-CPU, über 18 Minuten CPU-Zeit auf einem einzelnen Request.</p>
-<p>Zwei Dinge hängen zusammen und dürfen nicht getrennt geändert werden:</p>
-<ul>
-<li><code>pm.max_children = 24</code> ist nur vertretbar, <strong>weil</strong> der Nextcloud-Container
-ein CPU-Limit hat. Ohne das Limit könnten 24 Amok-Worker sämtliche Kerne des
-Knotens samt Control Plane belegen. Wer den Wert anhebt, muss das CPU-Limit
-mit anheben — und der Knoten muss die Kerne haben.</li>
-<li><code>request_terminate_timeout = 300</code> räumt hängende Requests ab, während
-<code>request_slowlog_timeout = 5s</code> vorher schon einen vollständigen
-PHP-Backtrace nach <code>/config/log/php/www.slow.log</code> schreibt. Diagnose und
-Stabilität schließen sich hier also nicht aus.</li>
-</ul>
-<p>Passend dazu wartet nginx ebenfalls 300 Sekunden auf php-fpm
-(<code>fastcgi_read_timeout</code> in <code>nginx/zz-zyria.conf</code>, gemountet nach
-<code>/etc/nginx/http.d/</code>, also außerhalb des PVC). Mit dem Standard von 60
-Sekunden brach nginx am 03.11.2026 große WebDAV-Uploads mit 504 ab, die
-PHP noch zu Ende führte; bei zusammengesetzten Uploads (Chunk-MOVE) fehlte
-die Datei danach. Die Werte gehören zusammen: Wer
-<code>request_terminate_timeout</code> ändert, passt <code>fastcgi_read_timeout</code> mit an.</p>
-<p>Dazu gehören auch <code>fastcgi_send_timeout</code> (nginx) und <code>default_socket_timeout</code>
-(<code>php/zz-zyria.ini</code>), beide 300 Sekunden. files_antivirus wartet im
-Daemon-Modus so lange auf clamd, wie <code>default_socket_timeout</code> erlaubt; der
-Standard von 60 Sekunden reichte für größere Archive nicht. Die Datei galt
-dann als nicht scanbar und wurde angenommen, am 03.11.2026 eine Datei mit
-Win.Virus.Ramnit. Seitdem steht <code>av_block_unscannable</code> auf <code>true</code>
-(Datenbank, <code>occ config:app:set files_antivirus av_block_unscannable --value=true</code>): Was clamd nicht prüfen kann, wird abgelehnt.</p>
-<p>Beim Containerstart erscheint <code>**** Permissions could not be set ... ****</code>.
-Das ist erwartet: Der LSIO-Init ruft <code>lsiown -R abc:abc /config/php</code> und
-<code>lsiown -R abc:abc /config/www/nextcloud</code> auf und kann die read-only
-gemounteten Pfade nicht chownen. <code>lsiown</code> fängt den Fehler ab und liefert 0,
-der Init läuft normal weiter.</p>
-
-<h4 class="relative group">Nachtrag 24.08.2026 — CPU-Limit, Opcache, ptrace
-    <div id="nachtrag-24082026--cpu-limit-opcache-ptrace" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#nachtrag-24082026--cpu-limit-opcache-ptrace" aria-label="Anker">#</a>
-    </span>
-    
-</h4>
-<p>Vier Tage später hing die Instanz erneut, diesmal in Schüben statt dauerhaft.
-Der Befund war ein anderer, und er hat drei Änderungen ausgelöst.</p>
-<p><strong>Das CPU-Limit von 4 war zu knapp.</strong> Gemessen an der cgroup:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">nr_periods      4330
-</span></span><span class="line"><span class="ln">2</span><span class="cl">nr_throttled    2904        →  67 % aller Perioden hart gestoppt
-</span></span><span class="line"><span class="ln">3</span><span class="cl">throttled_usec  714124122   →  714 s Zwangspause</span></span></code></pre></div></div>
-<p>Das Limit hat aus „ein Prozess frisst zu viel&quot; ein „alle Requests dauern
-10 s&quot; gemacht; im Access-Log stand durchgehend HTTP 499, also Abbruch durch
-den Client. Es steht jetzt auf 8 — Schutz bleibt, Drosselung im
-Normalbetrieb entfällt.</p>
-<p><strong>Der Backtrace ließ sich nicht schreiben.</strong> php-fpm erkannte die langsamen
-Requests, scheiterte aber am Auslesen:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">ERROR: failed to ptrace(ATTACH) child 423: Operation not permitted (1)
-</span></span><span class="line"><span class="ln">2</span><span class="cl">WARNING: child 423, script &#39;index.php&#39; executing too slow (12.196865 sec)</span></span></code></pre></div></div>
-<p>Dem Container fehlte <code>CAP_SYS_PTRACE</code>. Dabei fiel auf, dass die <code>drop</code>-Liste
-in <code>values.yaml</code> <strong>nie gewirkt hat</strong>: <code>CapBnd</code> war exakt der
-containerd-Standardsatz <code>00000000a80425fb</code>, MKNOD/NET_RAW/AUDIT_WRITE also
-noch gesetzt. Kubernetes erwartet die Namen <strong>ohne</strong> <code>CAP_</code>-Präfix. Beides
-ist korrigiert — die Drops greifen ab jetzt zum ersten Mal wirklich, was auch
-heißt: Wenn danach etwas fehlschlägt, das rohe Sockets oder <code>mknod</code> braucht,
-liegt es daran.</p>
-<p><strong>Der Opcache ist zu klein für den Bestand.</strong> 17059 PHP-Dateien (7529 Core,
-9530 Apps) gegen <code>max_accelerated_files = 10000</code>, das intern auf 16229 Slots
-aufgerundet wird. Passt der Working Set nicht hinein, wird bei jedem Request
-nachkompiliert — und das ist User-CPU, was zur Messung passt: <code>user_usec</code>
-1202 s gegen <code>system_usec</code> 14,8 s, bei nur 3 bis 40 Requests pro Minute. <code>php/zz-zyria.ini</code>
-hebt jetzt auf 24000 Dateien und 256 MB an.</p>
-<blockquote><p>Das ist ein begründeter Verdacht, <strong>kein Beweis</strong>. Der Laufzeit-Status des
-Opcache ließ sich nicht auslesen: Der nginx-Vhost leitet eigene
-PHP-Dateien nach <code>index.php</code> um, und Nextclouds eigene Opcache-Prüfung wird
-im CLI-Kontext übersprungen. Ausgeschlossen und getestet wurden dagegen
-DNS, Brute-Force-Drosselung, LDAP-Erreichbarkeit und die Datenbank.</p>
-</blockquote><p>Betroffen waren ausschließlich authentifizierte Endpunkte, dominiert von
-<code>PROPFIND</code> auf <code>/remote.php/dav/principals/users/…</code>. Unauthentifiziertes
-antwortete durchgehend in 10 bis 36 ms.</p>
-
-<h4 class="relative group">Aufloesung 25.08.2026 — es war DNS
-    <div id="aufloesung-25082026--es-war-dns" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#aufloesung-25082026--es-war-dns" aria-label="Anker">#</a>
-    </span>
-    
-</h4>
-<p>Der php-fpm-Slowlog hat die Ursache der Schuebe festgenagelt:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">script_filename = /app/www/public/remote.php
-</span></span><span class="line"><span class="ln">2</span><span class="cl">  ldap_start_tls()          user_ldap/lib/LDAP.php:304     &lt;- hier stand er
-</span></span><span class="line"><span class="ln">3</span><span class="cl">  startTls() -&gt; doConnect() -&gt; establishConnection()
-</span></span><span class="line"><span class="ln">4</span><span class="cl">  bind() -&gt; areCredentialsValid() -&gt; checkPassword()
-</span></span><span class="line"><span class="ln">5</span><span class="cl">  checkTokenCredentials()   lib/private/User/Session.php:732
-</span></span><span class="line"><span class="ln">6</span><span class="cl">  validateToken() -&gt; validateSession()</span></span></code></pre></div></div>
-<p>Nextcloud validiert Session-Tokens periodisch gegen LDAP nach. Dabei blieb
-<code>ldap_start_tls()</code> haengen, weil <code>addc.zyria.de</code> clusterweit auf die
-oeffentliche WAN-Adresse aufgeloest wurde, die per Hairpin-NAT nicht
-erreichbar ist. Jeder Verbindungsaufbau lief erst dort hinein und fiel dann
-auf IPv6 zurueck:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">vorher:  17 ms / 16 ms / 3077 ms   (derselbe Aufruf, Deckel bei 15 s)
-</span></span><span class="line"><span class="ln">2</span><span class="cl">nachher: 8,5 bis 17,3 ms           (12 Messungen, Mittel 11,1 ms)</span></span></code></pre></div></div>
-<p>Das erklaert alle drei Auffaelligkeiten: nur authentifizierte Endpunkte
-(nur die fassen LDAP an), schubweises Auftreten (wenn mehrere Clients
-gleichzeitig synchronisieren und Tokens faellig werden) und Requests, die
-warten statt zu rechnen (<code>cpu=0,42 %</code> bei 7,1 s).</p>
-<p>Behoben ausserhalb dieser App, in <code>apps/nameserver</code> und <code>apps/coredns</code> —
-der DC-Hostname liegt in der oeffentlichen Zone <code>zyria.de</code> und war deshalb
-durch alle intern weitergeleiteten Zonen gefallen. Betraf ebenso mailstack,
-self-service-password und wireguard.</p>
-<p>Zusaetzlich als Sicherheitsnetz, per <code>occ</code> gesetzt (die LDAP-Konfiguration
-liegt in der Datenbank, nicht in <code>values.yaml</code>):</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">occ ldap:set-config s01 ldapConnectionTimeout <span class="m">3</span></span></span></code></pre></div></div>
-<p>Vorher 15. Sollte ein LDAP-Ziel je wieder unerreichbar werden, kostet das
-jetzt 3 statt 15 Sekunden pro Versuch. Fuer einen DC, der im LAN in 1 ms
-antwortet, sind 3 Sekunden reichlich Reserve.</p>
-<blockquote><p>Die Opcache-Vergroesserung weiter oben war <strong>nicht</strong> die Loesung. Sie
-beruhte auf der Fehldeutung einer Summenstatistik (<code>user_usec</code> gegen
-<code>system_usec</code>); die Werte pro Request zeigten das Gegenteil. Sie bleibt
-drin, weil sie an der Dateizahl gemessen sachlich richtig ist, erklaert
-die Haenger aber nicht.</p>
-</blockquote>
-<h4 class="relative group">Abgleich mit der Nextcloud-Doku
-    <div id="abgleich-mit-der-nextcloud-doku" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#abgleich-mit-der-nextcloud-doku" aria-label="Anker">#</a>
-    </span>
-    
-</h4>
-<p>Gegen <a href="https://docs.nextcloud.com/server/latest/admin_manual/installation/php_configuration.html"  target="_blank" rel="noreferrer">PHP-Konfiguration</a>
-und <a href="https://docs.nextcloud.com/server/latest/admin_manual/installation/server_tuning.html"  target="_blank" rel="noreferrer">Server-Tuning</a>
-geprüft. Das LSIO-Image ist überwiegend bereits konform:</p>
+<p>Die Pool-Einstellungen stehen unter <code>nextcloud.phpConfigs</code> in <code>values.yaml</code>
+(nach <code>/usr/local/etc/php-fpm.d/zz-zyria.conf</code>), die PHP-Einstellungen in
+<code>php/zz-zyria.ini</code> (ConfigMap <code>nextcloud-php-ini</code>, nach
+<code>/usr/local/etc/php/conf.d/</code>). Die Werte kommen unverändert aus der
+LinuxServer-Installation, wo sie zwischen August und November 2026 gemessen
+und eingestellt wurden:</p>
 <table>
 	<thead>
 			<tr>
 					<th>Einstellung</th>
-					<th>Doku</th>
-					<th>Ist</th>
-					<th></th>
+					<th>Wert</th>
+					<th>Grund</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td><code>opcache.save_comments</code></td>
-					<td>1 (strikt gefordert)</td>
-					<td>1</td>
-					<td>Image</td>
+					<td><code>pm.max_children</code></td>
+					<td>24</td>
+					<td>5 aus dem Image reichten nicht: fünf hängende Requests legten die Instanz lahm (20.08.2026)</td>
 			</tr>
 			<tr>
-					<td><code>opcache.jit</code></td>
-					<td>1255</td>
-					<td>1255 → <strong>disable</strong></td>
-					<td>abgeschaltet, siehe unten</td>
+					<td>CPU-Limit</td>
+					<td>8</td>
+					<td>Bedingung für die 24 Worker, damit Amok-Worker nicht den Node belegen</td>
 			</tr>
 			<tr>
-					<td><code>opcache.jit_buffer_size</code></td>
-					<td>8M</td>
-					<td>128M → <strong>0</strong></td>
-					<td>mit dem JIT abgeschaltet</td>
+					<td><code>request_terminate_timeout</code></td>
+					<td>300 s</td>
+					<td>beendet hängende Worker; passt zu <code>fastcgi_read_timeout</code> in nginx und <code>default_socket_timeout</code></td>
 			</tr>
 			<tr>
-					<td><code>opcache.revalidate_freq</code></td>
-					<td>60</td>
-					<td>60</td>
-					<td><code>zz-zyria.ini</code></td>
-			</tr>
-			<tr>
-					<td><code>output_buffering</code></td>
-					<td>0</td>
-					<td>0</td>
-					<td>Image</td>
-			</tr>
-			<tr>
-					<td><code>apc.enable_cli</code></td>
-					<td>1</td>
-					<td>1</td>
-					<td>Image</td>
-			</tr>
-			<tr>
-					<td><code>opcache.enable_cli</code></td>
-					<td>1</td>
-					<td>0 → <strong>1</strong></td>
-					<td>ergänzt</td>
+					<td><code>pm.max_requests</code></td>
+					<td>500</td>
+					<td>Worker werden regelmäßig erneuert</td>
 			</tr>
 			<tr>
 					<td><code>memory_limit</code></td>
-					<td>min. 512M</td>
-					<td>-1 → <strong>1G</strong></td>
-					<td>korrigiert, siehe unten</td>
+					<td>1G</td>
+					<td>ein Ausreißer bricht nur seinen Request ab statt den Pod per OOM zu beenden</td>
 			</tr>
 			<tr>
-					<td><code>request_slowlog_timeout</code></td>
-					<td>5s</td>
-					<td>10s → <strong>5s</strong></td>
-					<td>angeglichen</td>
+					<td>Opcache</td>
+					<td>256M, 24000 Dateien</td>
+					<td>der Bestand von rund 17000 PHP-Dateien passte nicht in die Vorgabe</td>
 			</tr>
 			<tr>
-					<td><code>pm.max_children</code></td>
-					<td>30 (Beispiel)</td>
-					<td>24</td>
-					<td>bewusst abweichend</td>
+					<td>JIT</td>
+					<td>aus</td>
+					<td>Haenger am 06.09. und 15.09.2026 ohne verwertbaren Slowlog</td>
+			</tr>
+			<tr>
+					<td><code>default_socket_timeout</code></td>
+					<td>300 s</td>
+					<td>clamd brauchte für große Archive mehr als 60 s (03.11.2026)</td>
 			</tr>
 	</tbody>
 </table>
-<p><code>pm.max_children</code> bleibt bei 24 statt der 30 aus dem Doku-Beispiel, weil der
-Wert hier an das CPU-Limit von 8 gekoppelt ist und nicht frei gewählt werden
-kann.</p>
-<p><strong>Zum JIT:</strong> Seit dem 15.09.2026 ist <code>opcache.jit</code> in <code>zz-zyria.ini</code>
-abgeschaltet. Am 06.09. und 15.09. liefen php-fpm-Worker minutenlang mit einem
-vollen Kern, ohne ein Byte zu lesen oder zu schreiben, bis
-<code>request_terminate_timeout</code> sie nach 300 s beendete. nginx antwortete in der
-Zeit mit 504. Betroffen waren vor allem die <code>PROPFIND</code>-Abfragen des
-Desktop-Clients auf das Wurzelverzeichnis und <code>/settings/admin/overview</code>.</p>
-<p>Der Slowlog zeigte in fast jedem Trace <code>user_ldap</code> <code>Group_Proxy::setup()</code>,
-aufgerufen beim Einbinden der Group Folders. Die Funktion tut nichts
-Rechenintensives, bei JIT-kompiliertem Code sind solche Backtraces aber
-unzuverlässig. LDAP war währenddessen erreichbar (<code>occ ldap:test-config s01</code>
-in 0,35 s). Ohne JIT zeigt der Slowlog die tatsächliche Stelle, und bleiben
-die Hänger aus, war der JIT die Ursache. Für Nextcloud bringt der JIT kaum
-messbaren Nutzen.</p>
-<p><strong>Zum <code>memory_limit</code>:</strong> In der <code>values.yaml</code> stand <code>PHP_MEMORY_LIMIT: &quot;1G&quot;</code>
-als Env-Variable — <strong>wirkungslos</strong>. Das LSIO-Image wertet sie nirgends aus
-(kein Treffer in <code>/etc/s6-overlay</code>) und setzt <code>memory_limit = -1</code>, also
-unbegrenzt, fest in <code>/etc/php84/conf.d/nextcloud.ini</code>. Unbegrenzt ist bei 24
-Workern riskant: Ein einzelner Ausreißer läuft bis ans Container-Limit von
-8Gi und löst den OOM-Killer aus, der dann den ganzen Pod trifft. Mit 1G
-bricht stattdessen nur der eine Request ab. Die Variable wurde entfernt, der
-Wert steht jetzt in <code>php/zz-zyria.ini</code>.</p>
-<p>Für <code>apps/nextcloud-new</code> gilt das <strong>nicht</strong> — das offizielle Image wertet
-<code>PHP_MEMORY_LIMIT</code> aus, dort ist die Env-Variable richtig.</p>
-
-<h4 class="relative group">Request-Protokollierung
-    <div id="request-protokollierung" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#request-protokollierung" aria-label="Anker">#</a>
-    </span>
-    
-</h4>
-<p><code>access.log</code> in <code>php/www2.conf</code> protokolliert <strong>jeden</strong> Request mit Dauer,
-CPU-Anteil und Peak-Memory nach <code>/config/log/php/www.access.log</code>.</p>
-<p>Bewusst php-fpm und nicht nginx: Der nginx-Vhost ist eine LSIO-verwaltete
-Datei im PVC und läuft bei Image-Updates auseinander, und php-fpm liefert
-mehr Felder. Der Slowlog zeigt außerdem nur, was über 10 s liegt — hier ist
-auch der Request bei 3 oder 8 Sekunden sichtbar. Logrotate deckt
-<code>/config/log/php/*.log</code> bereits ab (weekly, rotate 7).</p>
+<p>Der Slowlog (ab 5 s) und das Zugriffsprotokoll mit Dauer, CPU und Speicher
+je Request gehen nach stderr und damit ins Log des Containers <code>nextcloud</code>.
+Die vollständige Herleitung mit Messwerten steht im README vor dem Umstieg:
+<code>git show fa97c356:apps/nextcloud/README.md</code>, Abschnitte ab
+„php-fpm-Tuning“.</p>
 
 <h4 class="relative group">Caching und File-Locking
     <div id="caching-und-file-locking" class="anchor"></div>
@@ -1819,8 +1713,8 @@ auch der Request bei 3 oder 8 Sekunden sichtbar. Logrotate deckt
     </span>
     
 </h4>
-<p><code>config/zz-zyria.config.php</code> wird als ConfigMap nach
-<code>/config/www/nextcloud/config/zz-zyria.config.php</code> gemountet.</p>
+<p><code>nextcloud.configs</code> in <code>values.yaml</code> legt <code>zz-zyria.config.php</code> neben
+<code>config.php</code> (ConfigMap des Charts, nach <code>/var/www/html/config/</code>).</p>
 <table>
 	<thead>
 			<tr>
@@ -1872,7 +1766,7 @@ nur dieses Minimum; alles andere gehört weiterhin nach <code>config.php</code>.
     </span>
     
 </h4>
-<p>Ebenfalls in <code>config/zz-zyria.config.php</code>. Nextcloud liest <code>X-Forwarded-For</code>
+<p>Ebenfalls in <code>zz-zyria.config.php</code> (<code>values.yaml</code>). Nextcloud liest <code>X-Forwarded-For</code>
 nur, wenn die verbindende Adresse in dieser Liste steht. Sonst gilt die
 Proxy-Adresse selbst als Client, und Brute-Force-Schutz wie Rate-Limiting
 treffen den Ingress statt den Angreifer — ein einzelner auffälliger Client
@@ -1904,7 +1798,7 @@ bremst dann alle anderen mit aus.</p>
 	</tbody>
 </table>
 <p>Die tatsächlich gesetzten Werte stehen in
-<a href="config/zz-zyria.config.php" >config/zz-zyria.config.php</a>, jeweils mit
+<a href="values.yaml" >values.yaml</a> unter <code>nextcloud.configs</code>, jeweils mit
 Begründung.</p>
 <p>Das v6-Präfix fehlte. Zum Zeitpunkt des Einbaus war der Service
 <code>nextcloud-main</code> noch <code>SingleStack</code>/IPv4, die Lücke also latent — im
@@ -1916,9 +1810,9 @@ und notwendig</strong>: Ohne ihn würde jeder über IPv6 eingehende Request die
 Traefik-Pod-IP als Client protokollieren.</p>
 <p>Weil die Liste das ganze Pod-Netz umfasst, könnte jeder Pod Traefik umgehen
 und Nextcloud eine beliebige Client-Adresse vortäuschen. Das verhindert die
-NetworkPolicy in <a href="networkpolicy.yaml" >networkpolicy.yaml</a>: Den Web-Port 443
-erreicht nur Traefik, SSH (2222) bleibt offen, alle übrigen Ports des Pods
-sind von außerhalb gesperrt. Einzige Ausnahme ist icloud-backup auf Port 80,
+NetworkPolicy in <a href="networkpolicy.yaml" >networkpolicy.yaml</a>: Den Web-Port 8080
+(nginx) erreicht nur Traefik; MariaDB, Redis und ClamAV erreichen nur
+Nextcloud und der Cron-Job. Einzige Ausnahme ist icloud-backup auf Port 8080,
 siehe „iCloud Drive und Notizen (icloud-backup)“. Ein neuer Dienst, der Nextcloud clusterintern
 direkt ansprechen soll, braucht dort eine eigene Regel; ohne sie läuft er
 in einen Timeout.</p>
@@ -1935,7 +1829,8 @@ gemountete Datei vollständig — bei <code>memcache.local</code> nachgewiesen. 
 Array werden die Werte dagegen <strong>pro Index vereinigt</strong>. Das ist beim
 Einbauen aufgefallen: <code>config.php</code> hatte die Indizes 0,1,2,4,5 und die
 gemountete Datei 0 bis 4, das Ergebnis waren sechs Einträge mit einer Dublette.</p>
-<p>Deshalb wurde <code>trusted_proxies</code> per <code>occ config:system:delete trusted_proxies</code> <strong>vollständig aus <code>config.php</code> entfernt</strong>. Die gemountete
+<p>Deshalb steht <code>trusted_proxies</code> <strong>nicht in <code>config.php</code></strong>; beim Umstieg
+wird der Schlüssel nicht übernommen. Die gemountete
 Datei ist damit die einzige Quelle. Wer einen Proxy hinzufügt, muss das hier
 tun; ein <code>occ config:system:set trusted_proxies …</code> würde einen zusätzlichen
 Index anlegen statt einen bestehenden zu ersetzen.</p>
@@ -1957,7 +1852,8 @@ träfen dann alle Nutzer gemeinsam.</p>
 <a href="https://collaboraonline.github.io/online/"  target="_blank" rel="noreferrer">collaboraonline.github.io/online</a>,
 eingebunden als zweiter <code>helmCharts</code>-Eintrag in <code>kustomization.yaml</code>. Die
 Werte stehen in <code>values-collabora.yaml</code>.</p>
-<p>Collabora hat keine eigene Subdomain. Der Nextcloud-Ingress leitet die Pfade
+<p>Collabora hat keine eigene Subdomain. Ein eigener Ingress
+(<code>ingress-collabora.yaml</code>) leitet die Pfade
 <code>/browser</code>, <code>/hosting/discovery</code>, <code>/hosting/capabilities</code> und <code>/cool</code> auf
 <code>cloud.zyria.de</code> an den Service <code>collabora-online</code>. Grund ist die
 globale Traefik-Middleware <code>kube-system-default-headers</code>: Sie setzt fuer alle
@@ -2038,12 +1934,12 @@ wird.</p>
     </span>
     
 </h4>
-<p>Name, Farben, Logos und Favicon setzt <code>theming/init/50-theming.sh</code> bei jedem
-Start des Containers. Das LinuxServer-Image führt alle ausführbaren Dateien
-in <code>/custom-cont-init.d</code> aus, dorthin hängt die ConfigMap
-<code>nextcloud-theming-init</code> das Skript. Es arbeitet im Hintergrund und wartet bis
-zu zehn Minuten, bis <code>occ status</code> eine installierte Instanz meldet; der Start
-des Webservers hängt also nicht an der Datenbank.</p>
+<p>Name, Farben, Logos und Favicon setzt <code>hooks/50-theming.sh</code> bei jedem
+Start des Containers. Das offizielle Image führt die Dateien in
+<code>/docker-entrypoint-hooks.d/before-starting</code> aus, nachdem Installation oder
+Upgrade gelaufen sind und bevor php-fpm startet; dorthin hängt die ConfigMap
+<code>nextcloud-hooks</code> das Skript. Ein Fehler wird nur geloggt, der Start geht
+weiter.</p>
 <p>Die Werte stehen als <code>THEMING_*</code> in <code>values.yaml</code>, jede ist optional:</p>
 <table>
 	<thead>
@@ -2102,12 +1998,11 @@ bleiben unberührt.</p>
 <p><a href="https://github.com/icloud-photos-downloader/icloud_photos_downloader"  target="_blank" rel="noreferrer">icloudpd</a>
 spiegelt die eigene iCloud-Fotomediathek nach
 <code>Photos/iCloudPrivat</code> und die geteilte Familienmediathek nach
-<code>Photos/iCloudFamily</code> im Konto <code>fabrice@zyria.de</code>. Es läuft als Container
-<code>icloudpd</code> im Nextcloud-Pod, weil <code>nextcloud-data</code> ReadWriteOnce ist, und
-prüft alle zwölf Stunden (<code>--watch-with-interval 43200</code>). <code>--auto-delete</code>
-löscht lokal, was in iCloud gelöscht wurde. Die Werte stehen in
-<code>values-icloudpd.yaml</code>, eingebunden über <code>additionalValuesFiles</code> in
-<code>kustomization.yaml</code>.</p>
+<code>Photos/iCloudFamily</code> im Konto <code>fabrice@zyria.de</code>. Es läuft als eigenes
+Deployment <code>nextcloud-icloudpd</code> als uid 33 auf dem Node des Nextcloud-Pods,
+weil <code>nextcloud-data</code> ReadWriteOnce ist, und prüft alle zwölf Stunden
+(<code>--watch-with-interval 43200</code>). <code>--auto-delete</code> löscht lokal, was in iCloud
+gelöscht wurde. Die Werte stehen in <code>values-services.yaml</code>.</p>
 <p>Ein Prozess bedient beide Mediatheken (je ein <code>--username</code>-Block mit
 demselben Konto). So gibt es eine gemeinsame Sitzung und eine
 Weboberfläche auf Port 8080. Die Blöcke laufen nacheinander. Jeder legt
@@ -2152,8 +2047,7 @@ Minute und 17 Versuchen), wartet icloudpd bis zum nächsten Lauf in zwölf
 Stunden. Deshalb nur einen vollständigen Code absenden. Ist es doch
 passiert, eine Weile warten, damit Apple wieder annimmt, und dann den
 Container neu starten, um sofort einen neuen Versuch zu bekommen
-(<code>kubectl -n nextcloud rollout restart deploy/nextcloud</code>, startet die ganze
-Nextcloud neu). Der leere Code entstand vermutlich durch die Schleife beim
+(<code>kubectl -n nextcloud rollout restart deploy/nextcloud-icloudpd</code>). Der leere Code entstand vermutlich durch die Schleife beim
 Forward Auth (siehe <code>apps/authentik/README.md</code>, Abschnitt Forward Auth).</p>
 <p>Das Passwort kommt nur aus dem Secret (<code>--password-provider parameter</code>),
 nicht zusätzlich aus der Weboberfläche. In 1.32.3 wiederholt icloudpd ein
@@ -2184,7 +2078,7 @@ eingebunden unter <code>/notify</code>) als <code>--notification-script</code>. 
 Skript ohne Argumente auf, sobald Apple einen Code verlangt, und wartet, bis
 es fertig ist. Die <code>--smtp-*</code>-Optionen und <code>--notification-email</code> sind
 entfernt, sonst käme die eingebaute Mail zusätzlich. Empfänger, Apple-ID und
-Link stehen als <code>NOTIFY_*</code> in <code>values-icloudpd.yaml</code>.</p>
+Link stehen als <code>NOTIFY_*</code> in <code>values-services.yaml</code>.</p>
 <p>Im Image gibt es nur BusyBox. Dessen <code>sendmail</code> kann kein STARTTLS, deshalb
 geht die Mail über Port 465 (TLS ab dem ersten Byte): <code>nc</code> baut die
 Verbindung auf, <code>ssl_client</code> verschlüsselt sie, <code>sendmail</code> meldet sich mit
@@ -2211,9 +2105,9 @@ Erneuerung.</p>
 <p>icloudpd schreibt am Nextcloud vorbei direkt ins Datenverzeichnis, und
 Nextcloud bemerkt solche Änderungen nicht von selbst
 (<code>filesystem_check_changes</code> ist aus). Ohne Scan fehlen neue Fotos in der
-Oberfläche, und gelöschte stehen weiter in der Liste. Das Startskript
-<code>icloudpd/60-icloudpd-scan.sh</code> läuft deshalb im Nextcloud-Container (über
-die ConfigMap <code>nextcloud-theming-init</code> in <code>/custom-cont-init.d</code>). Es prüft
+Oberfläche, und gelöschte stehen weiter in der Liste. Der Hook
+<code>hooks/60-icloudpd-scan.sh</code> startet deshalb im Nextcloud-Container (ConfigMap
+<code>nextcloud-hooks</code>) eine Schleife im Hintergrund. Sie prüft
 alle zehn Minuten, ob sich unter den Ordnern aus <code>ICLOUDPD_SCAN_PATHS</code>
 (<code>values.yaml</code>) ein Verzeichnis geändert hat. Ist das so, ruft es
 <code>occ files:scan --path=…</code> für diesen Ordner auf. Das geschieht praktisch
@@ -2237,8 +2131,8 @@ zwei Läufen kostet die Prüfung kaum etwas.</p>
     
 </h5>
 <p>Das Secret liegt nicht im Repository. Der Container liest es per <code>envFrom</code>
-und <code>optional: true</code>, damit ein fehlendes Secret nicht den ganzen
-Nextcloud-Pod am Start hindert. Ohne Secret scheitert die Anmeldung einmal
+und <code>optional: true</code>, damit ein fehlendes Secret den Pod nicht am Start
+hindert. Ohne Secret scheitert die Anmeldung einmal
 je Lauf und Mediathek.</p>
 <table>
 	<thead>
@@ -2265,7 +2159,7 @@ je Lauf und Mediathek.</p>
 <p>Anlegen oder ändern, ohne dass Werte auf dem Terminal oder in der Historie
 landen:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;ICLOUD_PASSWORD?Apple-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -r <span class="s1">&#39;SMTP_USERNAME?SMTP-Konto: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs <span class="s1">&#39;SMTP_PASSWORD?SMTP-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> kubectl -n nextcloud create secret generic icloudpd --from-literal<span class="o">=</span><span class="nv">ICLOUD_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$ICLOUD_PASSWORD</span><span class="s2">&#34;</span> --from-literal<span class="o">=</span><span class="nv">SMTP_USERNAME</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$SMTP_USERNAME</span><span class="s2">&#34;</span> --from-literal<span class="o">=</span><span class="nv">SMTP_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$SMTP_PASSWORD</span><span class="s2">&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -f - <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ICLOUD_PASSWORD SMTP_PASSWORD
-</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n nextcloud rollout restart deploy/nextcloud</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n nextcloud rollout restart deploy/nextcloud-icloudpd</span></span></code></pre></div></div>
 <p>Der Befehl ist für zsh geschrieben (<code>read 'VAR?Prompt'</code>). Als SMTP-Konto
 eignet sich ein Dienstkonto wie <code>uptimebot@ad.zyria.de</code>, das schon Uptime
 Kuma nutzt. Der Mailstack nimmt nur Absender an, die dem angemeldeten Konto
@@ -2285,8 +2179,9 @@ gehören, und <code>notify.sh</code> setzt das Konto selbst als Absender.</p>
 Volume <code>icloudpd-cookie</code> ab, ein ext4 mit 10Mi, das wahrscheinlich
 1-KiB-Blöcke hatte (Risiko durch das Read-Modify-Write von Longhorn v1).
 Die alte Sitzung war ohnehin abgelaufen; deshalb ist nichts umgezogen. Der
-Init-Container <code>icloudpd-cookie-owner</code> gibt das Volume bei jedem Start dem
-Benutzer 1000, unter dem icloudpd läuft. Das alte Longhorn-Volume
+Init-Container <code>cookie-owner</code> gibt das Volume bei jedem Start dem
+Benutzer 33, unter dem icloudpd läuft; icloud-backup liest es als derselbe
+Benutzer. Das alte Longhorn-Volume
 <code>icloudpd-cookie</code> bleibt nach dem Entfernen von PV und PVC (Retain) stehen
 und wird von Hand gelöscht.</p>
 
@@ -2427,10 +2322,35 @@ Passwort an. Eine neue Anmeldung mit Code ist damit ausgeschlossen. Die
 Erneuerung alle zwei Monate über die icloudpd-Weboberfläche gilt also für
 beide. Ist die Sitzung abgelaufen, endet der Lauf mit Exit-Code 2.</li>
 </ul>
-<p>Der CronJob <code>nextcloud-icloud-backup</code> läuft täglich um 03:40. Werte in
+<p>Die Zeit lag bis zum 30.11.2026 auf 03:40 und kollidierte mit dem nächtlichen
+Wartungsfenster: An jenem Tag starben 55 Minuten Listenlauf, als <code>control2</code> um
+04:34 entleert wurde, und <code>backoffLimit: 0</code> machte daraus einen gescheiterten
+Job. Die Nodes wurden zwischen 03:31 und 05:52 rollend neu gestartet. Da schon
+das Listen 27 Minuten bis über drei Stunden braucht, ist kein nächtlicher
+Termin sicher.</p>
+<p>Der Nachfolger 09:40 fiel am 05.12.2026 ebenfalls aus, diesmal an einem
+Rollout der eigenen App: Das neue ReplicaSet von icloudpd entstand um
+08:38:21Z, sein Pod lief erst um 09:42:09Z, weil das ReadWriteOnce-Volume
+zuerst aushängen musste. Der Slot 08:40Z lag mitten in dieser Stunde, die
+Pod-Affinität traf keinen Node, der Pod blieb Pending, und der Tageslauf war
+verloren. Solche Rollouts folgen den Renovate-Läufen dieses Repositorys
+(<code>12 */6 * * *</code> UTC, an jenem Morgen 2h26m vom Lauf bis zum Rollout).</p>
+<p>Seit dem 05.12.2026 liegt der Termin deshalb auf 18:10 Ortszeit: Das hält in
+beiden Zeitzonen-Offsets von <code>Europe/Berlin</code> etwa eine Stunde Abstand zu jedem
+Renovate-Fenster von drei Stunden. Wer den Renovate-Takt ändert, rechnet den
+Termin nach, sonst rutscht das Fenster still auf den Slot. Offen bleibt, warum das Job-Objekt vom 05.12. ganz
+verschwand, statt auf einen Node zu warten: pyrox/k3s-prod#1602.</p>
+<p>Alle drei CronJobs dieser App tragen <code>reloader.stakater.com/auto: &quot;false&quot;</code>,
+ihre generierten ConfigMaps <code>reloader.stakater.com/ignore: &quot;true&quot;</code>. Reloader
+läuft clusterweit im Auto-Modus und würde aus einer Änderung des Skripts oder
+eines gemounteten Secrets einen Lauf machen; bei icloud-backup wäre das ein
+ungeplanter Listenlauf bei Apple, bei app-update eine ungeplante
+App-Aktualisierung. <code>disableNameSuffixHash: true</code> lässt die ConfigMaps ihren
+Namen behalten, die Änderung trifft also wirklich das bestehende Objekt.</p>
+<p>Der CronJob <code>nextcloud-icloud-backup</code> läuft täglich um 18:10. Werte in
 <code>values-icloud-backup.yaml</code>. Weil <code>icloudpd-cookie-v2</code> ReadWriteOnce ist,
-muss der Job auf dem Node des Nextcloud-Pods laufen (Pod-Affinität). Ein
-laufender Job hält das Volume dort fest. Ein Rollout der Nextcloud auf einen
+muss der Job auf dem Node von icloudpd laufen (Pod-Affinität). Ein
+laufender Job hält das Volume dort fest. Ein Rollout von icloudpd auf einen
 anderen Node wartet dann, bis der Job fertig ist. Der Stand der Uploads liegt
 auf dem dynamischen Longhorn-Volume <code>icloud-backup-state</code> (100Mi). Die
 Downloads landen einzeln in einem <code>emptyDir</code> mit 20Gi, das deshalb größer
@@ -2439,15 +2359,62 @@ Ordner bei Apple ab; allein das dauert Stunden (am 02.11.2026 rund 500
 Sekunden je 100 Ordner). Der erste Lauf überträgt zudem alles (etwa 26 GB),
 spätere nur Änderungen. Ein Lauf darf deshalb 23 Stunden dauern
 (<code>activeDeadlineSeconds</code>), so überschneidet er sich nicht mit dem nächsten.</p>
-<p>Die Uploads gehen nicht über Traefik, sondern direkt an den Nextcloud-Pod
-(<code>http://nextcloud-main.nextcloud.svc</code>, Port 80 des Services). Traefik bricht
+<p>Die Dauer schwankt stark, gemessen an drei vollständigen Läufen:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Lauf</th>
+					<th>Listen</th>
+					<th>Ordner, Dateien</th>
+					<th>je 100 Ordner</th>
+					<th>Uploads</th>
+					<th>Gesamt</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>01.12.2026 03:40</td>
+					<td>6848 s</td>
+					<td>2374, 12955</td>
+					<td>~290 s</td>
+					<td>2</td>
+					<td>1:57</td>
+			</tr>
+			<tr>
+					<td>02.12.2026 03:40</td>
+					<td>~7140 s</td>
+					<td>2374, 12955</td>
+					<td>~300 s</td>
+					<td>50</td>
+					<td>2:03</td>
+			</tr>
+			<tr>
+					<td>02.12.2026 09:40</td>
+					<td>882 s</td>
+					<td>2492, 13005</td>
+					<td>35 s</td>
+					<td>0</td>
+					<td>0:15</td>
+			</tr>
+	</tbody>
+</table>
+<p>Nicht der Cluster bremst, sondern Apples API: Der Pod zog 2 Millicores und
+92 MiB und hat kein CPU-Limit, der Abgleich selbst waren 50 Dateien in zwei
+Minuten. Warum derselbe Baum einmal 15 Minuten und einmal zwei Stunden
+braucht, ist nicht belegt. Die beiden langsamen Läufe waren jeweils der erste
+nach rund 24 Stunden Pause, der schnelle folgte drei Stunden auf einen
+vollständigen Durchlauf; das legt einen Warmlauf-Effekt nahe, kann aber auch
+an der Tageszeit liegen. Für die Planung gilt deshalb das langsame Ende: Von
+18:10 aus endet ein Lauf gegen 20:10.</p>
+<p>Die Uploads gehen nicht über Traefik, sondern direkt an den Service
+(<code>http://nextcloud.nextcloud.svc:8080</code>, nginx im Nextcloud-Pod). Traefik bricht
 einen Request ab, dessen Body nicht binnen 60 Sekunden gelesen ist
 (<code>readTimeout</code>); am 02.11.2026 scheiterten daran große Chunks. Den Port
 öffnet die NetworkPolicy nur für den Controller <code>icloud-backup</code>. Weil
 <code>overwritehost</code> gesetzt ist, akzeptiert Nextcloud den internen Hostnamen
 ohne Eintrag in <code>trusted_domains</code>.</p>
 <p>Damit auch alte Webprojekte aus iCloud Drive vollständig ankommen, setzt
-<code>config/zz-zyria.config.php</code> <code>forbidden_filenames</code> auf eine leere Liste;
+<code>zz-zyria.config.php</code> (<code>values.yaml</code>) <code>forbidden_filenames</code> auf eine leere Liste;
 Standard ist <code>['.htaccess']</code>. Dateien mit Virenfund blockiert
 files_antivirus weiterhin bewusst. Sie gelten nicht als gesichert.
 icloud-backup meldet jeden neuen Fund einmal per Mail an <code>MAIL_TO</code>, mit
@@ -2490,25 +2457,219 @@ zuletzt gesichert wurden.</p>
 <p>Einen Lauf außer der Reihe startet
 <code>kubectl -n nextcloud create job --from=cronjob/nextcloud-icloud-backup icloud-backup-manual</code>.
 <code>concurrencyPolicy: Forbid</code> erfasst so angelegte Jobs nicht: Läuft der
-manuelle Job um 03:40 noch, startet der geplante trotzdem, und Apple wird
-doppelt abgefragt (03.11.2026). Vor 03:40 fertig sein lassen oder den
+manuelle Job um 18:10 noch, startet der geplante trotzdem, und Apple wird
+doppelt abgefragt (03.11.2026). Vor 18:10 fertig sein lassen oder den
 geplanten Lauf für den Tag aussetzen (<code>suspend</code>).
 Wie die geplanten Läufe räumt der CronJob ihn nach Erfolg selbst ab, ein
 gescheiterter bleibt stehen. Ein Trockenlauf (<code>DRY_RUN=true</code>) listet genauso
 vollständig bei Apple wie ein echter Lauf und zählt gegen dieselben Limits;
 deshalb nur in Ausnahmefällen.</p>
 
-<h3 class="relative group">Installation
-    <div id="installation" class="anchor"></div>
+<h3 class="relative group">Metriken der Datenbank
+    <div id="metriken-der-datenbank" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#installation" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-der-datenbank" aria-label="Anker">#</a>
     </span>
     
 </h3>
-<p>Die Anwendung wird mittels Kustomize und Helm durch ArgoCD im Kubernetes-Cluster bereitgestellt. Die Konfiguration befindet sich im <code>apps/nextcloud</code>-Verzeichnis. Eine manuelle Installation kann mit folgendem Befehl durchgeführt werden:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl kustomize --enable-helm apps/nextcloud <span class="p">|</span> kubectl apply -n nextcloud -f -</span></span></code></pre></div></div>
+<p>Die MariaDB <code>nextcloud-mariadb</code> trägt einen mysqld-exporter als Sidecar
+(<code>metrics.enabled</code> in <code>values-database.yaml</code>), den <code>servicemonitor.yaml</code>
+abfragt; der Chart bringt keinen ServiceMonitor mit. Job <code>nextcloud-mariadb</code>,
+Alarme <code>...MariadbDown</code> und <code>...MariadbMetricsMissing</code> in
+<code>prometheus-rules.yaml</code>. Der Exporter meldet sich als Datenbankbenutzer
+<code>exporter</code> an. Sein Passwort steht im Schlüssel <code>metricsExporterPassword</code>
+des Secrets <code>nextcloud-db</code>; ohne diesen Schlüssel startet der Pod nicht. Den
+Benutzer selbst legt der CronJob <code>mariadb-exporter-user.yaml</code> an, alle
+15 Minuten und idempotent, auch ohne Sync: Der Chart tut das nur in einem leeren
+Datenverzeichnis, auf einer bestehenden oder aus einem Dump wiederhergestellten
+Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel legt, wie die übrigen Secrets dieser
+App, einmal jemand von Hand an:</p>
+<ol>
+<li>
+<p>Schlüssel anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;kubectl -n nextcloud patch secret nextcloud-db --type merge -p &#34;{\&#34;data\&#34;:{\&#34;metricsExporterPassword\&#34;:\&#34;$(openssl rand -hex 24 | tr -d &#34;\n&#34; | base64)\&#34;}}&#34;&#39;</span></span></span></code></pre></div></div>
+<p>Ein geändertes Secret startet über Reloader die Pods neu, die es
+einbinden: außer der MariaDB auch die Nextcloud-Pods, die <code>nextcloud-db</code> lesen. Der Schlüssel gehört deshalb in einen Moment, in dem ein Neustart der App nicht stört.</p>
+</li>
+<li>
+<p>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
+legt der CronJob den Benutzer beim nächsten Lauf an (höchstens 15 Minuten). Bis dahin meldet der Exporter
+<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</p>
+</li>
+<li>
+<p>Prüfen: Job <code>nextcloud-mariadb</code> in Prometheus auf <code>up == 1</code> und
+<code>mysql_up == 1</code>. Fehlt der Benutzer, steht der Grund im Log des Jobs
+<code>nextcloud-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</p>
+</li>
+</ol>
+<p>Auf einer frischen Instanz gibt man den Schlüssel gleich beim Anlegen des
+Secrets mit. Das Pod-Label <code>app.kubernetes.io/name: mariadb-exporter-user</code> des
+CronJobs lässt die NetworkPolicy <code>nextcloud-mariadb</code> auf Port 3306 zu.</p>
+
+<h3 class="relative group">Metriken der Anwendung
+    <div id="metriken-der-anwendung" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-der-anwendung" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Seit pyrox/k3s-prod#1695 läuft der <code>nextcloud-exporter</code> von xperimental als
+eigenes Deployment <code>nextcloud-metrics</code> (<code>metrics</code> in <code>values.yaml</code>). Er liest
+die serverinfo-Schnittstelle über den Service <code>nextcloud</code> auf 8080 und
+antwortet selbst auf 9205 (Service-Port <code>http</code>, 9100). Job <code>nextcloud</code>,
+Alarme <code>NextcloudDown</code> und <code>NextcloudMetricsMissing</code> in
+<code>prometheus-rules.yaml</code>.</p>
+<ul>
+<li><strong>Eigener ServiceMonitor</strong>: <code>prometheus.serviceMonitor</code> des Charts bleibt
+aus. Sein Selektor nennt keine Komponente und träfe deshalb auch den
+Web-Service, dessen Port ebenfalls <code>http</code> heißt; Prometheus würde das
+<code>/metrics</code> der Anwendung abfragen, das nur den Clients aus
+<code>openmetrics_allowed_clients</code> antwortet. <code>servicemonitor.yaml</code> trägt das
+Objekt stattdessen selbst und benennt den Job auf <code>nextcloud</code> um.</li>
+<li><strong>Regeln des Charts aus</strong>: <code>prometheus.rules</code> bleibt aus. Die Alarme dort
+tragen kein <code>area</code>-Label und keine deutschen Texte.</li>
+<li><strong>Token statt Admin-Anmeldung</strong>: Mit <code>nextcloud.existingSecret.tokenKey</code>
+nimmt der Exporter das Token der App <code>serverinfo</code> und braucht kein Konto.
+Derselbe Wert muss im Secret und in der App-Einstellung stehen; weichen sie
+ab, meldet der Exporter <code>nextcloud_up 0</code> und <code>NextcloudDown</code> feuert nach
+zehn Minuten.</li>
+<li><strong>NetworkPolicy</strong>: Die Policy <code>nextcloud</code> lässt den Exporter-Pod auf 8080
+(wie icloud-backup, er setzt kein <code>X-Forwarded-For</code>), die neue Policy
+<code>nextcloud-metrics</code> lässt nur Prometheus auf 9205.</li>
+<li><strong>Keine Scrape-Annotation</strong>: <code>metrics.service.annotations</code> steht auf
+<code>null</code>. Der Chart-Default setzt <code>prometheus.io/scrape</code>, und der Job
+<code>kubernetes-service-endpoints</code> aus <code>apps/prometheus</code> liest sie: Der
+Exporter wurde dadurch ein zweites Mal unter jenem Jobnamen abgefragt,
+während die Regeln weiter nur den umbenannten Job sehen. Ein leeres
+Mapping genügt nicht, weil Helm Mappings zusammenführt und die Schlüssel
+des Charts stehen bleiben; am 07.12.2026 so gemessen.</li>
+<li><code>info.apps</code> und <code>info.update</code> bleiben aus; sie kosten je Abfrage einen
+zusätzlichen Aufruf, und es liest sie nichts.</li>
+<li>Schwellen auf freien Platz, Nutzerzahlen und App-Updates folgen aus
+Messwerten.</li>
+</ul>
+<p>Das Token legt, wie die übrigen Secrets dieser App, einmal jemand von Hand
+an, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet. Der Befehl erzeugt
+den Wert, setzt ihn in der App-Einstellung und schreibt ihn in das Secret,
+ohne ihn auszugeben:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;T=$(openssl rand -hex 24) &amp;&amp; kubectl -n nextcloud exec deploy/nextcloud -c nextcloud -- php occ config:app:set serverinfo token --value &#34;$T&#34; &gt;/dev/null &amp;&amp; kubectl -n nextcloud patch secret nextcloud-admin --type merge -p &#34;{\&#34;data\&#34;:{\&#34;nextcloud-metrics-token\&#34;:\&#34;$(printf %s &#34;$T&#34; | base64 | tr -d &#34;\n&#34;)\&#34;}}&#34; &amp;&amp; unset T&#39;</span></span></span></code></pre></div></div>
+<p>Zweierlei dazu:</p>
+<ol>
+<li>Der Wert steht für die Dauer des Aufrufs in der Argumentliste von
+<code>kubectl exec</code>, also kurz in <code>ps</code> des eigenen Rechners. <code>occ</code> nimmt ihn
+nicht über die Standardeingabe.</li>
+<li>Ein geändertes Secret startet über Reloader die Pods neu, die es
+einbinden, hier den Nextcloud-Pod. Der Befehl gehört deshalb in einen
+Moment, in dem ein Neustart der App nicht stört.</li>
+</ol>
+<p>Prüfen nach dem Merge: Job <code>nextcloud</code> in Prometheus auf <code>up == 1</code> und
+<code>nextcloud_up == 1</code>.</p>
+
+<h3 class="relative group">Secrets
+    <div id="secrets" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#secrets" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die App braucht neben den unter den einzelnen Abschnitten genannten Secrets
+(<code>icloudpd</code>, <code>vdirsyncer</code>, <code>icloud-backup</code>, <code>collabora-*</code>) drei weitere. Sie
+liegen nicht im Repository und werden einmal von Hand angelegt, ohne dass
+ein Wert auf dem Terminal erscheint:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Secret</th>
+					<th>Schlüssel</th>
+					<th>Zweck</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>nextcloud-db</code></td>
+					<td><code>db-username</code>, <code>db-password</code>, <code>db-name</code>, <code>db-hostname-or-ip</code>, <code>mariadb-root-password</code>, <code>metricsExporterPassword</code></td>
+					<td>Zugang von Nextcloud zu MariaDB; MariaDB legt Nutzer und Root damit an</td>
+			</tr>
+			<tr>
+					<td><code>nextcloud-admin</code></td>
+					<td><code>nextcloud-username</code>, <code>nextcloud-password</code>, <code>nextcloud-metrics-token</code></td>
+					<td>vom Chart verlangt; nur die frische Installation beim Umstieg nutzt es, der Import der Datenbank ersetzt das Konto. Das Token liest der Exporter, siehe „Metriken der Anwendung“</td>
+			</tr>
+			<tr>
+					<td><code>nextcloud-redis</code></td>
+					<td><code>redis-password</code></td>
+					<td>Redis-Anmeldung</td>
+			</tr>
+	</tbody>
+</table>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">T</span><span class="o">=</span><span class="k">$(</span>mktemp -d<span class="k">)</span> <span class="o">&amp;&amp;</span> chmod <span class="m">700</span> <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">gen<span class="o">()</span> <span class="o">{</span> openssl rand -base64 <span class="m">48</span> <span class="p">|</span> tr -d <span class="s1">&#39;\n/+=&#39;</span> <span class="p">|</span> head -c <span class="m">40</span> &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">&#34;</span><span class="p">;</span> <span class="o">}</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">printf</span> owncloud &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-username&#34;</span><span class="p">;</span> <span class="nb">printf</span> nextcloud &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-name&#34;</span><span class="p">;</span> <span class="nb">printf</span> nextcloud-mariadb &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-hostname-or-ip&#34;</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">gen db-password<span class="p">;</span> gen mariadb-root-password<span class="p">;</span> gen nextcloud-password<span class="p">;</span> gen redis-password
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="nb">printf</span> install-admin &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-username&#34;</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-db --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-username&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-password&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-name&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-hostname-or-ip&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/mariadb-root-password&#34;</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-admin --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-username&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-password&#34;</span>
+</span></span><span class="line"><span class="ln">8</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-redis --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/redis-password&#34;</span>
+</span></span><span class="line"><span class="ln">9</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
+<p>Der Datenbanknutzer heißt wie in der Altinstallation <code>owncloud</code>; das Passwort
+ist neu, weil MariaDB auf einem neuen Volume beginnt.</p>
+
+<h3 class="relative group">Umstieg auf das offizielle Chart
+    <div id="umstieg-auf-das-offizielle-chart" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#umstieg-auf-das-offizielle-chart" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Bis zum 05.12.2026 lief die Nextcloud als ein Pod aus <code>app-template</code> mit dem
+LinuxServer-Image. Beim Umstieg auf diesen Stand zogen die Nutzdaten auf
+<code>nextcloud-data</code> von der Wurzel nach <code>data/</code> (uid 33 statt 1000), die
+Datenbank per Dump auf <code>nextcloud-db-v2</code> und die Store-Apps nach
+<code>custom_apps/</code> auf <code>nextcloud-html</code>; <code>config.php</code> entstand durch eine
+frische Installation, die Identität (<code>instanceid</code>, <code>passwordsalt</code>,
+<code>secret</code>), Mail und Regionseinstellungen kamen aus der alten. Plan und
+Verlauf stehen in pyrox/ops#78, das vollständige Ablaufbuch in der
+Git-Historie dieser Datei.</p>
+<p>Was der Ablauf in THW, cdp und hier lehrte, für einen künftigen Umzug
+dieser Art:</p>
+<ul>
+<li>Die Rechte von <code>data/</code> setzt inzwischen der Init-Container (siehe
+„Wichtige Einstellungen“); von Hand war das in jedem der drei Läufe nötig.</li>
+<li>Scheitert die erste Installation, wiederholt der Entrypoint sie beim
+Neustart nicht, weil er nur installiert, wenn er den Code frisch kopiert.
+Dann <code>occ maintenance:install</code> mit den Umgebungsvariablen des Containers
+(<code>MYSQL_*</code>, <code>NEXTCLOUD_ADMIN_*</code>, <code>NEXTCLOUD_DATA_DIR</code>) aufrufen.</li>
+<li>Den Cron-Job vor dem Sync anhalten, nicht erst vor dem Datenumzug: Er
+läuft sonst gegen die halbfertige Installation und kann kurz vor dem
+Anhalten noch einen Lauf starten, der das Datenvolume hält.</li>
+<li>Der CronJob <code>nextcloud-icloud-backup</code> bleibt ungeplant, solange icloudpd
+aus ist (Pod-Affinität), und meldet die App als <code>Degraded</code>.</li>
+</ul>
+<p>Nach der Abnahme liefen icloudpd wieder an und die Altvolumes
+<code>nextcloud-config</code>, <code>nextcloud-db</code> und <code>nextcloud-redis</code> verschwanden aus
+<code>storage.yaml</code>. Ihre PVs standen auf <code>Retain</code>; die Longhorn-Volumes werden
+von Hand gelöscht. Ein Rückweg auf die alte Installation führt nur noch über
+die Longhorn-Backups <code>*-pre-chart</code> von vor dem Umstieg.</p>
+
+<h3 class="relative group">Lokale Validierung
+    <div id="lokale-validierung" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#lokale-validierung" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl kustomize --enable-helm --load-restrictor LoadRestrictionsNone apps/nextcloud
+</span></span><span class="line"><span class="ln">2</span><span class="cl">./tests/run.sh charts</span></span></code></pre></div></div>
 
 <h3 class="relative group">Abhängigkeiten
     <div id="abhängigkeiten" class="anchor"></div>
@@ -2520,10 +2681,12 @@ deshalb nur in Ausnahmefällen.</p>
     
 </h3>
 <ul>
-<li>Ein laufender Kubernetes-Cluster.</li>
-<li>Ein konfigurierter Ingress-Controller (z.B. Traefik).</li>
-<li>Eine Zertifikatsmanagement-Lösung (z.B. cert-manager) zur Bereitstellung von TLS-Zertifikaten.</li>
-<li><strong>Longhorn</strong> als Storage-Provider für die PersistentVolumes.</li>
+<li>k3s mit Longhorn (StorageClasses <code>longhorn</code> und <code>longhorn-static</code>)</li>
+<li>Traefik mit Entrypoint <code>websecure</code> und den Middlewares <code>localnet</code> und
+<code>authentik</code> in <code>kube-system</code></li>
+<li>cert-manager mit ClusterIssuer <code>letsencrypt-production</code></li>
+<li>MetalLB für den SFTP-LoadBalancer auf der geteilten Dienstadresse</li>
+<li><code>apps/corenetworks-dns-operator</code> für <code>dns-records.yaml</code></li>
 </ul>
 
           
@@ -2773,14 +2936,14 @@ deshalb nur in Ausnahmefällen.</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/zammad/readme/">
+              href="/posts/homelab/k3s-prod/apps/renovate/readme/">
               <span class="leading-6">
-                Zammad Helpdesk&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Renovate&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2025-10-20T14:50:44&#43;02:00">20 Oktober 2025</time>
+                <time datetime="2026-06-22T11:11:40&#43;02:00">22 Juni 2026</time>
               </span>
             
           

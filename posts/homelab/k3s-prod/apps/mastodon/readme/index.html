@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-02T09:03:22+01:00">
-		<meta property="article:modified_time" content="2026-11-02T09:03:22+01:00">
+		<meta property="article:published_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -163,8 +163,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-02T09:03:22\u002b01:00",
-    "datePublished": "2026-11-02T09:03:22\u002b01:00",
+    "dateCreated": "2026-12-09T02:42:48\u002b01:00",
+    "datePublished": "2026-12-09T02:42:48\u002b01:00",
     
-    "dateModified": "2026-11-02T09:03:22\u002b01:00",
+    "dateModified": "2026-12-09T02:42:48\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/",
-    "wordCount": "554"
+    "wordCount": "1641"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-02T09:03:22&#43;01:00">2 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>554 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1641 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1241,10 +1241,13 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#funktion">Funktion</a></li>
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
-            <li><a href="#wichtige-umgebungsvariablen">Wichtige Umgebungsvariablen</a></li>
+            <li><a href="#wichtige-werte">Wichtige Werte</a></li>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
           </ul>
         </li>
+        <li><a href="#metriken">Metriken</a></li>
+        <li><a href="#pod-security">Pod-Security</a></li>
+        <li><a href="#secrets">Secrets</a></li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
@@ -1269,10 +1272,13 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#funktion">Funktion</a></li>
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
-            <li><a href="#wichtige-umgebungsvariablen">Wichtige Umgebungsvariablen</a></li>
+            <li><a href="#wichtige-werte">Wichtige Werte</a></li>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
           </ul>
         </li>
+        <li><a href="#metriken">Metriken</a></li>
+        <li><a href="#pod-security">Pod-Security</a></li>
+        <li><a href="#secrets">Secrets</a></li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
@@ -1413,7 +1419,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Anwendung wird als generisches <code>app-template</code> Helm-Chart von <a href="https://bjw-s-labs.github.io/helm-charts"  target="_blank" rel="noreferrer">BJW-S Labs</a> bereitgestellt. Die verwendeten Docker-Images sind die offiziellen Mastodon-Images von <code>ghcr.io/mastodon/mastodon</code>.</p>
+<p>Mastodon läuft aus dem offiziellen Chart <a href="https://github.com/mastodon/helm-charts"  target="_blank" rel="noreferrer"><code>mastodon/helm-charts</code></a> (Chart <code>mastodon</code>, Quelle <code>https://mastodon.github.io/helm-charts</code>), vendort unter <code>charts/mastodon-&lt;version&gt;/</code>. Das ältere Chart <code>mastodon/chart</code> ist abgekündigt. Das neue bringt keine Datenbank mit; PostgreSQL und Redis kommen aus den Charts <code>postgres</code> und <code>redis</code> von <a href="https://github.com/CloudPirates-io/helm-charts"  target="_blank" rel="noreferrer">CloudPirates</a>, je als eigenes Release. Die Images sind die offiziellen von <code>ghcr.io/mastodon</code>.</p>
 
 <h3 class="relative group">Dokumentation
     <div id="dokumentation" class="anchor"></div>
@@ -1435,14 +1441,16 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Domain der Instanz steht in <code>values.yaml</code>. Sie besteht aus mehreren Prozessen, die in einem einzigen Pod als Container laufen:</p>
+<p>Die Domain der Instanz steht in <code>values.yaml</code>. Web, Streaming und Sidekiq laufen je in einem eigenen Deployment (<code>mastodon-web</code>, <code>mastodon-streaming</code>, <code>mastodon-sidekiq-all-queues</code>), PostgreSQL und Redis je in einem eigenen StatefulSet:</p>
 <ul>
 <li><strong>Web</strong>: Der Ruby-on-Rails-Webserver, der die Haupt-Weboberfläche und die API bereitstellt.</li>
 <li><strong>Streaming</strong>: Ein Node.js-Server, der Echtzeit-Updates über WebSockets an die Clients sendet.</li>
 <li><strong>Sidekiq</strong>: Ein Hintergrundprozess-Worker, der rechenintensive Aufgaben wie das Versenden von E-Mails oder das Föderieren von Beiträgen abarbeitet.</li>
-<li><strong>PostgreSQL</strong>: Die primäre Datenbank für alle Mastodon-Daten.</li>
-<li><strong>Redis</strong>: Wird für Caching und die Verwaltung der Sidekiq-Warteschlangen verwendet.</li>
+<li><strong>PostgreSQL</strong> (<code>mastodon-postgres</code>, <code>values-database.yaml</code>): Die primäre Datenbank für alle Mastodon-Daten, Datenbank und Besitzer <code>mastodon</code>.</li>
+<li><strong>Redis</strong> (<code>mastodon-redis</code>, <code>values-redis.yaml</code>): Feeds, Caches und die Sidekiq-Warteschlangen, mit Passwort und Append-only-Datei.</li>
 </ul>
+<p>Beide sind nur aus dem Namespace erreichbar (<code>networkPolicy.yaml</code>); die Migrations-Jobs des Charts tragen keine Pod-Labels, deshalb gilt die Regel für den ganzen Namespace.</p>
+<p>Jeder der beiden Pods trägt einen Exporter als Sidecar (<code>metrics.enabled</code> in <code>values-database.yaml</code> und <code>values-redis.yaml</code>); die Charts legen Service und ServiceMonitor an, die Jobs heißen <code>mastodon-postgres</code> und <code>mastodon-redis</code>. Der PostgreSQL-Exporter meldet sich als Superuser über localhost an (so ist es im Chart fest verdrahtet), der Redis-Exporter mit dem Passwort aus <code>mastodon-keys</code>. Prometheus erreicht nur die Exporter-Ports (9187, 9121), die Policy lässt sonst nichts aus anderen Namespaces durch. <code>prometheus-rules.yaml</code> alarmiert, wenn die Datenbank nicht antwortet (<code>MastodonPostgresDown</code> critical, <code>MastodonRedisDown</code> warning) oder keine Metriken mehr kommen. Ein Wechsel von <code>metrics.enabled</code> ändert die Pod-Vorlage und startet das StatefulSet neu.</p>
 
 <h3 class="relative group">Lokale Anpassungen
     <div id="lokale-anpassungen" class="anchor"></div>
@@ -1453,23 +1461,24 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Konfiguration erfolgt über Umgebungsvariablen, die in einer ConfigMap in der <code>values.yaml</code>-Datei definiert sind.</p>
+<p>Die Werte stehen in <code>values.yaml</code> in der Struktur des Charts; das Chart macht daraus die ConfigMap <code>mastodon-env</code> und die Secrets <code>mastodon-secrets</code>, <code>mastodon-oidc-auth</code> und <code>mastodon-deepl-auth</code>. Die Zugangsdaten von PostgreSQL, Redis und dem Mailkonto kommen per <code>existingSecret</code> aus <code>mastodon-keys</code>.</p>
 
-<h4 class="relative group">Wichtige Umgebungsvariablen
-    <div id="wichtige-umgebungsvariablen" class="anchor"></div>
+<h4 class="relative group">Wichtige Werte
+    <div id="wichtige-werte" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#wichtige-umgebungsvariablen" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#wichtige-werte" aria-label="Anker">#</a>
     </span>
     
 </h4>
 <ul>
-<li><code>LOCAL_DOMAIN</code>: Die Domain der Instanz.</li>
-<li><code>DB_*</code> / <code>REDIS_*</code>: Konfiguration für die Verbindung zur PostgreSQL-Datenbank und zu Redis.</li>
-<li><code>OIDC_*</code>: Konfiguriert die Authentifizierung über Authentik (OIDC) als Alternative zur passwortbasierten Anmeldung.</li>
-<li><code>VAPID_*</code>: Schlüssel für die Web-Push-Benachrichtigungen.</li>
-<li><code>SECRET_KEY_BASE</code>, <code>OTP_SECRET</code>: Geheime Schlüssel für die Anwendungssicherheit.</li>
+<li><code>mastodon.localDomain</code>: Die Domain der Instanz.</li>
+<li><code>postgresql.*</code>, <code>redis.*</code>: Verbindung zu <code>mastodon-postgres</code> und <code>mastodon-redis</code>.</li>
+<li><code>mastodon.smtp</code>: Versand über Submission (587) mit dem AD-Konto <code>mastodon</code>; Anmeldename, <code>mail</code> und <code>userPrincipalName</code> sind <code>notifications@kirchner.social</code>, sonst lehnt Postfix den Absender ab.</li>
+<li>Die SMTP-Zugangsdaten bekommt nur <code>mastodon-sidekiq-all-queues</code>; Web und Streaming legen Mails in die Queue <code>mailers</code>. Eine Testmail deshalb im Sidekiq-Pod verschicken, etwa mit <code>bin/rails runner</code> und <code>ActionMailer::Base.mail(...).deliver_now</code>; aus <code>mastodon-web</code> scheitert sie mit „SMTP-AUTH requested but missing user name“.</li>
+<li><code>externalAuth.oidc</code>: Anmeldung über Authentik (OIDC).</li>
+<li><code>mastodon.secrets</code>: <code>SECRET_KEY_BASE</code>, VAPID-Schlüssel für Web-Push und die Schlüssel der Active-Record-Verschlüsselung. <code>OTP_SECRET</code> liest Mastodon 4.7 nicht mehr (kein Treffer in <code>app/</code>, <code>config/</code>, <code>lib/</code> von v4.7.7).</li>
 </ul>
 
 <h4 class="relative group">Wichtige Einstellungen
@@ -1482,12 +1491,154 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h4>
 <ul>
-<li><strong>Ingress</strong>: Der Zugriff auf die Weboberfläche und die Streaming-API wird über einen Ingress mit einem Hostnamen ermöglicht.</li>
-<li><strong>Datenbank und Redis</strong>: Beide Images haben einen festen Versionstag, den Renovate pflegt; Patch- und Minor-Updates mergt es selbst, jedes startet den Pod und damit die ganze Instanz kurz neu. Der Init-Container <code>dbupgrade</code> (<code>pgautoupgrade</code>) hebt das Datenverzeichnis bei einem Major-Sprung von PostgreSQL an. Ein solches Update kommt deshalb zusammen mit <code>pgautoupgrade</code> als ein PR, der eine Freigabe im Renovate-Dashboard braucht. Der Tag nennt die Debian-Variante (<code>-trixie</code>) ausdrücklich: Die Sortierung von Text hängt an der glibc-Version, ein stiller Wechsel auf ein anderes Debian-Release oder auf Alpine bringt Text-Indizes durcheinander und verlangt ein <code>REINDEX</code>. Keel ist hier bewusst nicht im Spiel: Bei beweglichen Tags startete es den Pod neu, der Node nahm aber das zwischengespeicherte alte Image (bis Oktober 2026 lief so 18.1 statt 18.6).</li>
-<li><strong>Speicher</strong>: Alle persistenten Daten (PostgreSQL, Redis, hochgeladene Medien) liegen auf Longhorn-Volumes; die PVCs stehen in <code>storage.yaml</code>.</li>
+<li><strong>Ingress</strong>: Ein Ingress mit einem Hostnamen; <code>/</code> geht an <code>mastodon-web</code>, <code>/api/v1/streaming</code> hängt das Chart selbst an und schickt es an <code>mastodon-streaming</code>. Das HTTPRoute des Charts ist abgeschaltet.</li>
+<li><strong>Patch gegen das Chart</strong>: Im PVC-Modus hängt das Chart immer auch ein Volume <code>assets</code> über <code>/opt/mastodon/public/assets</code>, das nichts füllt; ohne S3 verlöre die Oberfläche CSS, Skripte und Icons. <code>kustomization.yaml</code> entfernt Volume und Mount aus <code>mastodon-web</code> und <code>mastodon-sidekiq-all-queues</code>, Puma liefert die Assets aus dem Image. <code>pvc.assets.existingClaim</code> zeigt nur auf <code>mastodon-system</code>, damit das Chart kein eigenes PVC anlegt. Stand Chart 1.2.9 und 2.0.0.</li>
+<li><strong>Ein Node für Web und Sidekiq</strong>: <code>mastodon-system</code> ist ReadWriteOnce. Eine Pod-Affinität (<code>kubernetes.io/hostname</code>) auf alle Pods des Releases hält Web und Sidekiq auf einem Node; der erste Pod plant frei. <code>fsGroupChangePolicy: OnRootMismatch</code> erspart bei jedem Start das Umrechten der 66 GiB.</li>
+<li><strong>Datenbank und Redis</strong>: Beide Images haben einen festen Versionstag mit Digest, den Renovate pflegt. PostgreSQL läuft auf <code>-trixie</code>: Die Sortierung von Text hängt an der glibc-Version, ein stiller Wechsel auf ein anderes Debian-Release oder auf Alpine bringt Text-Indizes durcheinander und verlangt ein <code>REINDEX</code>. Ein Major-Sprung von PostgreSQL geht nur per Dump in eine neue Instanz, das Chart hebt kein Datenverzeichnis an. Redis übernimmt das Volume <code>mastodon-redis</code> des früheren Containers; <code>extraConfig</code> schaltet Append-only ein, sonst startet die Instanz leer.</li>
+<li><strong>Speicher</strong>: Alle persistenten Daten (PostgreSQL in <code>mastodon-db-v2</code>, Redis in <code>mastodon-redis</code>, hochgeladene Medien in <code>mastodon-system</code>) liegen auf Longhorn-Volumes; die PVCs stehen in <code>storage.yaml</code>.</li>
+<li><strong>Keine Volltextsuche</strong>: <code>ES_ENABLED: &quot;false&quot;</code>, es läuft kein Suchserver. Das
+Volume <code>mastodon-es</code> mit 119 MiB Indizes von 2024 wurde am 02.12.2026
+entfernt; es war zuletzt in den PostgreSQL-Container gemountet und hielt
+sich damit nur noch in der Sicherung. Soll die Suche kommen, braucht sie
+einen eigenen Container samt Volume und 1 bis 2 GiB Heap; für eine Instanz
+mit einem Konto ist das nicht vorgesehen.</li>
 <li><strong>Datenlokalität</strong>: <code>mastodon-system</code> steht in Longhorn auf <code>dataLocality: disabled</code>, abweichend vom Cluster-Standard <code>best-effort</code>. Zieht der Pod auf einen anderen Node, etwa nach einem Neustart, liest er die Daten über das Storage-Netz, statt dass Longhorn ein lokales Replikat des 100-GiB-Volumes kopiert. Eine solche Kopie hat am 19.10.2026 bei Plex etcd blockiert. Die Einstellung liegt am Longhorn-Volume, nicht in diesem Verzeichnis, weil das PV statisch angelegt ist: <code>kubectl patch volumes.longhorn.io -n longhorn-system mastodon-system --type merge -p '{&quot;spec&quot;:{&quot;dataLocality&quot;:&quot;disabled&quot;}}'</code>. Die übrigen Volumes der App bleiben auf <code>best-effort</code>.</li>
-<li><strong>Datenbank-Migrationen</strong>: Der Container <code>web</code> führt beim Start <code>bundle exec rails db:migrate</code> aus und startet erst danach Puma. Ist PostgreSQL noch nicht erreichbar, wiederholt er den Versuch alle 10 Sekunden. Ein Init-Container kommt dafür nicht in Frage, weil die Datenbank im selben Pod läuft und erst nach den Init-Containern startet. Scheitert eine Migration dauerhaft, bleibt <code>web</code> in der Schleife hängen; Ursache steht im Log des Containers.</li>
+<li><strong>Datenbank-Migrationen</strong>: Das Chart bringt sie als Helm-Hooks mit, die Argo CD übernimmt: <code>mastodon-db-pre-migrate</code> läuft als PreSync ohne Post-Deployment-Migrationen, <code>mastodon-db-migrate</code> als PostSync mit allen. <code>db:prepare</code> (<code>hooks.dbPrepare</code>) ist abgeschaltet, weil Argo CD Install und Upgrade nicht unterscheidet und es sonst bei jedem Sync liefe. Eine Neuinstallation braucht einmal <code>bundle exec rails db:setup</code> von Hand. Scheitert ein Migrations-Job, bleibt der Sync stehen; Ursache steht im Log des Jobs.</li>
+<li><strong>Umzug der Datenbank</strong>: Bis Dezember 2026 lief PostgreSQL als Container im Mastodon-Pod (Datenbank <code>postgres</code>, trust). Am 03.12.2026 hat ein einmaliger Job die Daten per <code>pg_dump</code> in einer Transaktion nach <code>mastodon-postgres</code> übertragen (pyrox/k3s-prod#1566); das alte Volume <code>mastodon-db</code> und der Job sind danach entfernt worden. Wer so einen Job wieder baut: Kubernetes macht in <code>command</code> aus <code>$$</code> ein <code>$</code>, Dollar-Quoting in SQL braucht dort <code>$$$$</code>.</li>
 </ul>
+
+<h3 class="relative group">Metriken
+    <div id="metriken" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die Datenbanken liefern Metriken über die Exporter-Sidecars ihrer Charts (Jobs
+<code>mastodon-postgres</code> und <code>mastodon-redis</code>, Alarme <code>...Down</code> und
+<code>...MetricsMissing</code> in <code>prometheus-rules.yaml</code>).</p>
+<p>Die Anwendung selbst liefert sie seit pyrox/k3s-prod#1695 über den
+<code>prometheus_exporter</code> von Rails (<code>mastodon.metrics.prometheus.enabled</code> in
+<code>values.yaml</code>, Port 9394): bei <code>mastodon-web</code> als Sidecar
+<code>prometheus-exporter</code>, dem der Puma-Prozess seine Messwerte über
+127.0.0.1 schickt, bei Sidekiq im eigenen Prozess. Das Chart öffnet dabei
+nur den Container-Port; Service und ServiceMonitor stehen je Workload in
+<code>servicemonitor.yaml</code>, weil ein gemeinsamer Job die Messwerte von Web und
+Sidekiq vermischen würde. Jobs sind <code>mastodon-web</code> und <code>mastodon-sidekiq</code>.</p>
+<ul>
+<li>Die ausführlichen Metriken (<code>web.detailed</code>, <code>sidekiq.detailed</code>) bleiben aus:
+Sie legen je Controller-Aktion und je Job-Klasse eigene Serien an, und es
+liest sie nichts.</li>
+<li>Der Sidecar kostet 180 MiB Arbeitsspeicher als Anforderung, 250 MiB als
+Grenze; das Chart lässt diese Werte nicht setzen.</li>
+<li>Der <code>securityContext</code> des Sidecars kommt aus dem Patch in
+<code>kustomization.yaml</code>, weil das Chart für diesen Container keinen Wert
+liest; Einzelheiten im Abschnitt Pod-Security.</li>
+<li>Alarme: nur <code>MastodonWebMetricsMissing</code> und
+<code>MastodonSidekiqMetricsMissing</code>. Ein fehlgeschlagener Scrape ist Sache des
+allgemeinen <code>TargetDown</code> von kube-prometheus-stack; ein verschwundenes Ziel
+fällt dort nicht auf, und genau das fangen diese beiden. Schwellen auf
+Warteschlangen und Antwortzeiten folgen aus Messwerten.</li>
+<li>Web, Streaming und Sidekiq haben eigene <code>NetworkPolicy</code>-Regeln in
+<code>networkPolicy.yaml</code>: Puma auf 3000 und Streaming auf 4000 erreicht nur
+Traefik, den Exporter-Port 9394 nur Prometheus. Vorher lagen diese Pods
+unter keiner Policy, und jeder Pod im Cluster konnte den Exporter
+abfragen. Ausgehender Verkehr bleibt offen, Kubelet-Probes vom eigenen
+Node lässt kube-router immer durch.</li>
+</ul>
+
+<h3 class="relative group">Pod-Security
+    <div id="pod-security" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#pod-security" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Der Namespace erzwingt <code>restricted</code>. Die Felder des Profils kommen aus fünf
+Stellen, weil das Chart sie unterschiedlich liest:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Stelle</th>
+					<th>Was sie setzt</th>
+					<th>Für wen</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>mastodon.&lt;workload&gt;.securityContext</code></td>
+					<td><code>allowPrivilegeEscalation: false</code>, <code>capabilities.drop: [ALL]</code></td>
+					<td>Web, Streaming, Sidekiq</td>
+			</tr>
+			<tr>
+					<td><code>securityContext</code> (global)</td>
+					<td>dieselben Felder</td>
+					<td>die beiden Migrations-Jobs, die keinen eigenen Wert haben</td>
+			</tr>
+			<tr>
+					<td><code>podSecurityContext</code></td>
+					<td><code>runAsUser</code>/<code>runAsGroup</code>/<code>fsGroup</code> 991, <code>runAsNonRoot</code>, <code>seccompProfile: RuntimeDefault</code></td>
+					<td>alle Pods des Charts</td>
+			</tr>
+			<tr>
+					<td>Patch in <code>kustomization.yaml</code></td>
+					<td>Container-Felder für <code>prometheus-exporter</code></td>
+					<td>den Sidecar, für den das Chart keinen Wert liest</td>
+			</tr>
+			<tr>
+					<td><code>containerSecurityContext</code> in <code>values-database.yaml</code></td>
+					<td><code>seccompProfile: RuntimeDefault</code></td>
+					<td>PostgreSQL und seinen Exporter; Redis bringt es aus seinem Chart mit</td>
+			</tr>
+	</tbody>
+</table>
+<p><code>drop: [ALL]</code> nimmt nichts weg: Die Prozesse laufen als 991, und ein
+Prozess ohne root-Rechte bekommt eine Fähigkeit nur über die Datei, die er
+ausführt. Puma und Streaming lauschen auf 3000 und 4000, brauchen also kein
+<code>NET_BIND_SERVICE</code>.</p>
+<p><code>runAsNonRoot</code> und <code>seccompProfile</code> nimmt die Admission auf Pod-Ebene an,
+die Datenbank-Charts setzen sie stattdessen je Container. Beides ist
+erlaubt. Ein Chart-Update, das die Felder verliert, fällt nicht auf: Die
+Admission weist den neuen Pod erst beim Rollout ab, der alte läuft weiter, und Argo CD wird degraded.</p>
+<p>Das Label <code>pod-security.kubernetes.io/enforce</code> in <code>namespace.yaml</code> stand bis
+zum 07.12.2026 auf <code>baseline</code> und wurde erst angehoben, nachdem der
+Trockenlauf gegen die laufenden Pods ohne Warnung blieb (Verfahren in der
+Cluster-README, Abschnitt Pod Security). Der Checker verlangt das Label jetzt
+auf <code>restricted</code>: Ohne es wäre das Profil der Workloads eine Verabredung, die
+niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
+<code>privileged</code>.</p>
+
+<h3 class="relative group">Secrets
+    <div id="secrets" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#secrets" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Das Secret <code>mastodon-keys</code> entsteht aus <code>secretGenerator</code> in <code>kustomization.yaml</code>; <code>SMTP_LOGIN</code> steht dort im Klartext, es ist kein Geheimnis. Dieser Befehl aus dem Wurzelverzeichnis des Repositories erzeugt die Passwörter von PostgreSQL und Redis, fragt das Passwort des Mailkontos verdeckt ab und schreibt alles in den Generator, ohne einen Wert auszugeben. Er braucht ein interaktives Terminal. Die Datenbank-Passwörter gelten nur beim ersten Start mit leerem Volume; danach ändert sie <code>ALTER ROLE</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;SMTP password notifications@kirchner.social: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs SMTP_PW <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">SMTP_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> SMTP_PW <span class="nv">PG_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">DB_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl">       <span class="nv">REDIS_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;mastodon-keys&#34;, &#34;namespace&#34;: &#34;mastodon&#34;, &#34;literals&#34;: [
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">         &#34;CUSTOM_USER=mastodon&#34;,
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s1">         &#34;CUSTOM_DB=mastodon&#34;,
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s1">         &#34;postgres-password=&#34; + strenv(PG_PW),
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s1">         &#34;CUSTOM_PASSWORD=&#34; + strenv(DB_PW),
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s1">         &#34;redis-password=&#34; + strenv(REDIS_PW),
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s1">         &#34;SMTP_PASSWORD=&#34; + strenv(SMTP_PW),
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s1">         &#34;SMTP_LOGIN=notifications@kirchner.social&#34;]}]
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;(?i)password=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> apps/mastodon/kustomization.yaml <span class="se">\
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> SMTP_PW PG_PW DB_PW REDIS_PW <span class="se">\
+</span></span></span><span class="line"><span class="ln">17</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat</span></span></code></pre></div></div>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>
@@ -1748,14 +1899,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/crowdsec/readme/">
+              href="/posts/homelab/k3s-prod/apps/plex/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;CrowdSec
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Plex Media Server
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-10-23T23:00:00&#43;02:00">23 Oktober 2026</time>
+                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
               </span>
             
           
@@ -1764,14 +1915,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/matrix-admin/readme/">
+              href="/posts/homelab/k3s-prod/apps/matrix/readme/">
               <span class="leading-6">
-                Matrix Synapse Admin&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Matrix&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-02T11:15:34&#43;01:00">2 November 2026</time>
+                <time datetime="2026-12-09T02:55:31&#43;01:00">9 Dezember 2026</time>
               </span>
             
           

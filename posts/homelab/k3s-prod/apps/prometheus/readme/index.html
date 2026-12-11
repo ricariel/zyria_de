@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T13:23:29+02:00">
-		<meta property="article:modified_time" content="2026-11-26T12:51:54+01:00">
+		<meta property="article:modified_time" content="2026-12-09T02:55:31+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Prometheus">
 		<meta property="article:tag" content="Monitoring">
@@ -162,8 +162,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -313,12 +313,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T13:23:29\u002b02:00",
     "datePublished": "2025-10-17T13:23:29\u002b02:00",
     
-    "dateModified": "2026-11-26T12:51:54\u002b01:00",
+    "dateModified": "2026-12-09T02:55:31\u002b01:00",
     
     "keywords": ["kubernetes","prometheus","monitoring","alertmanager","grafana"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/prometheus/readme/",
-    "wordCount": "3810"
+    "wordCount": "3995"
   }]
   </script>
 
@@ -965,7 +965,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T13:23:29&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-26T12:51:54&#43;01:00">Aktualisiert: 26 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3810 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T13:23:29&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:55:31&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3995 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1520,11 +1520,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 			</tr>
 	</tbody>
 </table>
-<p>Warnungen sind nichts, worauf man in dem Moment handeln kann, in dem sie kommen: ausstehende Neustarts, verschlissene Laufwerke, gescheiterte Jobs, Rollouts. Bis zum 26.11.2026 kam jede sofort und mit Entwarnung, rund 15 Nachrichten am Tag allein in zyria (Modell über die 30 Tage davor). Seitdem ist die Route für <code>warning</code> außerhalb des Fensters stumm (<code>active_time_intervals: [morning-report]</code>). Alertmanager vermerkt in dieser Zeit keine Benachrichtigung, deshalb schickt der erste Durchlauf im Fenster jede Gruppe, die noch feuert; was über Nacht kam und ging, erscheint gar nicht. <code>repeat_interval: 23h</code> statt 24h, damit ein spät im Fenster gesendeter Bericht den nächsten nicht hinausschiebt. Mit den Daten der 30 Tage davor wären es im Schnitt 3,3 Warnungen im Bericht gewesen (höchstens 12) und 1,3 kritische Nachrichten am Tag. Was eilt, aber nur <code>warning</code> trägt, sieht man erst morgens; solche Regeln gehören auf <code>critical</code>. Die Suite <code>alertmanager-routes</code> prüft die Zuordnung mit <code>amtool</code>, das Zeitfenster selbst kann <code>amtool</code> nicht auswerten.</p>
-<p>Dienste, deren Ausfall sofort gemeldet werden soll, obwohl ihre Regeln nur <code>warning</code> tragen, bekommen am Namespace das Label <code>alerting.zyria.de/criticality: critical</code>. Dann meldet <code>CriticalServiceDown</code> (<code>cluster-rules.yaml</code>) als <code>critical</code>, sobald 20 Minuten lang kein Replikat eines Deployments oder StatefulSets dort bereit ist. kube-state-metrics exportiert das Label über <code>metricLabelsAllowlist</code> als <code>label_alerting_zyria_de_criticality</code> an <code>kube_namespace_labels</code>. Markiert sind seit 26.11.2026 <code>vpn-site-a</code>, <code>vpn-site-b</code> und <code>vpn-site-c</code>: Ihre Readiness-Probe prüft den Tunnel zum Standort, und ein Ausfall von 03:03 bis 08:24 an diesem Tag ging unter den Warnungen unter. Die Wartezeit folgt aus 38 Ausfällen der VPN-Deployments vom 27.10. bis 26.11.2026: 34 dauerten höchstens 5 Minuten, 2 dauerten 17 und 18 Minuten, 2 über fünf Stunden.</p>
+<p>Warnungen sind nichts, worauf man in dem Moment handeln kann, in dem sie kommen: ausstehende Neustarts, verschlissene Laufwerke, gescheiterte Jobs, Rollouts. Bis zum 26.11.2026 kam jede sofort und mit Entwarnung, rund 15 Nachrichten am Tag allein in zyria (Modell über die 30 Tage davor). Seitdem ist die Route für <code>warning</code> außerhalb des Fensters stumm (<code>active_time_intervals: [morning-report]</code>). Alertmanager vermerkt in dieser Zeit keine Benachrichtigung, deshalb schickt der erste Durchlauf im Fenster jede Gruppe, die noch feuert; was über Nacht kam und ging, erscheint gar nicht. <code>repeat_interval: 23h</code> statt 24h, damit ein spät im Fenster gesendeter Bericht den nächsten nicht hinausschiebt. Mit den Daten der 30 Tage davor wären es im Schnitt 3,3 Warnungen im Bericht gewesen (höchstens 12) und 1,3 kritische Nachrichten am Tag. Was eilt, aber nur <code>warning</code> trägt, sieht man erst morgens; solche Regeln gehören auf <code>critical</code>.</p>
+<p>Dienste, deren Ausfall sofort gemeldet werden soll, obwohl ihre Regeln nur <code>warning</code> tragen, bekommen am Namespace das Label <code>alerting.zyria.de/criticality: critical</code>. Dann meldet <code>CriticalServiceDown</code> (<code>cluster-rules.yaml</code>) als <code>critical</code>, sobald 20 Minuten lang kein Replikat eines Deployments oder StatefulSets dort bereit ist. kube-state-metrics exportiert das Label über <code>metricLabelsAllowlist</code> als <code>label_alerting_zyria_de_criticality</code> an <code>kube_namespace_labels</code>. Markiert sind seit 26.11.2026 <code>vpn-site-a</code>, <code>vpn-site-b</code> und <code>vpn-site-c</code>: Ihre Readiness-Probe prüft den Tunnel zum Standort, und ein Ausfall von 03:03 bis 08:24 an diesem Tag ging unter den Warnungen unter. Seit 30.11.2026 außerdem <code>kube-system</code> (Traefik, CoreDNS), <code>pihole</code>, <code>unbound</code>, <code>nameserver</code>, <code>authentik</code>, <code>headscale</code>, <code>mailstack</code>, <code>home-assistant</code> und <code>matrix</code>. Gemessen über die 30 Tage davor hätten dort genau zwei Totalausfälle gemeldet, beide echt: Synapse am 26.11.2026 32 Minuten (Umstellung auf ESS) und der Thread-Border-Router <code>home-assistant-otbr</code> am 12.11.2026 28 Minuten; alle übrigen 205 dauerten höchstens 10 Minuten. Die Wartezeit folgt aus 38 Ausfällen der VPN-Deployments vom 27.10. bis 26.11.2026: 34 dauerten höchstens 5 Minuten, 2 dauerten 17 und 18 Minuten, 2 über fünf Stunden.</p>
 <p>Prometheus setzt das externe Label <code>cluster</code> (<code>prometheusSpec.externalLabels</code>). Matrix-Nachricht und Mail nennen es vorne, weil mehrere Cluster in denselben Matrix-Raum melden.</p>
 <p><code>Watchdog</code> feuert absichtlich immer und eignet sich als Totmannschalter für eine externe Prüfung. Mail geht über den Mailstack des Clusters, damit kritische Alarme auch ankommen, wenn Matrix selbst gestört ist. Empfänger, Absender und Smarthost stehen unter <code>alertmanager.config</code>. Alertmanager meldet sich mit einem eigenen AD-Konto an, das nur zum Senden dient. Absender und Anmeldename sind gleich, weil Postfix einen abweichenden Absender ablehnt. Das Kennwort liegt im Secret <code>alertmanager-smtp</code>.</p>
-<p>Alertmanager und Prometheus haben keinen Ingress. Die Mails nutzen deshalb eine eigene Vorlage (<code>alertmanager.templateFiles</code>, <code>mail.tmpl</code>). Ihre Links führen zu Grafana, wo die Datenquelle <code>Alertmanager</code> die Alarme anzeigt und stummschalten kann. Die Standardlinks der Mailvorlage auf die clusterinternen Adressen von Alertmanager und Prometheus entfallen damit. Zeiten stehen in UTC. Die Matrix-Nachricht eines feuernden Alarms führt mit denselben zwei Links zu Grafana (<code>matrix-alertmanager-receiver.yaml</code>), damit man aus der Push-Benachrichtigung am Telefon direkt zum Alarm oder zum Stummschalten kommt. Ihre erste Zeile nennt hinter dem Alarmnamen das betroffene Objekt aus den Labels: Host (<code>instance</code>), Node, Pod und Container, Workload, CronJob und Job, PVC, Laufwerk, Einhängepunkt oder Name (Argo-CD-App, Zertifikat). <code>instance</code> fehlt dort, wo es nur den Exporter (<code>kube-state-metrics</code>) oder die Pod-Adresse der Annotations-Jobs nennt. Ob die Vorlage das richtig rendert, prüft die Suite <code>matrix-template</code> mit dem echten Receiver-Image gegen einen Matrix-Platzhalter.</p>
+<p>Alertmanager und Prometheus haben keinen Ingress. Die Mails nutzen deshalb eine eigene Vorlage (<code>alertmanager.templateFiles</code>, <code>mail.tmpl</code>). Ihre Links führen zu Grafana, wo die Datenquelle <code>Alertmanager</code> die Alarme anzeigt und stummschalten kann. Die Standardlinks der Mailvorlage auf die clusterinternen Adressen von Alertmanager und Prometheus entfallen damit. Zeiten stehen in UTC. Die Matrix-Nachricht eines feuernden Alarms führt mit denselben zwei Links zu Grafana (<code>matrix-alertmanager-receiver.yaml</code>), damit man aus der Push-Benachrichtigung am Telefon direkt zum Alarm oder zum Stummschalten kommt. Ihre erste Zeile nennt hinter dem Alarmnamen das betroffene Objekt aus den Labels: Host (<code>instance</code>), Node, Pod und Container, Workload, CronJob und Job, PVC, Laufwerk, Einhängepunkt oder Name (Argo-CD-App, Zertifikat). <code>instance</code> fehlt dort, wo es nur den Exporter (<code>kube-state-metrics</code>) oder die Pod-Adresse der Annotations-Jobs nennt.</p>
 
 <h4 class="relative group">Eigene Regeln
     <div id="eigene-regeln" class="anchor"></div>
@@ -1575,11 +1575,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 			</tr>
 			<tr>
 					<td><code>samba</code></td>
-					<td>nur Domaincontroller: Sicherung des Verzeichnisdienstes älter als 36 Stunden (ab sieben Tagen kritisch), letzter Lauf gescheitert, <code>dbcheck</code> meldet Fehler, Sicherungsmetrik fehlt</td>
+					<td>nur Domaincontroller: Dienst <code>samba-ad-dc</code> läuft nicht (kritisch), Sicherung des Verzeichnisdienstes älter als 36 Stunden (ab sieben Tagen kritisch), letzter Lauf gescheitert, <code>dbcheck</code> meldet Fehler, Sicherungsmetrik fehlt</td>
 			</tr>
 	</tbody>
 </table>
-<p><code>KubeJobFailed</code> aus dem Chart ist abgeschaltet (<code>defaultRules.disabled</code>) und durch eine gleichnamige Regel in <code>cluster-workloads</code> ersetzt. Die Chart-Regel feuerte, solange das fehlgeschlagene Job-Objekt existierte, und <code>failedJobsHistoryLimit</code> hält es auch nach späteren erfolgreichen Läufen; der Alarm wiederholte sich dann tagelang alle 12 Stunden (26.11.2026: fünf offene Alarme in zyria, vier davon zu CronJobs, deren nächster Lauf schon gelungen war). Die eigene Regel ignoriert einen fehlgeschlagenen Job, wenn der CronJob, zu dem er gehört, seit dessen Start einen Erfolg meldet (<code>kube_cronjob_status_last_successful_time</code>). Verglichen wird mit dem CronJob, nicht mit neueren Job-Objekten, weil die erfolgreichen Läufe bei <code>successfulJobsHistoryLimit: 0</code> gar nicht stehen bleiben. Die Regel wartet 20 Minuten (die Chart-Regel 15). So gleicht der nächste Lauf eines CronJobs im Takt von 5 oder 15 Minuten (<code>mailstack-aclsync</code>, in cdp die Shop-Crons) einen einzelnen Fehlschlag aus, ohne dass eine Meldung und ihre Entwarnung kommen; vorher war jeder solche Fehlschlag ein Paar aus firing und resolved. Was der nächste Lauf nicht repariert, meldet sich weiter und endet mit dem ersten erfolgreichen Lauf. Eine gescheiterte Reparatur der Log-Wächter in cdp meldet dadurch erst <code>MSSQLSicherungsjobAbgeschaltet</code> nach zwei Stunden, denn deren nächster Lauf endet mit „nichts zu tun“ erfolgreich (Entscheidung vom 26.11.2026). Jobs ohne CronJob feuern wie bisher, bis der Job gelöscht ist. Dass ein CronJob dauerhaft scheitert, meldet weiterhin <code>CronJobNoSuccess</code>.</p>
+<p><code>KubeJobFailed</code> aus dem Chart ist abgeschaltet (<code>defaultRules.disabled</code>) und durch eine gleichnamige Regel in <code>cluster-workloads</code> ersetzt. Die Chart-Regel feuerte, solange das fehlgeschlagene Job-Objekt existierte, und <code>failedJobsHistoryLimit</code> hält es auch nach späteren erfolgreichen Läufen; der Alarm wiederholte sich dann tagelang alle 12 Stunden (26.11.2026: fünf offene Alarme in zyria, vier davon zu CronJobs, deren nächster Lauf schon gelungen war). Die eigene Regel ignoriert einen fehlgeschlagenen Job, wenn der CronJob, zu dem er gehört, seit dessen Start einen Erfolg meldet (<code>kube_cronjob_status_last_successful_time</code>). Verglichen wird mit dem CronJob, nicht mit neueren Job-Objekten, weil die erfolgreichen Läufe bei <code>successfulJobsHistoryLimit: 0</code> gar nicht stehen bleiben. Die Regel wartet 20 Minuten (die Chart-Regel 15). So gleicht der nächste Lauf eines CronJobs im Takt von 5 oder 15 Minuten (<code>mailstack-aclsync</code>, in cdp die Shop-Crons) einen einzelnen Fehlschlag aus, ohne dass eine Meldung und ihre Entwarnung kommen; vorher war jeder solche Fehlschlag ein Paar aus firing und resolved. Was der nächste Lauf nicht repariert, meldet sich weiter und endet mit dem ersten erfolgreichen Lauf. Eine gescheiterte Reparatur der Log-Wächter in cdp meldet dadurch erst <code>MSSQLSicherungsjobAbgeschaltet</code> nach zwei Stunden, denn deren nächster Lauf endet mit „nichts zu tun“ erfolgreich (Entscheidung vom 26.11.2026). Jobs ohne CronJob feuern wie bisher, bis der Job gelöscht ist. Dass ein CronJob dauerhaft scheitert, meldet weiterhin <code>CronJobNoSuccess</code>. Die Regel fasst die Serien vor den Joins per <code>max by</code> zusammen: Beim Wechsel des kube-state-metrics-Pods liefern beide Instanzen eine Minute lang dieselben Serien, und ein Join darüber scheitert als many-to-many; die Regel wird dann nicht ausgewertet (30 Tage bis 02.12.2026: hier nie, in cdp 7 Minuten, in hfmdk am 08. und 09.11.).</p>
 <p>Wartezeiten gegen Pendeln (26.11.2026): Ein Drittel aller Auslösungen vom 27.10. bis 26.11.2026 dauerte unter 15 Minuten, jede kam als firing und resolved. <code>customRules</code> in <code>values.yaml</code> hebt deshalb die Wartezeit von Chart-Regeln, die bei Rollouts und k3s-Neustarts kurz anschlagen. Gemessen über die 30 Tage, Auslösungen vorher und mit der neuen Wartezeit:</p>
 <table>
 	<thead>
@@ -1645,7 +1645,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </table>
 <p>Was bleibt, waren Ausfälle von einer Stunde und mehr. Die Regeln in <code>host-rules.yaml</code>, <code>proxmox-rules.yaml</code> und <code>samba-rules.yaml</code> tragen <code>keep_firing_for: 1h</code>: Liefert ein Host kurz keine Daten (Neustart, Netzumzug), löste sich ein Dauerbefund auf und feuerte nach seiner Wartezeit neu, die verschlissene NVMe von abe so fünfmal vom 14. bis 26.11.2026. Die längste Datenlücke eines Hosts in den 30 Tagen waren 38 Minuten (24.11.2026). Eine echte Entwarnung kommt dadurch eine Stunde später.</p>
 <p>Regeln, die nur eine App betreffen, liegen in deren Verzeichnis, etwa <code>apps/ansible-semaphore/prometheus-rules.yaml</code> (gescheiterte und lange laufende Semaphore-Tasks) und <code>apps/mailstack/prometheus-rules.yaml</code> (rspamd, Postfix-Queue und Dovecot, Liste in der README des Mailstacks).</p>
-<p>Kritisch, also zusätzlich per Mail, sind nur <code>NodeFilesystemReadOnly</code>, <code>LonghornVolumeFaulted</code>, <code>RspamdDown</code>, <code>RspamdNoMailScanned</code>, <code>HostRebootOverdue</code>, <code>HostFilesystemFull</code>, <code>HostDriveFailed</code>, <code>HostDriveNvmeCritical</code>, <code>ProxmoxZfsPoolFull</code>, <code>SambaDomainBackupOverdue</code> und <code>MatrixZustellungGescheitert</code>. Abfragen über lange Zeiträume enthalten einen <code>offset</code>-Teil, der sie stumm hält, bis genug Verlauf vorliegt. Vor einer Änderung lassen sich die Regeln mit <code>promtool check rules</code> prüfen, nachdem die <code>groups</code> aus den PrometheusRule-Objekten in eine eigene Datei übernommen wurden.</p>
+<p>Kritisch, also zusätzlich per Mail, sind nur <code>NodeFilesystemReadOnly</code>, <code>LonghornVolumeFaulted</code>, <code>RspamdDown</code>, <code>RspamdNoMailScanned</code>, <code>HostRebootOverdue</code>, <code>HostFilesystemFull</code>, <code>HostDriveFailed</code>, <code>HostDriveNvmeCritical</code>, <code>ProxmoxZfsPoolFull</code>, <code>SambaAdDcServiceDown</code>, <code>SambaDomainBackupOverdue</code> und <code>MatrixZustellungGescheitert</code>. Abfragen über lange Zeiträume enthalten einen <code>offset</code>-Teil, der sie stumm hält, bis genug Verlauf vorliegt. Vor einer Änderung lassen sich die Regeln mit <code>promtool check rules</code> prüfen, nachdem die <code>groups</code> aus den PrometheusRule-Objekten in eine eigene Datei übernommen wurden.</p>
 
 <h3 class="relative group">Grafana
     <div id="grafana" class="anchor"></div>
@@ -1693,7 +1693,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 			</tr>
 			<tr>
 					<td><code>Netz</code></td>
-					<td>Ingress und Anfragen, Zertifikate, UniFi</td>
+					<td>Ingress und Anfragen, WAN und Internetzugang, Zertifikate, UniFi</td>
 			</tr>
 			<tr>
 					<td><code>Dienste</code></td>
@@ -1799,7 +1799,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 			<tr>
 					<td><code>network</code></td>
 					<td>Netzwerk</td>
-					<td><code>apps/unpoller/prometheus-rules.yaml</code> (UniFi-Gateway, Switches, Access Points), <code>apps/metallb/prometheus-rules.yaml</code> und <code>prometheus.prometheusRule</code> in <code>apps/metallb/values.yaml</code> (Speaker, Adresspool, Konfiguration)</td>
+					<td><code>apps/unpoller/prometheus-rules.yaml</code> (UniFi-Gateway, Switches, Access Points), <code>apps/metallb/prometheus-rules.yaml</code> und <code>prometheus.prometheusRule</code> in <code>apps/metallb/values.yaml</code> (Speaker, Adresspool, Konfiguration), <code>apps/fritzbox/prometheus-rules.yaml</code> (DSL-Leitung und WAN-Einwahl der Fritzbox)</td>
 			</tr>
 			<tr>
 					<td><code>security</code></td>
@@ -1812,7 +1812,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <p>Wege zum Problem:</p>
 <ul>
 <li>Klick auf eine Kachel öffnet die Alarmansicht von Grafana, gefiltert auf den Bereich. Dort stehen Beschreibung, Runbook-Link und die Schaltfläche zum Stummschalten.</li>
-<li>Jede Bereichskachel führt zusätzlich in ihr Detaildashboard: Hosts und Cluster zu <code>hosts</code>, Workloads und Argo CD zu <code>workloads</code>, Speicher und Backup zu <code>longhorn</code>, Netzwerk zu <code>traefik</code> und <code>unpoller</code>, Sicherheit zu <code>crowdsec</code>, Zertifikate zu <code>certificates</code>, Mail zu <code>mail</code>, Monitoring und Alarmweg zu den Übersichten von Prometheus und Alertmanager.</li>
+<li>Jede Bereichskachel führt zusätzlich in ihr Detaildashboard: Hosts und Cluster zu <code>hosts</code>, Workloads und Argo CD zu <code>workloads</code>, Speicher und Backup zu <code>longhorn</code>, Netzwerk zu <code>traefik</code>, <code>wan</code> und <code>unpoller</code>, Sicherheit zu <code>crowdsec</code>, Zertifikate zu <code>certificates</code>, Mail zu <code>mail</code>, Monitoring und Alarmweg zu den Übersichten von Prometheus und Alertmanager.</li>
 <li>In der Tabelle führt der Alarmname zu derselben Ansicht, zur Regel oder direkt zum Stummschalten. Der Namespace führt zur gleichnamigen Argo-CD-App und zum Ressourcen-Dashboard des Namespace, das Objekt zum Ressourcen-Dashboard des Pods.</li>
 <li>Die Kachel „Nicht erreichbar“ und die Monitornamen in der Tabelle darunter führen zu Uptime Kuma.</li>
 <li>Die Links oben verweisen auf Argo CD, Longhorn, die Statusseite von Uptime Kuma und das gleiche Dashboard im anderen Cluster.</li>
@@ -1881,12 +1881,18 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 					<td>Monitore von Uptime Kuma: nicht erreichbare Monitore, Zustand je Monitor als Zeitleiste, Antwortzeiten, Restlaufzeit der von außen geprüften Zertifikate</td>
 			</tr>
 			<tr>
+					<td><code>wan.json</code></td>
+					<td><code>wan</code></td>
+					<td>DSL-Leitung, WAN-Einwahl und Durchsatz der Fritzbox (<code>apps/fritzbox</code>): Zustand und synchronisierte Bitrate als Kacheln, Durchsatz und Auslastung der Leitung, Zustand und Einwahl als Zeitleiste. Nur in zyria, gesteuert über <code>FRITZBOX</code> in <code>build.py</code></td>
+			</tr>
+			<tr>
 					<td><code>certs.json</code></td>
 					<td><code>certificates</code></td>
 					<td>Restlaufzeiten aus drei Quellen: cert-manager, die von Traefik ausgelieferten Zertifikate und die Prüfung von außen durch Kuma</td>
 			</tr>
 	</tbody>
 </table>
+<p>Das WAN-Dashboard trägt bewusst keine gemessenen Schwellwerte: Der Cluster fragt die Box erst seit dem 06.12.2026 ab, ein Verlauf fehlt (pyrox/k3s-prod#1622). Farbe bekommt nur, was die Konfiguration festlegt: <code>okvalue</code> entscheidet, was als synchron und verbunden gilt, und eine antwortende Box erzeugt keine Abruffehler. Die Durchsatzwerte sind Mittelwerte über das Intervall der Box, ein feinerer Abruf gewinnt dort nichts und belastet nur deren Prozessor.</p>
 <p>Zwei Besonderheiten der Datenquellen: <code>authentik_main_request_duration_seconds</code> ist eine Summary, die Perzentile kommen deshalb aus dem Label <code>quantile</code> und nicht aus <code>histogram_quantile</code>. Die Kachel „Letzter DMARC-Bericht“ im Status-Dashboard fragt die Datenquelle <code>parsedmarc</code> (PostgreSQL, angelegt in <code>apps/parsedmarc</code>) ab; fällt die Datenbank aus, zeigt die Kachel „Keine Daten“. Sie zeigt das Alter des jüngsten Berichts und nicht die Erfolgsquote: Berichte treffen mit Verzug ein, und gescheiterte Prüfungen stammen oft von fremden Absendern, die den Namen missbrauchen. Ein stehengebliebener Wert zeigt dagegen, dass der Abruf des Postfachs nicht mehr funktioniert.</p>
 <p>Die Schwellen richten sich nach dem Aufkommen und sind deshalb je Cluster verschieden. Gemessen über das Jahr vor dem 14.11.2026: in zyria kamen an 68 Tagen Berichte, mittlerer Abstand 5 Tage, 95. Perzentil 15 Tage, größter Abstand 22 Tage; hier steht die Kachel deshalb auf orange ab 25 und rot ab 35 Tagen. In cdp kam an allen 365 Tagen mindestens ein Bericht, dort genügen orange ab 3 und rot ab 7 Tagen. Eine Alarmregel gibt es dazu nicht, weil die Datenbank nicht von Prometheus abgefragt wird.</p>
 

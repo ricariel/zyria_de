@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-04T12:05:11+02:00">
-		<meta property="article:modified_time" content="2026-11-02T11:15:34+01:00">
+		<meta property="article:modified_time" content="2026-12-09T12:43:50+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Authentik">
 		<meta property="article:tag" content="Sso">
@@ -161,8 +161,8 @@
   <link
     type="text/css"
     rel="stylesheet"
-    href="/css/main.bundle.min.3374a0cf2d27f69021a800596e48eabe13d67a054dd0220d2b65bf2d07f024ae3bdbb89ecffcb52637f39f2a52c9c1baaac194eed440d23f8cf7dfd4e7ea176e.css"
-    integrity="sha512-M3Sgzy0n9pAhqABZbkjqvhPWegVN0CINK2W/LQfwJK4727iez/y1JjfznypSycG6qsGU7tRA0j&#43;M99/U5&#43;oXbg==">
+    href="/css/main.bundle.min.65df8adef339f7d85caaaba9fa4c38e9ffcb4d77f2a1196a3b320f45ef9352114f09d60cac9a2a84a7b4e178cd654c81ee1673bd7f5736ed4e85b807978fbe2e.css"
+    integrity="sha512-Zd&#43;K3vM599hcqqup&#43;kw46f/LTXfyoRlqOzIPRe&#43;TUhFPCdYMrJoqhKe04XjNZUyB7hZzvX9XNu1OhbgHl4&#43;&#43;Lg==">
 
   
   
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-04T12:05:11\u002b02:00",
     "datePublished": "2025-10-04T12:05:11\u002b02:00",
     
-    "dateModified": "2026-11-02T11:15:34\u002b01:00",
+    "dateModified": "2026-12-09T12:43:50\u002b01:00",
     
     "keywords": ["kubernetes","authentik","sso","iam"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/authentik/readme/",
-    "wordCount": "4367"
+    "wordCount": "4565"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-04T12:05:11&#43;02:00">4 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-02T11:15:34&#43;01:00">Aktualisiert: 2 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4367 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-04T12:05:11&#43;02:00">4 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T12:43:50&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4565 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1589,6 +1589,10 @@ des Servers (Reloader) und ein Neuladen im Browser.</p>
 					<td>Slug der LDAP-Quelle</td>
 			</tr>
 			<tr>
+					<td><code>AK_BLUEPRINT_LDAP_SERVER_URI</code></td>
+					<td>optional: Server der LDAP-Quelle, mehrere kommagetrennt und in dieser Reihenfolge versucht (<code>ldaps://dc1.&lt;ad-domain&gt;,ldaps://dc2.&lt;ad-domain&gt;</code>); ohne Wert <code>ldaps://addc.&lt;domain&gt;</code></td>
+			</tr>
+			<tr>
 					<td><code>AK_BLUEPRINT_LDAP_BASE_DN</code></td>
 					<td>Basis-DN des AD, auch für das Bind-Konto <code>CN=sso,CN=Managed Service Accounts,&lt;base_dn&gt;</code></td>
 			</tr>
@@ -1611,6 +1615,10 @@ des Servers (Reloader) und ein Neuladen im Browser.</p>
 			<tr>
 					<td><code>AK_BLUEPRINT_ICLOUDPD_HOST</code></td>
 					<td>Hostname der Weboberfläche von icloudpd (zyria, <code>apps/nextcloud</code>); eigener Provider, damit die Bindung an <code>authentik Admins</code> greift (der Domain-Provider lässt jedes Konto durch); ohne Wert legt der Blueprint die App nicht an</td>
+			</tr>
+			<tr>
+					<td><code>AK_BLUEPRINT_CVE_DASHBOARD_HOST</code></td>
+					<td>Hostname des CVE-Dashboards (zyria, <code>apps/cve-dashboard</code>); eigener Provider, damit die Bindung an <code>authentik Admins</code> greift; ohne Wert legt der Blueprint die App nicht an</td>
 			</tr>
 			<tr>
 					<td><code>AK_BLUEPRINT_SLUG_ROUNDCUBE</code></td>
@@ -1710,7 +1718,7 @@ des Servers (Reloader) und ein Neuladen im Browser.</p>
 			</tr>
 			<tr>
 					<td><code>62-forward-auth.yaml</code></td>
-					<td>Proxy-Provider für Traefik Forward Auth (ganze Domain, ohne Bindung) und Longhorn (nur dieser Host, Bindung an <code>authentik Admins</code> und <code>AK_BLUEPRINT_GROUP_LONGHORN_EXTRA</code>), optional matrix-admin und icloudpd (je Bindung an <code>authentik Admins</code>); alle am eingebetteten Outpost, der eigenständige Outpost <code>Generic Forward Auth</code> wird entfernt (<code>state: absent</code>)</td>
+					<td>Proxy-Provider für Traefik Forward Auth (ganze Domain, ohne Bindung) und Longhorn (nur dieser Host, Bindung an <code>authentik Admins</code> und <code>AK_BLUEPRINT_GROUP_LONGHORN_EXTRA</code>), optional matrix-admin, icloudpd und cve-dashboard (je Bindung an <code>authentik Admins</code>); alle am eingebetteten Outpost, der eigenständige Outpost <code>Generic Forward Auth</code> wird entfernt (<code>state: absent</code>)</td>
 			</tr>
 			<tr>
 					<td><code>70-notifications.yaml</code></td>
@@ -1727,6 +1735,12 @@ des Servers (Reloader) und ein Neuladen im Browser.</p>
 	</tbody>
 </table>
 <p>Jede Datei, die Werte aus <code>worker.env</code> liest, beginnt mit einem Wächter: Fehlt eine ihrer Pflichtvariablen, scheitert die ganze Datei, statt Objekte mit leeren Kennungen anzulegen. Anlass: Beim Rollout sieht ein alter Worker-Pod die neue ConfigMap schon, die neuen Variablen aber noch nicht; so entstanden in cdp am 23.10. doppelte Proxy-Provider. Die Instanz steht dann auf <code>error</code> und wird von der stündlichen Discovery (Minute 2) mit dem neuen Pod erneut angewendet. Der Wächter ist ein Eintrag mit <code>state: created</code> auf die Gruppe <code>authentik Admins</code>: Er schreibt nichts, solange alle Variablen da sind. Eine frühere Fassung wendete per <code>metaapplyblueprint</code> <code>20-password-policy.yaml</code> mit an; liefen mehrere Dateien gleichzeitig, brach PostgreSQL sie mit <code>deadlock detected</code> ab. Neue Pflichtvariablen gehören in die Liste des Wächters. Optionale Apps (ohne Client-ID übersprungen) deckt er nicht ab: Wird eine neue optionale App im selben Rollout wie ihre Variable eingeführt, kann ein alter Pod sie überspringen und den Hash der Datei speichern; die Discovery wendet sie dann nicht mehr an. Nach dem Rollout deshalb prüfen, ob die App angelegt ist, und die Instanz sonst im Webinterface erneut anwenden.</p>
+<p>Dasselbe traf am 07.12.2026 die Provider-Liste des eingebetteten Outposts in <code>62-forward-auth.yaml</code>: Ein alter Pod ohne <code>AK_BLUEPRINT_CVE_DASHBOARD_HOST</code> übersprang den neuen Provider und schrieb die Liste ohne ihn, der Name lief weiter über den domainweiten Provider, und die Gruppenbeschränkung griff nicht. Die Liste fragt deshalb nicht mehr die Umgebung, sondern per <code>!Find</code> die Datenbank, ob es den Provider gibt; ein Pod ohne die Variable lässt sie damit unverändert. Nach einem Rollout, der einen Provider hinzufügt, trotzdem prüfen, dass der Outpost ihn trägt:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="ln">1</span><span class="cl"><span class="kn">from</span> <span class="nn">authentik.outposts.models</span> <span class="kn">import</span> <span class="n">Outpost</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="n">outpost</span> <span class="o">=</span> <span class="n">Outpost</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">managed</span><span class="o">=</span><span class="s2">&#34;goauthentik.io/outposts/embedded&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">provider</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">provider</span> <span class="ow">in</span> <span class="n">outpost</span><span class="o">.</span><span class="n">providers</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span></span></span></code></pre></div></div>
+<p>Fehlt einer, die Datei aus einem Worker mit der Variable erneut anwenden (<code>apply_blueprint.send(instance_pk)</code>); ein geänderter Hash ist dafür nicht nötig.</p>
 <p>Proxy-Provider (<code>62-forward-auth.yaml</code>) werden über <code>name</code> identifiziert, OAuth2-Provider über <code>client_id</code>. Der Serializer der Proxy-Provider führt <code>client_id</code> als schreibgeschützt: Legt ein Blueprint einen Proxy-Provider neu an, verwirft Authentik die Client-ID aus dem Blueprint und erzeugt eine zufällige. Das nächste Anwenden findet die erwartete ID nicht, will den Provider erneut anlegen und scheitert am doppelten Namen. So geschah es am 23.10.2026 beim ersten Rollout von matrix-admin in zyria. Bestehende Provider waren nicht betroffen, weil sie nur aktualisiert werden.</p>
 <p>Ein Blueprint darf <code>Default - Authentication flow</code> nicht per <code>metaapplyblueprint</code> anwenden, außer <code>30-password-flows.yaml</code>, das danach <code>configure_flow</code> wieder setzt: Das erneute Anwenden setzt diesen Wert auf den Standard zurück.</p>
 
@@ -1926,7 +1940,7 @@ des Servers (Reloader) und ein Neuladen im Browser.</p>
     
 </h4>
 <p>Die Middleware <code>kube-system-authentik</code> fragt den eingebetteten Outpost im Server. Bis zum 02.11.2026 lief dafür ein eigenständiger Outpost <code>Generic Forward Auth</code> mit zwei Replikas. Ein eigenständiger Outpost speichert seine Sitzungen als Dateien im eigenen Pod (Authentik 2026.8.5, <code>internal/outpost/proxyv2/refresh.go</code>: <code>SessionBackend()</code> ist dort <code>filesystem</code>, nur der eingebettete nutzt <code>postgres</code>). Landete eine Anfrage beim anderen Pod, war die Sitzung dort unbekannt, und der Browser wurde wieder zur Anmeldung geschickt. Bei Seiten, die laufend nachladen (icloudpd), entstand daraus eine Schleife. Mehr Replikas eines eigenständigen Outposts sind deshalb keine Option.</p>
-<p>Provider im Modus <code>forward_single</code> (Longhorn, matrix-admin, icloudpd) schicken den Browser nach der Anmeldung an <code>https://&lt;host&gt;/outpost.goauthentik.io/callback</code>. Diesen Pfad leitet <code>outpost-ingress.yaml</code> je Host an den Server; der eigenständige Outpost hatte diesen Ingress selbst angelegt. Ein neuer Provider dieser Art braucht dort seinen Host. Der Domain-Provider nutzt <code>auth.zyria.de</code>, das der Server-Ingress schon abdeckt.</p>
+<p>Provider im Modus <code>forward_single</code> (Longhorn, matrix-admin, icloudpd, cve-dashboard) schicken den Browser nach der Anmeldung an <code>https://&lt;host&gt;/outpost.goauthentik.io/callback</code>. Diesen Pfad leitet <code>outpost-ingress.yaml</code> je Host an den Server; der eigenständige Outpost hatte diesen Ingress selbst angelegt. Ein neuer Provider dieser Art braucht dort seinen Host. Fehlt er, fällt es erst bei einer echten Anmeldung auf: Provider, Anwendung und Bindung stehen, Argo CD meldet <code>Synced/Healthy</code>, die Blueprint-Instanz <code>successful</code>, und ein Abruf ohne Sitzung leitet wie gewollt zur Anmeldung; erst der Rücksprung landet bei der App und pendelt (cve.zyria.de, 07.12.2026). Der Domain-Provider nutzt <code>auth.zyria.de</code>, das der Server-Ingress schon abdeckt.</p>
 <p>Die Datenbank bleibt eine einzelne Instanz. Fällt sie aus, stehen Anmeldung und Forward-Auth still, bis Longhorn das Volume auf einem anderen Node bereitstellt.</p>
 
 <h4 class="relative group">Überwachung

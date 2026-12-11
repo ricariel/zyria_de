@@ -34,7 +34,7 @@ k3s_cluster:
   vars:
     ansible_port: 22
     ansible_user: root
-    k3s_version: v1.37.2+k3s1
+    k3s_version: v1.37.3+k3s1
     token: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           37303231303839393633303836613065333935663261333739616666393064336563323731363766
@@ -73,6 +73,14 @@ k3s_cluster:
         # Standard-StorageClass zurueck. Wird nicht genutzt, siehe
         # apps/k3s/README.md. Beim Abschalten deinstalliert k3s das Addon.
         - local-storage
+        # Die Gateway-API-CRDs kommen aus apps/traefik (Argo CD). Das
+        # mitgelieferte Addon nimmt dieselben zehn CRDs per takeOwnership an
+        # sich und waere ein zweiter Verwalter; dazu setzt es forceConflicts
+        # zugleich mit takeOwnership, was Helm ablehnt und mit
+        # failurePolicy: retry zu einer Endlosschleife fuehrt
+        # (pyrox/k3s-prod#1640). Die CRDs ueberleben das Abschalten, weil sie
+        # helm.sh/resource-policy: keep tragen.
+        - gateway-api-crd
       cluster-cidr: 10.44.0.0/16,fd21:da66:909b::/48
       service-cidr: 10.45.0.0/16,fd21:da66:64::/112
       # Server im Servernetz (VLAN 20) und kubernetes-vip. Die Node-Adressen
@@ -133,6 +141,12 @@ k3s_cluster:
       # renovate: datasource=docker depName=docker.io/rancher/mirrored-pause
       pause-image: "docker.io/rancher/mirrored-pause:3.10.2"
       node-name: "{{ inventory_hostname }}"
+      # Secrets verschluesselt in etcd und dessen Snapshots (Provider aescbc,
+      # Standard). Der Schluessel liegt in
+      # /var/lib/rancher/k3s/server/cred/encryption-config.json und, mit dem
+      # Cluster-Token verschluesselt, in jedem etcd-Snapshot. Nachtraegliches
+      # Einschalten und Ruecksicherung siehe ansible/README.md.
+      secrets-encryption: true
     # Die Agents hatten bisher keine config.yaml. Sie bekommen jetzt eine -
     # bewusst nur mit den kubelet-Dateien und dem Pause-Image, damit sich an
     # ihrer uebrigen Konfiguration nichts aendert. Der Deploy schreibt die

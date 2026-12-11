@@ -9,12 +9,32 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Fri, 27 Nov 2026 18:25:18 +0100</lastBuildDate><atom:link href="https://zyria.de/categories/k3s-prod/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 02:26:29 +0100</lastBuildDate><atom:link href="https://zyria.de/categories/k3s-prod/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Samba AD</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/samba-ad/readme/</link>
+      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/samba-ad/readme/</guid>
+      <description>dc1 und dc2 aus dem Image samba-ad-dc, je mit eigener Adresse im Servernetz per Multus und macvlan und einem ClusterIP-Service für den Cluster.</description>
+      
+    </item>
+    
+    <item>
+      <title>fritzbox</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/fritzbox/readme/</link>
+      <pubDate>Wed, 09 Dec 2026 02:55:31 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/fritzbox/readme/</guid>
+      <description>Der Exporter liest die UPnP/IGD-Dienste der Fritzbox auf Port 49000 ohne Anmeldung und stellt Durchsatz, synchronisierte Bitraten, Leitungszustand und Einwahl unter /metrics bereit. Ein ServiceMonitor übergibt sie an kube-prometheus-stack.</description>
+      
+    </item>
     
     <item>
       <title>Matrix</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</link>
-      <pubDate>Fri, 27 Nov 2026 17:48:03 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 02:55:31 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</guid>
       <description>Diese Anwendung stellt einen Matrix-Homeserver (Synapse) mit Web-Client und Administrationsoberfläche aus dem offiziellen ESS-Chart bereit.</description>
@@ -22,9 +42,39 @@
     </item>
     
     <item>
+      <title>k3s-prod: Kubernetes Cluster Konfiguration und Anwendungsbereitstellung</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/</link>
+      <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/</guid>
+      <description>Zentrale Verwaltung eines k3s-Clusters und seiner Anwendungen mit ArgoCD, Helm und Kustomize.</description>
+      
+    </item>
+    
+    <item>
+      <title>Mastodon</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</link>
+      <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</guid>
+      <description>Mastodon ist eine Open-Source-Alternative zu kommerziellen sozialen Netzwerken. Es ermöglicht Benutzern, eigene, unabhängige Server (Instanzen) zu betreiben, die über das ActivityPub-Protokoll miteinander kommunizieren können (Föderation).</description>
+      
+    </item>
+    
+    <item>
+      <title>Plex Media Server</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/</link>
+      <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/</guid>
+      <description>Dieses Dokument beschreibt die Bereitstellung des Plex Media Servers, einer beliebten Anwendung zum Organisieren und Streamen von Medien.</description>
+      
+    </item>
+    
+    <item>
       <title>VPN Standort A - Tailscale Subnet Router</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</link>
-      <pubDate>Thu, 26 Nov 2026 23:37:51 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</guid>
       <description>Ein Pod baut einen WireGuard-Tunnel zu einem entfernten Standort auf und annonciert die dahinterliegenden Netze via Headscale ins Tailnet.</description>
@@ -34,10 +84,110 @@
     <item>
       <title>VPN Standort C - Anbindung an das CDP-Tailnet</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-c/readme/</link>
-      <pubDate>Thu, 26 Nov 2026 23:37:51 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-c/readme/</guid>
       <description>Ein Pod baut einen WireGuard-Tunnel zum WireGuard-Server im CDP-Cluster auf und annonciert die Adressbereiche des CDP-Tailnets via Headscale ins eigene Tailnet.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenBao-Test</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openbao-test/readme/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openbao-test/readme/</guid>
+      <description>Ein Namespace ohne Workload, der jeden Weg eines Secrets aus OpenBao einmal geht: von Hand gesetzter Wert, generierter Wert per PushSecret, geteilter Wert über openbao-shared. Dazu eine Gegenprobe, die von Hand angewendet wird und scheitern muss.</description>
+      
+    </item>
+    
+    <item>
+      <title>External Secrets Operator</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/external-secrets/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 20:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/external-secrets/readme/</guid>
+      <description>Der External Secrets Operator liest Werte aus OpenBao (apps/openbao) und legt daraus Kubernetes-Secrets an; generierte Zufallswerte schreibt er per PushSecret zurück.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenBao</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 20:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/</guid>
+      <description>OpenBao hält die Werte aller App-Secrets verschlüsselt; der External Secrets Operator (apps/external-secrets) legt daraus die Kubernetes-Secrets an. Entsperren per Static-Seal, Konfiguration per Self-Init, Zugang nur über das Tailnet.</description>
+      
+    </item>
+    
+    <item>
+      <title></title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 15:24:30 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</guid>
+      <description>&lt;h1 class=&#34;relative group&#34;&gt;cve-dashboard&#xA;    &lt;div id=&#34;cve-dashboard&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cve-dashboard&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Liefert die Übersicht der bekannten CVEs über alle Umgebungen als statische&#xA;Seite aus, erreichbar unter &lt;code&gt;cve.&amp;lt;domain&amp;gt;&lt;/code&gt;. Vorher lag sie nur als lokale Datei&#xA;auf einem Arbeitsplatzrechner und war per &lt;code&gt;file://&lt;/code&gt; zu öffnen.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Aufbau&#xA;    &lt;div id=&#34;aufbau&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#aufbau&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;components/static-site&lt;/code&gt; mit &lt;code&gt;nginx/nginx-unprivileged&lt;/code&gt; und git-sync, wie bei&#xA;den übrigen statischen Seiten. Der Inhalt kommt aus einem eigenen,&#xA;&lt;strong&gt;privaten&lt;/strong&gt; Repository, in das der Übersichtslauf seine Ausgabe pusht:&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Ansible Semaphore</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 14:01:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</guid>
+      <description>Dieses Dokument beschreibt die Bereitstellung von Ansible Semaphore, einer webbasierten Benutzeroberfläche zur Verwaltung und Ausführung von Ansible Playbooks.</description>
+      
+    </item>
+    
+    <item>
+      <title>Infra</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/infra/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/infra/readme/</guid>
+      <description>Sammelstelle für Objekte, die zur Infrastruktur gehören, aber keiner Anwendung im Cluster zugeordnet sind. Derzeit sind das die DNS-Einträge eines Hosts, den dnssetup.sh nicht pflegt.</description>
+      
+    </item>
+    
+    <item>
+      <title>RustDesk-Server - Fernwartung im Tailnet</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/rustdesk/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 09:26:09 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/rustdesk/readme/</guid>
+      <description>ID-/Rendezvous-Server und Relay in einem Pod, per Tailscale-Sidecar am Headscale angemeldet; der Webclient kommt zusätzlich über Traefik herein.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenObserve</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</link>
+      <pubDate>Mon, 07 Dec 2026 08:08:36 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</guid>
+      <description>OpenObserve speichert die Container-Logs, die Fluent Bit einliefert, 90 Tage lang auf einem Longhorn-Volume, macht sie durchsuchbar und liefert die Traefik-Access-Logs für ein Replay in CrowdSec. Anmeldung per Single Sign-on über Dex und Authentik.</description>
+      
+    </item>
+    
+    <item>
+      <title>unpoller</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/unpoller/readme/</link>
+      <pubDate>Thu, 03 Dec 2026 09:44:31 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/unpoller/readme/</guid>
+      <description>unpoller meldet sich mit einem lesenden Konto am Gateway an, liest Geräte, Ports, Funkzellen und Clients über die Network-API und stellt sie unter /metrics bereit. Ein ServiceMonitor übergibt sie an kube-prometheus-stack.</description>
+      
+    </item>
+    
+    <item>
+      <title>ECK-Operator</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/eck-operator/readme/</link>
+      <pubDate>Wed, 02 Dec 2026 05:00:00 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/eck-operator/readme/</guid>
+      <description>Dieses Dokument beschreibt den ECK-Operator, der Elasticsearch-Cluster als Kubernetes-Ressourcen betreibt.</description>
       
     </item>
     
@@ -68,26 +218,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/ucg-dns/readme/</guid>
       <description>Ein CronJob gleicht die DNS-Policies des Gateways mit policies.yaml ab, damit die LAN-Clients die eigenen öffentlichen Namen intern auflösen.</description>
-      
-    </item>
-    
-    <item>
-      <title></title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</link>
-      <pubDate>Wed, 25 Nov 2026 18:23:49 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</guid>
-      <description>&lt;h1 class=&#34;relative group&#34;&gt;cve-dashboard&#xA;    &lt;div id=&#34;cve-dashboard&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cve-dashboard&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Liefert die Übersicht der bekannten CVEs über alle Umgebungen als statische&#xA;Seite aus, erreichbar unter &lt;code&gt;cve.&amp;lt;domain&amp;gt;&lt;/code&gt;. Vorher lag sie nur als lokale Datei&#xA;auf einem Arbeitsplatzrechner und war per &lt;code&gt;file://&lt;/code&gt; zu öffnen.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Aufbau&#xA;    &lt;div id=&#34;aufbau&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#aufbau&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;components/static-site&lt;/code&gt; mit &lt;code&gt;nginx/nginx-unprivileged&lt;/code&gt; und git-sync, wie bei&#xA;den übrigen statischen Seiten. Der Inhalt kommt aus einem eigenen,&#xA;&lt;strong&gt;privaten&lt;/strong&gt; Repository, in das der Übersichtslauf seine Ausgabe pusht:&lt;/p&gt;</description>
-      
-    </item>
-    
-    <item>
-      <title>Ansible Semaphore</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</link>
-      <pubDate>Wed, 25 Nov 2026 12:15:58 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</guid>
-      <description>Dieses Dokument beschreibt die Bereitstellung von Ansible Semaphore, einer webbasierten Benutzeroberfläche zur Verwaltung und Ausführung von Ansible Playbooks.</description>
       
     </item>
     
@@ -128,26 +258,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/localkit/readme/</guid>
       <description>Localkit ersetzt die Petkit-Cloud-API und den Aliyun-MQTT-Broker im Heimnetz. Die Geraete vertrauen einer eigenen CA aus cert-manager, die in ihr Steuerprogramm gepatcht wird.</description>
-      
-    </item>
-    
-    <item>
-      <title>Plex Media Server</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/</link>
-      <pubDate>Sat, 21 Nov 2026 22:34:39 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/</guid>
-      <description>Dieses Dokument beschreibt die Bereitstellung des Plex Media Servers, einer beliebten Anwendung zum Organisieren und Streamen von Medien.</description>
-      
-    </item>
-    
-    <item>
-      <title>k3s-prod: Kubernetes Cluster Konfiguration und Anwendungsbereitstellung</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/</link>
-      <pubDate>Sat, 21 Nov 2026 22:16:58 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/</guid>
-      <description>Zentrale Verwaltung eines k3s-Clusters und seiner Anwendungen mit ArgoCD, Helm und Kustomize.</description>
       
     </item>
     
@@ -202,16 +312,6 @@
     </item>
     
     <item>
-      <title>unpoller</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/unpoller/readme/</link>
-      <pubDate>Sat, 14 Nov 2026 04:48:59 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/unpoller/readme/</guid>
-      <description>unpoller meldet sich mit einem lesenden Konto am Gateway an, liest Geräte, Ports, Funkzellen und Clients über die Network-API und stellt sie unter /metrics bereit. Ein ServiceMonitor übergibt sie an kube-prometheus-stack.</description>
-      
-    </item>
-    
-    <item>
       <title>Unbound</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/unbound/readme/</link>
       <pubDate>Wed, 11 Nov 2026 11:49:22 +0100</pubDate>
@@ -228,36 +328,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/scrypted/readme/</guid>
       <description>Scrypted übernimmt Kamerastreams per RTSP und stellt sie als HomeKit-Kameras mit Aufnahme bereit. Es hängt wie Home Assistant per Multus direkt im Heimnetz.</description>
-      
-    </item>
-    
-    <item>
-      <title>OpenObserve</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</link>
-      <pubDate>Fri, 06 Nov 2026 15:13:27 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</guid>
-      <description>OpenObserve speichert die Container-Logs, die Fluent Bit einliefert, 90 Tage lang auf einem Longhorn-Volume, macht sie durchsuchbar und liefert die Traefik-Access-Logs für ein Replay in CrowdSec. Anmeldung per Single Sign-on über Dex und Authentik.</description>
-      
-    </item>
-    
-    <item>
-      <title>Matrix Synapse Admin</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix-admin/readme/</link>
-      <pubDate>Mon, 02 Nov 2026 11:15:34 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix-admin/readme/</guid>
-      <description>Synapse Admin bietet eine einfache grafische Oberfläche, um Benutzer und Räume auf einem Synapse Homeserver zu verwalten, ohne die Admin-API direkt verwenden zu müssen.</description>
-      
-    </item>
-    
-    <item>
-      <title>Mastodon</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</link>
-      <pubDate>Mon, 02 Nov 2026 09:03:22 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</guid>
-      <description>Mastodon ist eine Open-Source-Alternative zu kommerziellen sozialen Netzwerken. Es ermöglicht Benutzern, eigene, unabhängige Server (Instanzen) zu betreiben, die über das ActivityPub-Protokoll miteinander kommunizieren können (Föderation).</description>
       
     </item>
     
@@ -312,26 +382,6 @@
     </item>
     
     <item>
-      <title>RustDesk-Server - Fernwartung im Tailnet</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/rustdesk/readme/</link>
-      <pubDate>Sat, 10 Oct 2026 16:11:30 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/rustdesk/readme/</guid>
-      <description>ID-/Rendezvous-Server und Relay in einem Pod, per Tailscale-Sidecar am Headscale angemeldet; der Webclient kommt zusätzlich über Traefik herein.</description>
-      
-    </item>
-    
-    <item>
-      <title>Nextcloud (neu)</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/nextcloud-new/readme/</link>
-      <pubDate>Sat, 10 Oct 2026 16:00:33 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/nextcloud-new/readme/</guid>
-      <description>In-Place-Ablösung von apps/nextcloud im bestehenden Namespace: Nextcloud, MariaDB, Redis, ClamAV, phpMyAdmin, SSH und icloudpd laufen als getrennte Deployments bzw. StatefulSets und kommunizieren über Services.</description>
-      
-    </item>
-    
-    <item>
       <title>OpenDTU</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/opendtu/readme/</link>
       <pubDate>Tue, 25 Aug 2026 09:24:25 +0200</pubDate>
@@ -368,16 +418,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/renovate/readme/</guid>
       <description>Renovate läuft als täglicher CronJob im Cluster und erstellt automatisch Pull Requests für veraltete Abhängigkeiten in allen Repositories auf der Forgejo-Instanz.</description>
-      
-    </item>
-    
-    <item>
-      <title>Zammad Helpdesk</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/zammad/readme/</link>
-      <pubDate>Mon, 20 Oct 2025 14:50:44 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/zammad/readme/</guid>
-      <description>This document describes the Zammad Helpdesk deployment, an open-source, web-based helpdesk and customer support system.</description>
       
     </item>
     
