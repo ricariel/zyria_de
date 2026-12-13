@@ -9,7 +9,47 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Sat, 12 Dec 2026 21:13:06 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 13 Dec 2026 10:03:03 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Active-Directory</title>
+      <link>https://zyria.de/tags/active-directory/</link>
+      <pubDate>Sun, 13 Dec 2026 10:03:03 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/active-directory/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Homelab</title>
+      <link>https://zyria.de/tags/homelab/</link>
+      <pubDate>Sun, 13 Dec 2026 10:03:03 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/homelab/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Samba</title>
+      <link>https://zyria.de/tags/samba/</link>
+      <pubDate>Sun, 13 Dec 2026 10:03:03 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/samba/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Software</title>
+      <link>https://zyria.de/tags/software/</link>
+      <pubDate>Sun, 13 Dec 2026 10:03:03 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/software/</guid>
+      <description></description>
+      
+    </item>
     
     <item>
       <title>Argocd</title>
@@ -37,16 +77,6 @@
       <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/helm/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Homelab</title>
-      <link>https://zyria.de/tags/homelab/</link>
-      <pubDate>Wed, 09 Dec 2026 17:10:40 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/homelab/</guid>
       <description></description>
       
     </item>
@@ -187,36 +217,6 @@
       <pubDate>Thu, 26 Nov 2026 00:30:00 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/unifi/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Active-Directory</title>
-      <link>https://zyria.de/tags/active-directory/</link>
-      <pubDate>Tue, 10 Nov 2026 09:42:16 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/active-directory/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Samba</title>
-      <link>https://zyria.de/tags/samba/</link>
-      <pubDate>Tue, 10 Nov 2026 09:42:16 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/samba/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Software</title>
-      <link>https://zyria.de/tags/software/</link>
-      <pubDate>Tue, 10 Nov 2026 09:42:16 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/software/</guid>
       <description></description>
       
     </item>
