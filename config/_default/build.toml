@@ -3,3 +3,6 @@
   disableIDs = false
   disableTags = false
   enable = true
+
+[cleanDestinationDir]
+  enable = true

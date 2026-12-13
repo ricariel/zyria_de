@@ -1,6 +1,6 @@
 disabled = false
-languageCode = "de-de"
-languageName = "Deutsch"
+locale = "de-de"
+label = "Deutsch"
 weight = 1
 title = "Zyria"
 
