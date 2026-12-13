@@ -6,7 +6,7 @@ tags:
   - homelab
   - software
   - samba
-  - active directory
+  - active-directory
 ---
 
 ## ms-MCS-AdmPwd und ms-MCS-AdmPwdExpirationTime
