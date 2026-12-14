@@ -119,4 +119,7 @@ path = "git.zyria.de/pyrox/k3s-prod"
   [[imports.mounts]]
   source = "."
   target = "content/posts/homelab/k3s-prod/"
-  files = [ "apps/*/README.md",  "apps/*/*.sh", "ansible/*.md", "ansible/*.yaml" ]
+  # Only what the site renders: the READMEs and the two playbooks that
+  # ansible/shutdown-startup.md includes via readfile. Everything else in
+  # the mounted tree is published verbatim, inventories included.
+  files = [ "apps/*/README.md", "ansible/*.md", "ansible/shutdown_cluster.yaml", "ansible/startup_cluster.yaml" ]
