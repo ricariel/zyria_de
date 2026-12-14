@@ -3,6 +3,38 @@
 All notable changes to this repository.
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org) via [git-cliff](https://git-cliff.org).
 
+## [2026.50] - 2026-12-14 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.49...2026.50))
+
+### 🐛 Bug Fixes
+
+- **content**: Spell the Active Directory tag like the other posts ([ce16206](https://git.zyria.de/pyrox/zyria_de/commit/ce16206a3f44a1d809af017037db441db7d24249))
+- **config**: Replace config keys deprecated by Hugo ([eda5d8a](https://git.zyria.de/pyrox/zyria_de/commit/eda5d8aabb1d6d0dfe3c08185eafd02473bbb76f))
+- **ci**: Keep every pre-commit run on main ([f02f8ba](https://git.zyria.de/pyrox/zyria_de/commit/f02f8ba9324983930cc1a7539516a5d9a3242067))
+
+### ⬆️ Dependencies
+
+- **deps**: Lock file maintenance
+- **deps**: Update pre-commit hook pyrox/pre-commit-hooks ( v1.2.3 → v1.3.0 )
+- **deps**: Update pre-commit hook pyrox/pre-commit-hooks ( v1.2.1 → v1.2.3 )
+- **deps**: Update pre-commit hook pyrox/pre-commit-hooks ( v1.2.0 → v1.2.1 )
+
+### 🔧 CI/Build
+
+- **pre-commit**: Run the hooks on pull requests ([3beff4e](https://git.zyria.de/pyrox/zyria_de/commit/3beff4e5638aeeaf1a64aaeb78a3a81f8152a14c))
+- **workflows**: Bind the shared actions at @v2 ([a8d9279](https://git.zyria.de/pyrox/zyria_de/commit/a8d9279c6043c886a2f813d29a3f16a5ce98b128))
+- **renovate**: Pass the host rules of the registries ([b889f5a](https://git.zyria.de/pyrox/zyria_de/commit/b889f5ad1785d4bd407fb5d801b118cc12c686b8))
+
+### 🧹 Miscellaneous
+
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+
 ## [2026.49] - 2026-12-07 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.48...2026.49))
 
 ### ⬆️ Dependencies
