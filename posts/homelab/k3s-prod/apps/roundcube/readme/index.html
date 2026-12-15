@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T13:45:53+02:00">
-		<meta property="article:modified_time" content="2026-10-25T22:55:35+01:00">
+		<meta property="article:modified_time" content="2026-12-14T10:49:56+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Roundcube">
 		<meta property="article:tag" content="Webmail">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T13:45:53\u002b02:00",
     "datePublished": "2025-10-17T13:45:53\u002b02:00",
     
-    "dateModified": "2026-10-25T22:55:35\u002b01:00",
+    "dateModified": "2026-12-14T10:49:56\u002b01:00",
     
     "keywords": ["kubernetes","roundcube","webmail"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/roundcube/readme/",
-    "wordCount": "631"
+    "wordCount": "1192"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T13:45:53&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-10-25T22:55:35&#43;01:00">Aktualisiert: 25 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><span>631 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T13:45:53&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-14T10:49:56&#43;01:00">Aktualisiert: 14 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1192 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1148,6 +1148,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#erscheinungsbild-skin-zyria">Erscheinungsbild (Skin zyria)</a></li>
           </ul>
         </li>
+        <li><a href="#datenbank">Datenbank</a>
+          <ul>
+            <li><a href="#ablauf-des-cutovers">Ablauf des Cutovers</a></li>
+            <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
+          </ul>
+        </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
@@ -1173,6 +1179,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
             <li><a href="#erscheinungsbild-skin-zyria">Erscheinungsbild (Skin zyria)</a></li>
+          </ul>
+        </li>
+        <li><a href="#datenbank">Datenbank</a>
+          <ul>
+            <li><a href="#ablauf-des-cutovers">Ablauf des Cutovers</a></li>
+            <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
           </ul>
         </li>
         <li><a href="#installation">Installation</a></li>
@@ -1351,7 +1363,8 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </h3>
 <p>Die Konfiguration erfolgt über Umgebungsvariablen in der <code>values.yaml</code>-Datei.</p>
 <ul>
-<li>Persistenter Speicher für HTML-Inhalte (<code>roundcube-html</code>) und die MariaDB-Datenbank (<code>roundcube-db</code>) wird über PersistentVolumeClaims (<code>existingClaim</code>) bereitgestellt.</li>
+<li>Persistenter Speicher für HTML-Inhalte (<code>roundcube-html</code>) und die MariaDB-Datenbank wird über PersistentVolumeClaims (<code>existingClaim</code>) bereitgestellt, siehe Abschnitt <a href="/posts/homelab/k3s-prod/apps/roundcube/readme/#datenbank" >Datenbank</a>.</li>
+<li><strong>Netzwerk</strong>: Die Datenbank hört seit dem Umzug in ein eigenes Release auf einem Service im Namespace, nicht mehr nur auf <code>localhost</code> des Anwendungspods. Die NetworkPolicy <code>roundcube-mariadb</code> in <a href="networkpolicy.yaml" >networkpolicy.yaml</a> lässt an Port 3306 nur den Roundcube-Pod und den CronJob für den Exporter-Benutzer zu, an Port 9104 nur Prometheus (pyrox/k3s-prod#1824, #1249). Ein weiterer clusterinterner Nutzer der Datenbank braucht dort eine eigene Regel; ohne sie läuft er in einen Timeout.</li>
 <li>Das MariaDB-Image folgt bewusst <code>lts</code>, ist aber per Digest festgehalten.
 Renovate schlägt neue Digests als PR ohne Automerge vor, weil <code>lts</code> auch die
 Hauptversion wechselt und <code>MARIADB_AUTO_UPGRADE</code> das Datenverzeichnis beim
@@ -1417,6 +1430,107 @@ Vorlagen sucht Roundcube <code>styles.css</code> in allen Skins, bevor es auf
 Schriften und Bilder zeigen auf Elastics Verzeichnisse.</p>
 <p>Elastic steht unter Creative Commons Attribution-ShareAlike 3.0; der
 abgeleitete Skin trägt dieselbe Lizenz und nennt den Urheber in <code>meta.json</code>.</p>
+
+<h3 class="relative group">Datenbank
+    <div id="datenbank" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#datenbank" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die Datenbank zieht aus dem Pod der Anwendung heraus in ein eigenes Release des Charts <code>mariadb</code> der
+<a href="https://github.com/CloudPirates-io/helm-charts"  target="_blank" rel="noreferrer">CloudPirates-Charts</a>, konfiguriert über
+<code>values-database.yaml</code>. Teil von pyrox/k3s-prod#1249.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Instanz</th>
+					<th>Form</th>
+					<th>Volume</th>
+					<th>Zustand</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>roundcube-mariadb</code></td>
+					<td>CloudPirates <code>mariadb</code></td>
+					<td><code>roundcube-db-v2</code></td>
+					<td>produktiv seit 13.12.2026</td>
+			</tr>
+			<tr>
+					<td>Container <code>db</code> im Deployment</td>
+					<td>app-template</td>
+					<td><code>roundcube-db</code></td>
+					<td>entfernt, Volume bis zum Rückbau losgelöst</td>
+			</tr>
+	</tbody>
+</table>
+<p>Der Grund für den Umbau ist nicht die Version, sondern die Kopplung: Jeder Rollout der Anwendung startete
+die Datenbank mit neu, und bei <code>imagePullPolicy: IfNotPresent</code> auf einem rollenden Tag entschied damit der
+Image-Cache der Node, welche MariaDB-Version hochkam. Das Image folgt weiterhin bewusst <code>lts</code> mit Digest,
+der Wechsel betrifft nur den Workload.</p>
+<p>Umgezogen wird per logischem Dump auf das leere Volume, nicht durch Übernahme des Datenverzeichnisses.
+Beide mounten zwar nach <code>/var/lib/mysql</code>, eine Übernahme wäre also technisch möglich; der Chart legt den
+Benutzer für den Metrik-Exporter aber nur bei leerem Datenverzeichnis an, und den braucht Stufe 2 von
+pyrox/k3s-prod#1249.</p>
+<p>Beim Dump ist die Collation zu beachten. Die Tabellen tragen <code>latin1_swedish_ci</code>, <code>utf8mb3_general_ci</code> und
+<code>utf8mb4_unicode_ci</code>, keine davon ist die Server-Vorgabe. Der Dump schreibt die Collation je Tabelle mit,
+der Serverwert gilt also nur für später angelegte Tabellen. <code>values-database.yaml</code> setzt ihn deshalb auf
+den gemessenen Wert <code>utf8mb4_uca1400_ai_ci</code>; ein anderer Wert würde den Fehler aus
+pyrox/k3s-prod#1197 wiederholen, wo eine spätere Migration über zwei Collations hinweg verband und mit
+Error 1267 abbrach.</p>
+
+<h4 class="relative group">Ablauf des Cutovers
+    <div id="ablauf-des-cutovers" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ablauf-des-cutovers" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Am 13.12.2026 abgeschlossen, festgehalten als Ablauf für die nächste Instanz dieser Art:</p>
+<ol>
+<li><code>roundcube-mariadb</code> läuft leer mit, die Anwendung spricht weiter ihren Container <code>db</code> über
+<code>127.0.0.1</code> an.</li>
+<li>Im Fenster: alte Datenbank auf <code>read_only</code>, Dump ziehen, in die neue Instanz einspielen, Datenbestand
+vergleichen. Ein <code>kubectl scale</code> auf 0 hilft nicht, weil Argo CD mit <code>selfHeal</code> arbeitet.</li>
+<li>Eigener Pull Request: Container <code>db</code> und das Volume <code>roundcube-db</code> aus <code>values.yaml</code> entfernen, den
+Datenbank-Host auf <code>roundcube-mariadb</code> stellen.</li>
+<li>Nach einigen stabilen Tagen: PVC und PV <code>roundcube-db</code> entfernen. Das Longhorn-Volume bleibt wegen
+<code>persistentVolumeReclaimPolicy: Retain</code> als losgelöstes Volume bestehen und wird dort von Hand
+aufgeräumt. Offen als pyrox/k3s-prod#1803.</li>
+</ol>
+
+<h4 class="relative group">Metriken der Datenbank
+    <div id="metriken-der-datenbank" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-der-datenbank" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Die MariaDB <code>roundcube-mariadb</code> trägt einen mysqld-exporter als Sidecar
+(<code>metrics.enabled</code> in <code>values-database.yaml</code>), den <a href="servicemonitor.yaml" >servicemonitor.yaml</a> abfragt; der
+Chart bringt keinen ServiceMonitor mit. Job <code>roundcube-mariadb</code>, Alarme <code>RoundcubeMariadbDown</code>
+(<code>critical</code>) und <code>RoundcubeMariadbMetricsMissing</code> (<code>warning</code>) in
+<a href="prometheus-rules.yaml" >prometheus-rules.yaml</a>. Schwellwerte für Verbindungen und Cache stehen noch aus,
+sie kommen aus Messwerten in pyrox/k3s-prod#1686.</p>
+<p>Der Exporter meldet sich als Datenbankbenutzer <code>exporter</code> an. Sein Passwort steht im Schlüssel
+<code>metricsExporterPassword</code> des von Hand angelegten Secrets <code>roundcube-mariadb-auth</code>; ohne diesen Schlüssel
+startet der Pod nicht. Den Benutzer selbst legt der CronJob
+<a href="mariadb-exporter-user.yaml" >mariadb-exporter-user.yaml</a> an, alle 15 Minuten und idempotent, auch ohne
+Sync: Der Chart tut das nur in einem leeren Datenverzeichnis und nur bei eingeschalteten Metriken, und
+dieses Volume wurde am 13.12.2026 noch ohne sie per Dump befüllt. Das Pod-Label
+<code>app.kubernetes.io/name: mariadb-exporter-user</code> des CronJobs lässt die NetworkPolicy
+<code>roundcube-mariadb</code> auf Port 3306 zu.</p>
+<p>Das Secret trägt daneben die beiden Schlüssel, die der Chart ohnehin braucht (<code>mariadb-root-password</code>,
+<code>mariadb-password</code>), mit den Werten, mit denen das Datenverzeichnis am 13.12.2026 angelegt wurde. Es muss
+<strong>vor</strong> dem Merge stehen, der <code>auth.existingSecret</code> und <code>metrics.enabled</code> einschaltet; sonst bleibt die
+MariaDB in <code>CreateContainerConfigError</code> stehen.</p>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>

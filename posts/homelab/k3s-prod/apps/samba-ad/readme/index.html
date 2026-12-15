@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-09T17:10:40+01:00">
-		<meta property="article:modified_time" content="2026-12-09T17:10:40+01:00">
+		<meta property="article:published_time" content="2026-12-13T15:19:44+01:00">
+		<meta property="article:modified_time" content="2026-12-13T15:19:44+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-09T17:10:40\u002b01:00",
-    "datePublished": "2026-12-09T17:10:40\u002b01:00",
+    "dateCreated": "2026-12-13T15:19:44\u002b01:00",
+    "datePublished": "2026-12-13T15:19:44\u002b01:00",
     
-    "dateModified": "2026-12-09T17:10:40\u002b01:00",
+    "dateModified": "2026-12-13T15:19:44\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/samba-ad/readme/",
-    "wordCount": "1107"
+    "wordCount": "1593"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-09T17:10:40&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1107 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-13T15:19:44&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1593 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1238,10 +1238,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       <ul>
         <li><a href="#adressen">Adressen</a></li>
         <li><a href="#neben-dem-dc">Neben dem DC</a></li>
+        <li><a href="#sicherung-und-wiederherstellung">Sicherung und Wiederherstellung</a></li>
         <li><a href="#tls">TLS</a></li>
         <li><a href="#smbconf">smb.conf</a></li>
         <li><a href="#secrets">Secrets</a></li>
-        <li><a href="#aufbau">Aufbau</a></li>
+        <li><a href="#aufbau-dezember-2026">Aufbau (Dezember 2026)</a></li>
         <li><a href="#prüfen">Prüfen</a></li>
         <li><a href="#überwachung">Überwachung</a></li>
         <li><a href="#updates">Updates</a></li>
@@ -1265,10 +1266,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       <ul>
         <li><a href="#adressen">Adressen</a></li>
         <li><a href="#neben-dem-dc">Neben dem DC</a></li>
+        <li><a href="#sicherung-und-wiederherstellung">Sicherung und Wiederherstellung</a></li>
         <li><a href="#tls">TLS</a></li>
         <li><a href="#smbconf">smb.conf</a></li>
         <li><a href="#secrets">Secrets</a></li>
-        <li><a href="#aufbau">Aufbau</a></li>
+        <li><a href="#aufbau-dezember-2026">Aufbau (Dezember 2026)</a></li>
         <li><a href="#prüfen">Prüfen</a></li>
         <li><a href="#überwachung">Überwachung</a></li>
         <li><a href="#updates">Updates</a></li>
@@ -1407,9 +1409,14 @@ ausgerollt mit dessen Helm-Chart <code>samba-ad-dc</code>, eingecheckt unter
 <a href="../../charts/" ><code>charts/</code></a>. Die Werte stehen in <code>values.yaml</code>, die Schlüssel
 erklärt die README des Charts. Das Muster stammt aus <code>k3s-thw</code>
 (<code>apps/samba-ad</code>).</p>
-<p>Anders als dort gibt es die Domäne schon: Sie läuft auf dem Host-DC <code>addc</code>,
-der alle FSMO-Rollen hält. Die Pods lösen ihn schrittweise ab; Stand und
-Reihenfolge stehen im Issue der Ablösung.</p>
+<p>Anders als dort wurde die Domäne nicht hier angelegt: Sie lief vorher auf
+dem Host-DC <code>addc</code>, dem dc1 beigetreten ist. Seit dem 13.12.2026 ist <code>addc</code>
+demotet, die Domäne liegt nur noch auf dc1 und dc2. Alle sieben FSMO-Rollen
+hält <code>dc1</code>, auch die beiden DNS-Rollen (<code>DomainDnsZones</code>, <code>ForestDnsZones</code>).</p>
+<p>Ein Transfer der DNS-Rollen gelingt nur mit <code>-U Administrator</code>; mit der
+lokalen Kennung im Container scheitert er an <code>LDAP_INSUFFICIENT_ACCESS_RIGHTS</code>
+auf <code>CN=Infrastructure</code> der Partition. Danach beide DNS-Partitionen per
+<code>samba-tool drs replicate</code> an die anderen DCs geben.</p>
 <table>
 	<thead>
 			<tr>
@@ -1421,7 +1428,7 @@ Reihenfolge stehen im Issue der Ablösung.</p>
 	<tbody>
 			<tr>
 					<td><code>dc1</code></td>
-					<td>tritt <code>addc</code> bei, gibt sysvol an dc2 ab, sichert</td>
+					<td>gibt sysvol an dc2 ab, sichert; tritt mit leerem Volume dc2 bei</td>
 					<td>worker1</td>
 			</tr>
 			<tr>
@@ -1431,10 +1438,14 @@ Reihenfolge stehen im Issue der Ablösung.</p>
 			</tr>
 	</tbody>
 </table>
-<p>Die beiden DCs schließen sich gegenseitig von einem Knoten aus. Fällt ein
-Knoten aus, bedient der andere DC weiter, und der betroffene startet nach
-rund fünf Minuten auf einem anderen Knoten neu, mit derselben Adresse und
-MAC.</p>
+<p>Die beiden DCs schließen sich gegenseitig von einem Knoten aus (harte
+Anti-Affinität). Der bevorzugte Knoten ist nur eine Präferenz
+(<code>dcs[].preferredNode</code>): Startet ein DC neu, während der andere auf seinem
+Wunschknoten läuft, tauschen beide die Plätze und bleiben dort, bis einer
+wieder neu startet. Das ist ohne Folgen, weil Adresse und MAC mitwandern.
+Fällt ein Knoten aus, bedient der andere DC weiter, und der betroffene
+startet nach rund fünf Minuten auf einem anderen Knoten neu, mit derselben
+Adresse und MAC.</p>
 
 <h3 class="relative group">Adressen
     <div id="adressen" class="anchor"></div>
@@ -1508,7 +1519,7 @@ zu.</p>
 			<tr>
 					<td><code>backup</code></td>
 					<td>dc1</td>
-					<td>Offline-Sicherung mit sysvol täglich um 02:30, 14 Stände, vorher dbcheck</td>
+					<td>Offline-Sicherung mit sysvol täglich um 00:30, 14 Stände, vorher dbcheck</td>
 			</tr>
 			<tr>
 					<td><code>metrics</code></td>
@@ -1518,12 +1529,62 @@ zu.</p>
 	</tbody>
 </table>
 <p>Login-Skripte und Richtlinien nur auf dc1 ändern. dc2 überschreibt seine
-Kopie beim nächsten Abgleich. <code>addc</code> repliziert sysvol nicht; Änderungen
-dort erreichen die Pods nicht.</p>
-<p>Die Sicherung landet im Volume <code>dc1-backup</code> auf demselben Longhorn wie die
-Domäne. Sie hilft bei einer kaputten Datenbank, nicht bei einem verlorenen
-Cluster; ein Ziel außerhalb von Longhorn ist Bedingung, bevor <code>addc</code>
-abgeschaltet wird.</p>
+Kopie beim nächsten Abgleich.</p>
+<p>Der Zeitdienst liefert die Uhr des Knotens mit Stratum 10 und ohne eigene
+Quelle (<code>ntp.servers</code> leer); die Knoten synchronisieren sich selbst per
+NTP. Windows nimmt Zeit bis Stratum 15 an. Ein Knoten, der seine
+Synchronisierung verliert, ist am Stratum der DCs deshalb nicht zu sehen,
+sondern nur am Knoten selbst.</p>
+
+<h3 class="relative group">Sicherung und Wiederherstellung
+    <div id="sicherung-und-wiederherstellung" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#sicherung-und-wiederherstellung" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die Archive landen im Volume <code>dc1-backup</code>. Longhorn sichert es wie
+<code>dc1-data</code> und <code>dc2-data</code> täglich mit der Gruppe <code>default</code> auf sein
+Backupziel außerhalb des Clusters (siehe <a href="../longhorn/" ><code>apps/longhorn</code></a>).
+Der Archiv-Lauf um 00:30 liegt vor dem Longhorn-Backup, damit dieses das
+Archiv derselben Nacht enthält.</p>
+<p>Wiederherstellung der Domäne aus einem Archiv, geübt am 13.12.2026 mit dem
+Archiv vom Vortag:</p>
+<ol>
+<li>Die Longhorn-Sicherung von <code>dc1-backup</code> in ein neues Volume
+zurückspielen (<code>Volume</code> mit <code>spec.fromBackup</code>, dazu PV und PVC ohne
+StorageClass) und es schreibgeschützt in einen Pod mit dem Image der DCs
+hängen, als Root mit <code>SYS_ADMIN</code>. Das Zurückspielen dauerte 10 s.</li>
+<li>Im Pod:
+<code>samba-tool domain backup restore --backup-file=&lt;archiv&gt; --newservername=&lt;neuer-name&gt; --targetdir=&lt;ziel&gt;</code>.
+Der neue Name darf keiner der DCs aus dem Archiv sein. Der Restore
+entfernt alle alten DCs samt DNS-Einträgen und übernimmt alle sieben
+FSMO-Rollen; danach <code>samba -s &lt;ziel&gt;/etc/smb.conf</code>.</li>
+<li>Prüfen: <code>dbcheck --cross-ncs</code> ohne Fehler, Nutzer, Gruppen, OUs,
+GPOs und DNS-Knoten wie im Betrieb, sysvol mit NTACL, ein Bind per
+<code>samba-tool user list -s &lt;ziel&gt;/etc/smb.conf -H ldap://127.0.0.1 -P</code>
+und ein Kerberos-Ticket mit der Keytab des neuen DCs.</li>
+</ol>
+<p>Fallstricke aus der Übung:</p>
+<ul>
+<li>Rootless Podman scheitert beim Zurücksetzen der sysvol-ACLs mit
+<code>Security context active token stack underflow</code>: Samba wechselt in die
+IDs der Domäne ab 3000000, die ein User-Namespace mit 65536 IDs nicht
+abbildet. Der Restore braucht echte Root-Rechte.</li>
+<li>In einem Pod ohne Netz (NetworkPolicy ohne Regeln) läuft jede
+Namensauflösung in den Timeout, der Restore dauerte so 617 s statt
+Sekunden. <code>nameserver 127.0.0.1</code> in <code>/etc/resolv.conf</code> des Pods lässt
+sie sofort scheitern.</li>
+<li>Die <code>smb.conf</code> im Ziel stammt von dc1: <code>interfaces = lo net1</code>, der
+<code>include</code> auf die ConfigMap und die Pfade unter dem Zielverzeichnis.
+Für einen echten Ersatz-DC in das Layout des Images umziehen
+(<code>/var/lib/samba/{private,sysvol,etc}</code>) und die <code>smb.conf</code> des Charts
+nehmen, wie in <code>k3s-thw</code> geübt.</li>
+<li>Das Übungsvolume enthält die ganze Domäne. Wegen <code>Retain</code> PV und
+<code>volumes.longhorn.io</code> nach dem Löschen des PVC von Hand entfernen.</li>
+</ul>
 
 <h3 class="relative group">TLS
     <div id="tls" class="anchor"></div>
@@ -1535,8 +1596,11 @@ abgeschaltet wird.</p>
     
 </h3>
 <p>Jeder DC hat ein Let&rsquo;s-Encrypt-Zertifikat (<code>&lt;dc&gt;-tls</code>, ECDSA) über den
-Issuer <code>corenetworks</code>, für seinen FQDN und den alten Namen von <code>addc</code>
-(<code>tls</code> in <code>values.yaml</code>). DNS-01 gelingt, weil cert-manager nur
+Issuer <code>corenetworks</code>, für seinen FQDN und den Namen des früheren Host-DCs
+<code>addc</code> (<code>tls</code> in <code>values.yaml</code>). Dieser Name zeigt auf beide DCs: öffentlich per
+<code>DNSRecord</code> in <code>dns-records.yaml</code> auf die macvlan-Adressen, im Cluster per
+<code>apps/coredns</code> auf die ClusterIPs, ohne AAAA. Abnehmer, die nur einen festen
+Hostnamen kennen, erreichen so beide DCs. DNS-01 gelingt, weil cert-manager nur
 öffentliche Resolver fragt (<code>apps/cert-manager</code>); das Cluster-DNS gäbe die
 AD-Zone ans AD weiter. Reloader startet einen DC nach der Erneuerung neu.
 Damit nie beide zugleich neu starten, erneuert dc1 per Patch in
@@ -1553,12 +1617,12 @@ Damit nie beide zugleich neu starten, erneuert dc1 per Patch in
     </span>
     
 </h3>
-<p>Die Schalter unter <code>smbConf.global</code> stammen aus der <code>smb.conf</code> von <code>addc</code>:
-Tuning und Härtung unverändert. <code>allow dns updates</code> steht auf <code>secure only</code>
-(Samba-Standard) und gilt ebenso auf <code>addc</code>, weil der Schalter in der ganzen
-Domäne gleich sein muss. Nicht übernommen sind die NSS-Schalter von winbind,
-Drucken und die Freigaben <code>profiles</code>, <code>home</code> und <code>homes</code>, deren Pfade auf
-<code>addc</code> nicht existieren.</p>
+<p>Die Schalter unter <code>smbConf.global</code> stammen aus der <code>smb.conf</code> des früheren
+Host-DCs <code>addc</code>: Tuning und Härtung unverändert. <code>allow dns updates</code> steht auf
+<code>secure only</code> (Samba-Standard), weil der Schalter in der ganzen Domäne gleich
+sein muss; <code>addc</code> lief bis zum 09.12.2026 mit <code>nonsecure and secure</code>. Nicht
+übernommen sind die NSS-Schalter von winbind, Drucken und die Freigaben
+<code>profiles</code>, <code>home</code> und <code>homes</code>, deren Pfade auf <code>addc</code> nicht existierten.</p>
 
 <h3 class="relative group">Secrets
     <div id="secrets" class="anchor"></div>
@@ -1581,15 +1645,19 @@ Hand angelegt wird:</p>
 Secret aus, weil die Domäne dann im Volume liegt.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl --kubeconfig ~/.kube/prod.zyria.de -n samba-ad delete secret samba-ad-admin</span></span></code></pre></div></div>
 
-<h3 class="relative group">Aufbau
-    <div id="aufbau" class="anchor"></div>
+<h3 class="relative group">Aufbau (Dezember 2026)
+    <div id="aufbau-dezember-2026" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#aufbau" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#aufbau-dezember-2026" aria-label="Anker">#</a>
     </span>
     
 </h3>
+<p>So entstanden die DCs aus dem Host-DC; <code>addc</code> gibt es seit dem 13.12.2026
+nicht mehr, die Schritte sind nur noch Nachweis. Einen DC mit leerem Volume
+baut heute <code>joinServer</code> wieder auf: dc1 tritt dc2 bei, dc2 tritt dc1 bei,
+jeweils mit dem Secret von oben.</p>
 <ol>
 <li>
 <p>Secret anlegen (oben), dc2 steht in <code>values.yaml</code> auf <code>replicas: 0</code>,
@@ -1646,9 +1714,8 @@ Pod-Adresse.</p>
     
 </h3>
 <p><code>prometheus-rules.yaml</code> ist die Regeldatei aus <code>k3s-thw</code>, nur mit dem Job
-<code>samba-ad</code>: Der Job <code>samba</code> gehört bis zur Abschaltung dem Host-DC
-(<a href="../prometheus/" ><code>apps/prometheus</code></a>, <code>samba-scrape.yaml</code> und
-<code>samba-rules.yaml</code>), dessen Regeln sonst auch die Pods träfen. Ein DC ohne
+<code>samba-ad</code>; der Job <code>samba</code> gehörte bis zum 13.12.2026 dem Host-DC und
+seinem node-exporter. Ein DC ohne
 bereiten Pod meldet sich nach 10 Minuten (<code>SambaDCDown</code>, warning), beide
 zugleich nach 5 Minuten (<code>SambaDomainDown</code>, critical). Replikation,
 Sicherung und sysvol kommen vom Container <code>metrics</code> jedes DCs, abgefragt
@@ -1922,14 +1989,14 @@ und gibt sie an das LAN, das Cluster und das UCG (<code>apps/ucg-dns</code>) wei
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/fritzbox/readme/">
+              href="/posts/homelab/k3s-prod/apps/unbound/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;fritzbox
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Unbound
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-09T02:55:31&#43;01:00">9 Dezember 2026</time>
+                <time datetime="2026-12-13T12:38:02&#43;01:00">13 Dezember 2026</time>
               </span>
             
           
@@ -1938,14 +2005,14 @@ und gibt sie an das LAN, das Cluster und das UCG (<code>apps/ucg-dns</code>) wei
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/ansible/shutdown-startup/">
+              href="/posts/homelab/k3s-prod/apps/mastodon/readme/">
               <span class="leading-6">
-                Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Mastodon&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2024-10-27T10:00:00&#43;01:00">27 Oktober 2024</time>
+                <time datetime="2026-12-13T18:01:16&#43;01:00">13 Dezember 2026</time>
               </span>
             
           

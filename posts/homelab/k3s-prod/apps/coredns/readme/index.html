@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-08-18T14:52:07+02:00">
-		<meta property="article:modified_time" content="2026-12-09T12:43:04+01:00">
+		<meta property="article:modified_time" content="2026-12-13T12:18:42+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Coredns">
 		<meta property="article:tag" content="Dns">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-08-18T14:52:07\u002b02:00",
     "datePublished": "2025-08-18T14:52:07\u002b02:00",
     
-    "dateModified": "2026-12-09T12:43:04\u002b01:00",
+    "dateModified": "2026-12-13T12:18:42\u002b01:00",
     
     "keywords": ["kubernetes","coredns","dns"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/coredns/readme/",
-    "wordCount": "765"
+    "wordCount": "803"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T12:43:04&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>765 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-08-18T14:52:07&#43;02:00">18 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-13T12:18:42&#43;01:00">Aktualisiert: 13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>803 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1443,6 +1443,11 @@ Das AD-DNS führt für sie die macvlan-Adresse, die der Knoten eines DCs und
 dessen Pods nicht erreichen. Die DCs haben kein IPv6, die AAAA-Frage endet
 deshalb zu Recht mit NODATA. Alles andere der Zone, auch die SRV-Einträge,
 geht weiter an <code>apps/nameserver</code>.</p>
+<p>Den alten Namen des Host-DCs, <code>addc.zyria.de</code>, beantwortet der Serverblock
+<code>.</code> mit denselben ClusterIPs, als Handeinträge hinter der generierten Region
+im <code>hosts</code>-Plugin. Der Generator lässt ihn aus, weil sein öffentlicher A-Satz
+(<a href="../samba-ad/dns-records.yaml" ><code>apps/samba-ad/dns-records.yaml</code></a>) private
+Adressen trägt. Beide Stellen gemeinsam ändern.</p>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>

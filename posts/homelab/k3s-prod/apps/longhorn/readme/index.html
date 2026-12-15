@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-30T17:24:46+02:00">
-		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:modified_time" content="2026-12-14T14:51:27+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Longhorn">
 		<meta property="article:tag" content="Storage">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-30T17:24:46\u002b02:00",
     "datePublished": "2025-09-30T17:24:46\u002b02:00",
     
-    "dateModified": "2026-12-09T02:42:48\u002b01:00",
+    "dateModified": "2026-12-14T14:51:27\u002b01:00",
     
     "keywords": ["kubernetes","longhorn","storage"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/longhorn/readme/",
-    "wordCount": "2330"
+    "wordCount": "2818"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2330 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-14T14:51:27&#43;01:00">Aktualisiert: 14 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2818 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1158,7 +1158,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
         <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
+        <li><a href="#zeitfenster-der-backup-jobs">Zeitfenster der Backup-Jobs</a></li>
         <li><a href="#filesystem-trim">Filesystem-Trim</a></li>
+        <li><a href="#replikazahl-je-volume">Replikazahl je Volume</a></li>
       </ul>
     </li>
   </ul>
@@ -1194,7 +1196,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
         <li><a href="#keine-wiederholungen-der-recurring-jobs">Keine Wiederholungen der Recurring Jobs</a></li>
+        <li><a href="#zeitfenster-der-backup-jobs">Zeitfenster der Backup-Jobs</a></li>
         <li><a href="#filesystem-trim">Filesystem-Trim</a></li>
+        <li><a href="#replikazahl-je-volume">Replikazahl je Volume</a></li>
       </ul>
     </li>
   </ul>
@@ -1391,15 +1395,18 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <p><strong>Longhorn-Settings</strong>: Alle vom Standard abweichenden Settings stehen unter <code>defaultSettings</code> in der <code>values.yaml</code>. Longhorn übernimmt sie aus der ConfigMap <code>longhorn-default-setting</code>. UI-Änderungen an diesen Settings werden beim nächsten Abgleich überschrieben. Änderungen daher nur hier vornehmen. Settings, die das Chart nicht anbietet, liegen als <code>Setting</code>-Ressourcen in <code>settings.yaml</code>.</p>
 </li>
 <li>
-<p><strong>Recurring Jobs</strong>: Snapshot-, Backup-, Trim- und Cleanup-Jobs sind in <code>recurringjobs.yaml</code> definiert. Volumes nehmen über die Gruppe <code>default</code> teil; große Volumes über <code>large</code>, die Plex-Medien über <code>media</code>. Volumes ohne eigene Gruppe gehören zu <code>default</code>; <code>large</code>, <code>media</code>, <code>detached</code> und <code>no-backup</code> wählt das PVC über das Label <code>recurring-job-group.longhorn.io/&lt;gruppe&gt;: enabled</code> zusammen mit <code>recurring-job.longhorn.io/source: enabled</code>. <code>snapshot-delete</code> zählt alle Snapshots eines Volumes, auch den Snapshot des letzten Backups, gegen den Longhorn das nächste Backup als Delta bildet. Sein <code>retain</code> muss deshalb mehr als einen Tag an Läufen von <code>snapshot</code> abdecken; fehlt die Basis, liest jedes Backup das ganze Volume.</p>
+<p><strong>Recurring Jobs</strong>: Snapshot-, Backup-, Trim- und Cleanup-Jobs sind in <code>recurringjobs.yaml</code> definiert. Volumes nehmen über die Gruppe <code>default</code> teil; große Volumes über <code>large</code>, die Plex-Medien über <code>media</code>. Volumes ohne eigene Gruppe gehören zu <code>default</code>; <code>large</code>, <code>media</code>, <code>detached</code>, <code>no-backup</code> und <code>hourly</code> wählt das PVC über das Label <code>recurring-job-group.longhorn.io/&lt;gruppe&gt;: enabled</code> zusammen mit <code>recurring-job.longhorn.io/source: enabled</code>. Mit diesem Label übernimmt Longhorn die Gruppen nur noch vom PVC: Ein PVC, das <code>hourly</code> trägt, nennt deshalb auch <code>default</code> bzw. <code>large</code>, sonst verliert es seine Backups. <code>snapshot-delete</code> zählt alle Snapshots eines Volumes, auch den Snapshot des letzten Backups, gegen den Longhorn das nächste Backup als Delta bildet. Sein <code>retain</code> muss deshalb mehr als einen Tag an Läufen von <code>snapshot</code> und <code>snapshot-hourly</code> abdecken; fehlt die Basis, liest jedes Backup das ganze Volume.</p>
 </li>
 <li>
-<p><strong>Detached Volumes</strong>: Volumes, die nur ein CronJob einhängt (Datenbank-Dumps, Sync-Status), sind nachts nicht angehängt. Longhorn hängt sie für Recurring Jobs nur an, weil <code>allowRecurringJobWhileVolumeDetached</code> auf <code>true</code> steht, und zwar für jeden Job ihrer Gruppen. Solche PVCs gehören deshalb in die Gruppe <code>detached</code>, die nur <code>backup-detached</code> (täglich 05:10) enthält; in <code>default</code> würden sie stündlich für <code>snapshot</code> angehängt, was früher regelmäßig scheiterte und verwaiste Attachment-Tickets hinterließ. Caches ohne Sicherungsbedarf (<code>renovate-cache</code>) kommen in die Gruppe <code>no-backup</code>, zu der kein Job gehört. Ein Volume aus <code>default</code>, das länger detached ist (App auf null skaliert), wird stündlich angehängt; es gehört dann ebenfalls in eine dieser Gruppen. Neue CronJob-Volumes bekommen das Label gleich beim Anlegen, sonst meldet sie <code>LonghornVolumeNeverBackedUp</code>.</p>
+<p><strong>Snapshot-Takt</strong>: <code>snapshot</code> legt seit Dezember 2026 täglich um 12:17 einen Snapshot je Volume aus <code>default</code>, <code>large</code> und <code>media</code> an (retain 3), neben dem Snapshot des nächtlichen Backups. Stündlich (<code>snapshot-hourly</code>, :17, retain 5) laufen nur die Volumes der Gruppe <code>hourly</code>: <code>mailstack-mailstorage</code>, <code>nextcloud-data</code>, <code>nextcloud-db-v2</code>, <code>paperless-db</code>, <code>paperless-data</code>, <code>paperless-media</code>, <code>forgejo-data</code> und <code>forgejo-db</code>. Die stündlichen Snapshots aller Volumes erzeugten rund ein Sechstel der Schreiblast auf den NVMe der Proxmox-Hosts, vor allem durch das Zusammenführen beim Löschen (pyrox/ops#114, Umsetzung pyrox/k3s-prod#1775). Ein neues Volume kommt nur nach <code>hourly</code>, wenn seine Daten tagsüber entstehen und sich nicht wieder beschaffen lassen.</p>
+</li>
+<li>
+<p><strong>Detached Volumes</strong>: Volumes, die nur ein CronJob einhängt (Datenbank-Dumps, Sync-Status), sind nachts nicht angehängt. Longhorn hängt sie für Recurring Jobs nur an, weil <code>allowRecurringJobWhileVolumeDetached</code> auf <code>true</code> steht, und zwar für jeden Job ihrer Gruppen. Solche PVCs gehören deshalb in die Gruppe <code>detached</code>, die nur <code>backup-detached</code> (täglich 05:10) enthält; in <code>default</code> würden sie für jeden Lauf von <code>snapshot</code> angehängt, was früher regelmäßig scheiterte und verwaiste Attachment-Tickets hinterließ. Caches ohne Sicherungsbedarf (<code>renovate-cache</code>) kommen in die Gruppe <code>no-backup</code>, zu der kein Job gehört. Ein Volume aus <code>default</code>, das länger detached ist (App auf null skaliert), wird für jeden Snapshot-Lauf angehängt; es gehört dann ebenfalls in eine dieser Gruppen. Neue CronJob-Volumes bekommen das Label gleich beim Anlegen, sonst meldet sie <code>LonghornVolumeNeverBackedUp</code>.</p>
 </li>
 <li>
 <p><strong>Integritätsprüfung der Snapshots</strong>: <code>snapshot-data-integrity</code> steht auf <code>fast-check</code>: Longhorn hasht einen Snapshot beim ersten Mal und danach nur noch, wenn sich seine ctime geändert hat. Weichen die Prüfsummen der Replikate voneinander ab, wirft Longhorn das abweichende Replikat auf <code>ERR</code> und baut es neu. Angefordert wird die Prüfung sofort nach dem Anlegen eines Snapshots (<code>snapshotDataIntegrityImmediateCheckAfterSnapshotCreation</code>) und zusätzlich periodisch (<code>snapshotDataIntegrityCronjob</code>). Je Volume läuft nur eine Prüfung gleichzeitig, und je Node arbeitet genau ein Worker sie hintereinander ab. Der Snapshot-Job legt alle Volumes auf einmal an, deshalb erschöpfen manche Anfragen ihre zehn Wiederholungen und werden mit <code>Dropping hashing request</code> verworfen. Von selbst wird so eine Anfrage nicht erneut versucht; das leistet nur der periodische Lauf, der deswegen alle zwei Stunden um :47 und nicht wie in der Chart-Vorgabe alle sieben Tage läuft. Die Warnungen im Log von <code>longhorn-manager</code> sind damit erwartet. Ob die Prüfung tatsächlich greift, zeigt nicht die Logmenge, sondern der Anteil der Snapshots mit <code>status.checksum</code>:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n longhorn-system get snapshots.longhorn.io -o json <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="p">|</span> jq <span class="s1">&#39;[.items[] | select(.status.userCreated and (.status.labels.RecurringJob == &#34;snapshot&#34;))]
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="p">|</span> jq <span class="s1">&#39;[.items[] | select(.status.userCreated and (.status.labels.RecurringJob | IN(&#34;snapshot&#34;, &#34;snapshot-hourly&#34;)))]
 </span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="s1">      | {gesamt: length, mit_pruefsumme: map(select(.status.checksum)) | length}&#39;</span></span></span></code></pre></div></div>
 </li>
 <li>
@@ -1550,6 +1557,18 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <p>Seit 27.11.2026 setzt die <code>MutatingAdmissionPolicy</code> in <code>job-no-retry.yaml</code> beim Anlegen jedes Jobs mit dem Label <code>recurring-job.longhorn.io</code> in <code>longhorn-system</code> <code>backoffLimit: 0</code>. CronJob und Longhorn bleiben unberührt. Ein Fehlschlag bleibt ein einzelner Lauf: <code>KubeJobFailed</code> meldet ihn im Morgenbericht, der nächste reguläre Lauf holt nach, <code>BackupJobOverdue</code> meldet ein dauerhaft fehlendes Backup. Eine Laufzeitgrenze gibt es bewusst nicht (Entscheidung 26.11.2026): <code>concurrencyPolicy: Forbid</code> verhindert gestapelte Läufe, und die Laufzeiten reichen von Minuten bis zehn Stunden (cdp <code>backup</code> bis 593 Minuten in den 30 Tagen davor). <code>failurePolicy: Ignore</code>: Kann die Policy nicht ausgewertet werden, entsteht der Job wie bisher, statt gar nicht.</p>
 <p>Ausgenommen ist <code>run-trim</code>: Der Trim hält keine Sperre im Backupstore und hat kein <code>retain</code>, eine Wiederholung kostet also nichts. Longhorns Client bricht <code>trimFilesystem</code> aber nach fest 60 Sekunden ab, und die großen Volumes laufen beim ersten Versuch hinein; erst die Wiederholung trimmt sie in Sekunden (21.11.2026: 6 bis 78 s). Ohne Wiederholung scheiterte ab dem 28.11.2026 jeder Wochenlauf (pyrox/k3s-prod#1649). Ein neuer RecurringJob mit <code>task: filesystem-trim</code> gehört in dieselbe Liste in <code>job-no-retry.yaml</code>.</p>
 
+<h3 class="relative group">Zeitfenster der Backup-Jobs
+    <div id="zeitfenster-der-backup-jobs" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#zeitfenster-der-backup-jobs" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p><code>backup</code> und <code>backup-weekly</code> laufen seit 14.12.2026 um 02:20 statt um 01:10. Bis dahin fiel ihre Schreibwelle mit <code>snapshot-hourly</code> um Minute 17 zusammen, und zwar jede Nacht: Die Instance-Manager schrieben in diesem Fenster bis 926 MB/s, die Stunde 01 war mit Abstand die lauteste des Tages (am 11.12.2026 rund 1400 bis 2000 etcd-Warnungen je Server gegen eine Grundlast von etwa 200 je Stunde), und <code>k3s.service</code> beendete sich dort zwischen dem 02.11. und dem 14.12.2026 in 23 Nächten 37-mal mit <code>leaderelection lost</code>. In vier dieser Nächte waren mindestens zwei der drei Server gleichzeitig unten, am 21.11. und am 26.11. alle drei. Belege in pyrox/ansible-main#212.</p>
+<p>02:20 liegt nach dem stündlichen Snapshot um 02:17, nicht davor, und zwischen den Datenbank-Dumps (00:40 und 02:45) und <code>backup-large</code> (03:30). Die Maßnahme wirkt gegen die Spitze, nicht gegen die Grundlast in der Sync-Queue der Hosts; die Entscheidung darüber steht weiter in pyrox/ansible-main#212. Ein neuer Job in der Gruppe <code>default</code> gehört deshalb nicht auf eine Minute nahe 17 und nicht in dieses Fenster.</p>
+
 <h3 class="relative group">Filesystem-Trim
     <div id="filesystem-trim" class="anchor"></div>
     
@@ -1566,6 +1585,57 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="p">|</span> grep -v ignored</span></span></code></pre></div></div>
 <p>Zurückstellen mit <code>kubectl -n longhorn-system patch volumes.longhorn.io &lt;name&gt; --type=merge -p '{&quot;spec&quot;:{&quot;unmapMarkSnapChainRemoved&quot;:&quot;ignored&quot;}}'</code>.</p>
 <p>Caches ohne Sicherungsbedarf gehören in die Gruppe <code>no-backup</code> (siehe Lokale Anpassungen): Der Runner-Cache <code>forgejo-cache</code> erzeugte mit seinen stündlichen Snapshots den größten Purge im Trim-Fenster (230 bis 400 s). In <code>no-backup</code> wird er weder gesnapshottet noch getrimmt; er kann so bis zu seiner vollen Größe je Replikat belegen.</p>
+
+<h3 class="relative group">Replikazahl je Volume
+    <div id="replikazahl-je-volume" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#replikazahl-je-volume" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die StorageClass <code>longhorn</code> legt drei Replikate an. Einige Volumes kommen mit weniger aus und schreiben dann entsprechend weniger auf die NVMe der Proxmox-Hosts (pyrox/ops#114, Umsetzung pyrox/k3s-prod#1775). Eine eigene StorageClass würde neue PVCs und eine Datenkopie verlangen, deshalb liegt die Zahl wie <code>dataLocality</code> am Longhorn-Volume und steht hier:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Volume (Namespace/PVC)</th>
+					<th>Replikate</th>
+					<th>Grund</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>forgejo-runner/forgejo-cache</code></td>
+					<td>1</td>
+					<td>Runner-Cache ohne Backup; fehlt er, laufen die Jobs ohne Cache</td>
+			</tr>
+			<tr>
+					<td><code>registry-mirror/zot-data</code></td>
+					<td>1</td>
+					<td>Pull-through-Cache Zot für sechs Registries (<code>apps/registry-mirror</code>); fehlt er, ziehen Nodes und dind direkt vom Upstream</td>
+			</tr>
+			<tr>
+					<td><code>renovate/renovate-cache</code></td>
+					<td>1</td>
+					<td>Renovate-Cache ohne Backup, größter Schreiber unter den Volumes</td>
+			</tr>
+			<tr>
+					<td><code>nextcloud/vdirsyncer-status</code></td>
+					<td>2</td>
+					<td>Sync-Zustand, nächtlich gesichert und neu aufbaubar</td>
+			</tr>
+			<tr>
+					<td><code>openbao/data-openbao-*</code></td>
+					<td>1</td>
+					<td><code>longhorn-local</code>, Raft repliziert selbst (<code>apps/openbao</code>)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Setzen, nachdem das PVC existiert (der PV-Name ist bei dynamischen Volumes <code>pvc-&lt;uid&gt;</code>):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">pv</span><span class="o">=</span><span class="k">$(</span>kubectl -n renovate get pvc renovate-cache -o <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.spec.volumeName}&#39;</span><span class="k">)</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n longhorn-system patch volumes.longhorn.io <span class="s2">&#34;</span><span class="nv">$pv</span><span class="s2">&#34;</span> --type merge -p <span class="s1">&#39;{&#34;spec&#34;:{&#34;numberOfReplicas&#34;:1}}&#39;</span></span></span></code></pre></div></div>
+<p>Prüfen mit <code>kubectl -n longhorn-system get volumes.longhorn.io -o custom-columns=NAME:.metadata.name,PVC:.status.kubernetesStatus.pvcName,REPLICAS:.spec.numberOfReplicas</code>. Ein neu angelegtes PVC bekommt wieder drei Replikate; dann den Patch wiederholen. Ein Volume mit einem Replikat ist nicht verfügbar, solange sein Node neu startet. Den Drain hält es nicht auf: <code>node-drain-policy</code> ist <code>block-if-contains-last-replica</code>, und das Rolling-Restart-Playbook in <code>ansible-main</code> lässt den dann stehenden instance-manager zu.</p>
 
           
           

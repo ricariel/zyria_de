@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-09T02:42:48+01:00">
-		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:published_time" content="2026-12-13T18:01:16+01:00">
+		<meta property="article:modified_time" content="2026-12-13T18:01:16+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-09T02:42:48\u002b01:00",
-    "datePublished": "2026-12-09T02:42:48\u002b01:00",
+    "dateCreated": "2026-12-13T18:01:16\u002b01:00",
+    "datePublished": "2026-12-13T18:01:16\u002b01:00",
     
-    "dateModified": "2026-12-09T02:42:48\u002b01:00",
+    "dateModified": "2026-12-13T18:01:16\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/",
-    "wordCount": "1641"
+    "wordCount": "1683"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1641 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-13T18:01:16&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1683 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1494,7 +1494,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <li><strong>Ingress</strong>: Ein Ingress mit einem Hostnamen; <code>/</code> geht an <code>mastodon-web</code>, <code>/api/v1/streaming</code> hängt das Chart selbst an und schickt es an <code>mastodon-streaming</code>. Das HTTPRoute des Charts ist abgeschaltet.</li>
 <li><strong>Patch gegen das Chart</strong>: Im PVC-Modus hängt das Chart immer auch ein Volume <code>assets</code> über <code>/opt/mastodon/public/assets</code>, das nichts füllt; ohne S3 verlöre die Oberfläche CSS, Skripte und Icons. <code>kustomization.yaml</code> entfernt Volume und Mount aus <code>mastodon-web</code> und <code>mastodon-sidekiq-all-queues</code>, Puma liefert die Assets aus dem Image. <code>pvc.assets.existingClaim</code> zeigt nur auf <code>mastodon-system</code>, damit das Chart kein eigenes PVC anlegt. Stand Chart 1.2.9 und 2.0.0.</li>
 <li><strong>Ein Node für Web und Sidekiq</strong>: <code>mastodon-system</code> ist ReadWriteOnce. Eine Pod-Affinität (<code>kubernetes.io/hostname</code>) auf alle Pods des Releases hält Web und Sidekiq auf einem Node; der erste Pod plant frei. <code>fsGroupChangePolicy: OnRootMismatch</code> erspart bei jedem Start das Umrechten der 66 GiB.</li>
-<li><strong>Datenbank und Redis</strong>: Beide Images haben einen festen Versionstag mit Digest, den Renovate pflegt. PostgreSQL läuft auf <code>-trixie</code>: Die Sortierung von Text hängt an der glibc-Version, ein stiller Wechsel auf ein anderes Debian-Release oder auf Alpine bringt Text-Indizes durcheinander und verlangt ein <code>REINDEX</code>. Ein Major-Sprung von PostgreSQL geht nur per Dump in eine neue Instanz, das Chart hebt kein Datenverzeichnis an. Redis übernimmt das Volume <code>mastodon-redis</code> des früheren Containers; <code>extraConfig</code> schaltet Append-only ein, sonst startet die Instanz leer.</li>
+<li><strong>Datenbank und Redis</strong>: Beide Images haben einen festen Versionstag mit Digest, den Renovate pflegt. PostgreSQL läuft auf <code>-trixie</code>: Die Sortierung von Text hängt an der glibc-Version, ein stiller Wechsel auf ein anderes Debian-Release oder auf Alpine bringt Text-Indizes durcheinander und verlangt ein <code>REINDEX</code>. Einen Major-Sprung von PostgreSQL hebt der Init-Container <code>pgautoupgrade</code> in <code>values-database.yaml</code> beim nächsten Podstart an; auf einem Verzeichnis, das schon auf dem Major des Images steht, endet er sofort. Sein Tag steht auf demselben Major wie der Server, Renovate hebt beide in einem PR, und <code>allowedVersions</code> in <code>renovate.json5</code> begrenzt den Major auf das, was die Anwendung freigibt (Stand 13.12.2026: unter 19). Redis übernimmt das Volume <code>mastodon-redis</code> des früheren Containers; <code>extraConfig</code> schaltet Append-only ein, sonst startet die Instanz leer.</li>
 <li><strong>Speicher</strong>: Alle persistenten Daten (PostgreSQL in <code>mastodon-db-v2</code>, Redis in <code>mastodon-redis</code>, hochgeladene Medien in <code>mastodon-system</code>) liegen auf Longhorn-Volumes; die PVCs stehen in <code>storage.yaml</code>.</li>
 <li><strong>Keine Volltextsuche</strong>: <code>ES_ENABLED: &quot;false&quot;</code>, es läuft kein Suchserver. Das
 Volume <code>mastodon-es</code> mit 119 MiB Indizes von 2024 wurde am 02.12.2026
@@ -1899,14 +1899,14 @@ niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/plex/readme/">
+              href="/posts/homelab/k3s-prod/apps/samba-ad/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Plex Media Server
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Samba AD
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
+                <time datetime="2026-12-13T15:19:44&#43;01:00">13 Dezember 2026</time>
               </span>
             
           
@@ -1915,14 +1915,14 @@ niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/matrix/readme/">
+              href="/posts/homelab/k3s-prod/apps/paperless/readme/">
               <span class="leading-6">
-                Matrix&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Paperless-ngx&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-09T02:55:31&#43;01:00">9 Dezember 2026</time>
+                <time datetime="2026-12-14T10:55:01&#43;01:00">14 Dezember 2026</time>
               </span>
             
           

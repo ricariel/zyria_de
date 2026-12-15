@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-18T07:10:10+02:00">
-		<meta property="article:modified_time" content="2026-12-11T02:26:29+01:00">
+		<meta property="article:modified_time" content="2026-12-15T00:12:25+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Mail">
 		<meta property="article:tag" content="Postfix">
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-18T07:10:10\u002b02:00",
     "datePublished": "2025-10-18T07:10:10\u002b02:00",
     
-    "dateModified": "2026-12-11T02:26:29\u002b01:00",
+    "dateModified": "2026-12-15T00:12:25\u002b01:00",
     
     "keywords": ["kubernetes","mail","postfix","dovecot"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/mailstack/readme/",
-    "wordCount": "8126"
+    "wordCount": "8605"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-18T07:10:10&#43;02:00">18 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-11T02:26:29&#43;01:00">Aktualisiert: 11 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>8126 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-18T07:10:10&#43;02:00">18 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-15T00:12:25&#43;01:00">Aktualisiert: 15 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>8605 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1616,7 +1616,7 @@ beziehungsweise die Registry der Forgejo-Instanz bezogen.</p>
 <p>Nach einer Änderung des Werts muss rspamd neu starten, weil das Image <code>worker-controller.inc</code> nur beim Containerstart schreibt.</p>
 </li>
 <li>
-<p><strong>Alarmregeln</strong>: <code>prometheus-rules.yaml</code> enthält die Regeln für rspamd, die Postfix-Queue und Dovecot, alle mit dem Label <code>area: mail</code>. Alertmanager meldet sie wie alle Alarme (siehe <code>apps/prometheus/README.md</code>, „Alarmierung“), das Dashboard <code>mail</code> in Grafana zeigt die zugehörigen Metriken. Regeln auf Postfix- und Dovecot-Metriken aggregieren <code>instance</code> und <code>node</code> weg, damit ein Neustart von <code>main</code> einen laufenden Alarm nicht als behoben und gleich neu meldet.</p>
+<p><strong>Alarmregeln</strong>: <code>prometheus-rules.yaml</code> enthält die Regeln für rspamd, die Postfix-Queue, Dovecot und den Redis, alle mit dem Label <code>area: mail</code>. Alertmanager meldet sie wie alle Alarme (siehe <code>apps/prometheus/README.md</code>, „Alarmierung“), das Dashboard <code>mail</code> in Grafana zeigt die zugehörigen Metriken. Regeln auf Postfix- und Dovecot-Metriken aggregieren <code>instance</code> und <code>node</code> weg, damit ein Neustart von <code>main</code> einen laufenden Alarm nicht als behoben und gleich neu meldet.</p>
 <table>
 	<thead>
 			<tr>
@@ -1681,6 +1681,36 @@ beziehungsweise die Registry der Forgejo-Instanz bezogen.</p>
 					<td>warning</td>
 					<td>zwölf Stunden lang keine Zustellung per LMTP</td>
 			</tr>
+			<tr>
+					<td><code>DovecotProcessCrashes</code></td>
+					<td>critical</td>
+					<td>mindestens 10 Abstürze eines Dovecot-Dienstes für ein Konto in einer Stunde, gezählt vom Exporter <code>crashwatch</code> des Charts aus dem Log; Grundlinie 0, eine Schleife erreichte am 13.12.2026 bis 217 je Minute</td>
+			</tr>
+			<tr>
+					<td><code>DovecotCrashwatchBlind</code></td>
+					<td>warning</td>
+					<td>der Exporter <code>crashwatch</code> läuft nicht oder folgt keinem Log, die Absturzzählung ist blind</td>
+			</tr>
+			<tr>
+					<td><code>PostfixClientsTurnedAway</code></td>
+					<td>warning</td>
+					<td>mindestens 10 Verbindungen in einer Stunde wegen eines Anvil-Limits abgewiesen (<code>421 4.7.0 too many connections</code>), gezählt von <code>crashwatch</code> aus dem Postfix-Log; Grundlinie wenige Einzeltreffer im Monat</td>
+			</tr>
+			<tr>
+					<td><code>PostfixLogwatchBlind</code></td>
+					<td>warning</td>
+					<td><code>crashwatch</code> folgt keinem Log des postfix-Containers, die Limitzählung ist blind</td>
+			</tr>
+			<tr>
+					<td><code>RspamdRedisDown</code></td>
+					<td>warning</td>
+					<td>der Exporter erreicht Redis seit zehn Minuten nicht; rspamd prüft weiter, aber ohne Bayes, Fuzzy und Ratelimits und lernt nichts dazu</td>
+			</tr>
+			<tr>
+					<td><code>RspamdRedisMetricsMissing</code></td>
+					<td>warning</td>
+					<td>seit einer halben Stunde keine Redis-Metriken, <code>RspamdRedisDown</code> ist damit stumm</td>
+			</tr>
 	</tbody>
 </table>
 </li>
@@ -1694,7 +1724,7 @@ beziehungsweise die Registry der Forgejo-Instanz bezogen.</p>
 <p><strong>Umzug von <code>dovecot-lib</code> auf 4-KiB-Blöcke (November 2026)</strong>: Das alte Volume <code>dovecot-lib</code> hatte eine frühe Longhorn-Version mit 1-KiB-ext4-Blöcken angelegt. Auf solchen Dateisystemen schreibt der Kernel Teile einer 4-KiB-Seite gleichzeitig, und die Longhorn-Engine (v1) kann diese Writes während eines Replikat-Rebuilds per Read-Modify-Write gegenseitig überschreiben. Seit 02.11.2026 liegt <code>/var/lib/dovecot</code> auf <code>dovecot-lib-v2</code>, das Longhorn selbst mit <code>-b4096</code> formatiert; kopiert hat einmalig ein Init-Container (pyrox/k3s-prod#1043). Das alte Volume ist aus dem Repository entfernt und bleibt wegen <code>Retain</code> als losgelöstes Longhorn-Volume bestehen, bis es von Hand gelöscht wird. cdp hat dasselbe Volume und folgt nach dem Freeze.</p>
 </li>
 <li>
-<p><strong>Updates</strong>: Keel folgt nur den eigenen Images aus <code>git.zyria.de/pyrox</code> (Controller <code>main</code>, <code>rspamd</code>, <code>rspamdcron</code>, <code>unbound</code>, <code>autodiscover</code>). Die Annotationen stehen deshalb an diesen Controllern und nicht unter <code>global</code>. In <code>main</code> beschränkt <code>keel.sh/monitorContainers</code> Keel auf <code>postfix</code>, damit ein Neubau eines fremden Images nicht den Pod mit dem Mail-Speicher neu startet; betroffen wären der Sidecar <code>postfix-exporter</code> und seit Chart 0.3.0 auch <code>dovecot</code>, das aus dem Upstream-Image kommt. Alle fremden Images (clamav, mta-sts-resolver, kubectl, busybox, postfix-exporter) pflegt Renovate per PR. Das Redis-Image nennt <code>values-redis.yaml</code> nicht: Es kommt mit Digest aus dem CloudPirates-Chart, dessen Version Renovate in <code>kustomization.yaml</code> hebt. Neue Controller mit eigenem Image brauchen die Keel-Annotationen ausdrücklich. Auch die eigenen Images stehen auf festen Versionstags (unbound seit Oktober 2026 nicht mehr auf <code>latest</code>); neue Versionen bringt Renovate, Keel reagiert nur auf einen Neubau desselben Tags. Damit ein Neustart durch Keel das neue Image auch zieht, stehen die eigenen Images ausdrücklich auf <code>pullPolicy: Always</code>; bei <code>IfNotPresent</code> nähme der Node das zwischengespeicherte alte Image.</p>
+<p><strong>Updates</strong>: Seit Chart 0.13.9 tragen alle Images des Charts einen Digest-Pin (<code>tag@sha256:…</code>), eigene wie fremde; Renovate hebt Version und Digest im Chart-Repository gemeinsam, ein Neubau unter gleichem Tag kommt so als Chart-Release an. Keel und <code>pullPolicy: Always</code> sind im Chart entfernt, weil ein gleicher Tag weder einen Rollout auslöst noch bei <code>IfNotPresent</code> neu gezogen wird (Dovecot 2.4.5 blieb so auf dem alten Build). Die eigenen Images zieht zyria von <code>git.zyria.de/pyrox</code>, mit demselben Digest wie Docker Hub; hinkt dieser Spiegel nach, startet der Pod erst, wenn das Image dort liegt. Das Redis-Image nennt <code>values-redis.yaml</code> nicht: Es kommt mit Digest aus dem CloudPirates-Chart, dessen Version Renovate in <code>kustomization.yaml</code> hebt. Einzelheiten im README des Charts, Abschnitt „Image updates“.</p>
 </li>
 <li>
 <p><strong>Umzug von <code>main</code> auf einen anderen Node</strong>: rspamd und rspamdcron hängen das RWO-Volume <code>mailstack-mailstorage</code> mit ein und folgen <code>main</code> per <code>podAffinity</code> auf dessen Node. Der <code>preStop</code>-Hook des Containers <code>dovecot</code> löscht deshalb die rspamd-Pods und laufende rspamdcron-Jobs, damit der nächste <code>main</code>-Pod das Volume auf jedem Node einhängen kann (Rolle <code>mailstack-pod-restarter</code>). Die Jobs löscht er mit <code>propagationPolicy=Background</code>, sonst bliebe ihr Pod als Waise stehen, hielte das Volume fest und liefe neben dem nächsten geplanten Lauf weiter (pyrox/k3s-prod#1182).</p>
@@ -1703,7 +1733,7 @@ beziehungsweise die Registry der Forgejo-Instanz bezogen.</p>
 <p><strong>Besitz im Mail-Speicher</strong>: Dovecot greift als <code>vmail</code> (UID/GID 1000) auf <code>/srv/mail</code> zu. Was als root angelegt wird, etwa eine per <code>kubectl exec</code> kopierte Sieve-Datei, sperrt <code>vmail</code> aus; Sieve meldet dann <code>Failed to stat sieve storage path ... Permission denied</code>. Der Init-Container <code>dovecot-init</code> setzt deshalb bei jedem Start den Besitz aller abweichenden Einträge auf 1000:1000 und gibt sie im Log aus (<code>kubectl logs -n mailstack deploy/mailstack-main -c dovecot-init</code>). Modi bleiben unverändert. <code>Maildir/</code> wird übersprungen, damit die Startzeit nicht mit dem Mailbestand wächst; Dateien, die als root direkt in ein <code>Maildir/</code> kopiert werden, korrigiert der Schritt also nicht. Beim Kopieren von Hand <code>chown 1000:1000</code> gleich mit erledigen.</p>
 </li>
 <li>
-<p><strong>Mail-Cache und Abstürze</strong>: Mit <code>mmap_disable = yes</code> liest ein Dovecot-Prozess die ganze <code>dovecot.index.cache</code> eines Ordners in seinen Speicher. Das Chart setzt deshalb ab 0.10.8 <code>mail_cache_max_size = 512M</code> und für <code>service imap</code> <code>vsz_limit = 1G</code>. Mit den Dovecot-Standardwerten (Cache bis 1G, Prozess 256M) stürzte imap ab etwa 150 MB Cache in einer Schleife ab (<code>Fatal: block_alloc(...): Out of memory</code>). Große geteilte Ordner trifft das zuerst, weil jeder Nutzer unter <code>~/Maildir/shared/&lt;besitzer&gt;/</code> einen eigenen Index aufbaut. Dovecot startet außerdem mit <code>ulimit -c 0</code>; vorher legte jeder Absturz einen Core-Dump von bis zu 200 MB als <code>core.&lt;pid&gt;</code> im Mail-Home ab, und eine Absturzschleife füllte so das Mail-Volume.</p>
+<p><strong>Mail-Cache und Abstürze</strong>: Mit <code>mmap_disable = yes</code> liest ein Dovecot-Prozess die ganze <code>dovecot.index.cache</code> eines Ordners in seinen Speicher. Das Chart setzt deshalb ab 0.10.8 <code>mail_cache_max_size = 512M</code> und für <code>service imap</code> <code>vsz_limit = 1G</code>. Mit den Dovecot-Standardwerten (Cache bis 1G, Prozess 256M) stürzte imap ab etwa 150 MB Cache in einer Schleife ab (<code>Fatal: block_alloc(...): Out of memory</code>). Große geteilte Ordner trifft das zuerst, weil jeder Nutzer unter <code>~/Maildir/shared/&lt;besitzer&gt;/</code> einen eigenen Index aufbaut. Dovecot startet außerdem mit <code>ulimit -c 0</code>; vorher legte jeder Absturz einen Core-Dump von bis zu 200 MB als <code>core.&lt;pid&gt;</code> im Mail-Home ab, und eine Absturzschleife füllte so das Mail-Volume. Seitdem fällt eine Schleife nur noch über den Alarm <code>DovecotProcessCrashes</code> auf; ein beschädigter Cache (Panic in <code>imap_append_string</code> bei BODYSTRUCTURE) lässt sich nur durch Löschen der <code>dovecot.index.cache</code> dieses Ordners beheben.</p>
 </li>
 <li>
 <p><strong>Sicherheit</strong>: Ausgehende E-Mails werden mit DKIM signiert und es wird MTA-STS für eine sichere E-Mail-Zustellung verwendet.</p>
@@ -1753,6 +1783,11 @@ geschrieben wurde: leerer Keyspace, keine Fehlermeldung. Dazu
 <p>Beides muss halten: Der Name aus der ConfigMap muss zu einem Service
 gehören, der einen Pod auswählt, und die eingehängte Redis-Konfiguration muss
 das Append-only-File weiter nutzen. Beide Fehler bleiben sonst still, denn rspamd startet ohne Redis und meldet <code>Healthy</code>.</p>
+<p>Metriken liefert der Exporter des Charts als Sidecar <code>metrics</code>, abgefragt
+über dessen ServiceMonitor unter dem Job <code>mailstack-redis</code>. Redis läuft hier
+ohne Passwort, der Sidecar braucht also keine Zugangsdaten. Er liest <code>INFO</code>
+und <code>CONFIG GET</code>; die per <code>rename-command</code> entfernten Befehle betreffen ihn
+nicht.</p>
 <p>Die <code>resources</code> sind gemessen, nicht geschätzt. Prometheus über 90 Tage,
 Stand 23.11.2026, Container <code>redis</code> im Namespace <code>mailstack</code>:</p>
 <table>
@@ -2149,6 +2184,7 @@ Da Dovecot und Postfix die gleiche IP Adressen haben sollen und beide Container 
     
 </h4>
 <p>Anstatt Benutzerkonten und Passwörter lokal auf dem Mailserver zu verwalten, kann der Server an einen zentralen Verzeichnisdienst angebunden werden.</p>
+<p>Postfix (<code>server_host</code> in <code>postfix/ldap/ldap_*.cf</code>) und Dovecot (<code>ldap_uris</code> in <code>dovecot/auth-ldap.conf.ext</code>) nennen mehrere Domänencontroller; die LDAP-Bibliothek nimmt den ersten erreichbaren, fällt einer aus, läuft die Abfrage über den nächsten.</p>
 
 <h4 class="relative group">Monitoring und Logging
     <div id="monitoring-und-logging" class="anchor"></div>
@@ -2582,6 +2618,7 @@ mit <code>ACL_DRY_RUN=1</code>):</li>
 <p>rspamd prüft eingehende Mails und signiert ausgehende per DKIM (<code>rspamd/local.d/dkim_signing.conf</code>). Postfix spricht es als Milter auf Port 11332 an. Nach einem Neustart braucht rspamd etwa 30 Sekunden, bis Controller (11334) und Proxy (11332) Verbindungen annehmen. Startup-, Readiness- und Liveness-Probe fragen dafür <code>/ping</code> auf Port 11334 ab, das kein Passwort braucht; erst danach gilt der Pod als bereit.</p>
 <p>Ist rspamd nicht erreichbar, lässt Postfix keine Mail ungeprüft oder ohne DKIM-Signatur durch. Eingehende Mails auf Port 25 lehnt es vorübergehend ab, Mails über Submission hält es zurück und gibt sie frei, sobald rspamd wieder antwortet. Die Einzelheiten stehen unter <a href="/posts/homelab/k3s-prod/apps/mailstack/readme/#verhalten-bei-einem-rspamd-ausfall" >Verhalten bei einem rspamd-Ausfall</a>.</p>
 <p>Vertrauenswürdige Absenderdomains stehen in <code>rspamd/local.d/whitelist_dmarc.map</code> (Secret <code>rspamd-locald</code>, je Zeile eine Domain, Subdomains eingeschlossen). Das Image wertet sie mit dem Symbol <code>WHITELIST_LOCAL_DMARC</code> (-20 Punkte), aber nur, wenn die Absenderdomain DMARC besteht; ein gefälschter Absender bekommt nichts gutgeschrieben. Aufgenommen werden Absender, deren Mails wiederholt im Junk landeten oder abgewiesen wurden.</p>
+<p><code>rspamd/local.d/bayes_expiry.conf</code> setzt <code>significant_factor = 1.0</code>. Ohne diese Einstellung entfernt das Modul <code>bayes_expiry</code> die TTL häufiger Bayes-Tokens, die zu mehr als 99 % einer Klasse gehören, und sie verfallen nie wieder. So blieb falsch gelernter Spam aus der Zeit bis November 2026 dauerhaft im Korpus, obwohl <code>expire</code> 90 Tage vorgibt (pyrox/ops#122). Mit der Einstellung verfällt jedes Token 90 Tage nach dem ersten Durchlauf des Moduls; eine TTL wird beim Lernen nicht erneuert. Bayes kennt damit nur noch, was in etwa den letzten 90 Tagen gelernt wurde. Die bis zur Umstellung persistierten Tokens bekommen beim Ausrollen einmalig eine gestaffelte TTL (spam-lastige 30 bis 60, ham-lastige 60 bis 90 Tage), damit der alte Korpus nicht an einem Tag verschwindet. Der Lernzähler (<code>RS</code> in Redis) verfällt nicht.</p>
 
 <h6 class="relative group">Lern-CronJob rspamdcron
     <div id="lern-cronjob-rspamdcron" class="anchor"></div>
@@ -2593,7 +2630,7 @@ mit <code>ACL_DRY_RUN=1</code>):</li>
     
 </h6>
 <p>Der CronJob <code>rspamdcron</code> (<code>entrypoint.sh</code> im Chart, ConfigMap <code>rspamd-cron-entrypoint</code>) läuft um 06:45, 14:45, 18:45 und 22:45. Er lernt Spam aus den Junk-Ordnern (auch aus <code>expunged/.Junk</code>) und Ham aus den übrigen Ordnern der Postfächer und legt für Junk Fuzzy-Hashes an. Fehlgeschlagene Aufrufe zählt er und meldet sie per Heartbeat an Uptime Kuma (<code>KUMA_PUSH_URL</code>).</p>
-<p>Aus den Junk-Ordnern lernt er nur Mails ohne <code>X-Spam: Yes</code> und ohne <code>X-Spam-Status: Yes</code>, also solche, die Nutzer selbst dorthin verschoben haben. Mails, die rspamd selbst markiert und <code>global_sieve_before.sieve</code> abgelegt hat, überspringt er. Bis November 2026 lernte er auch diese als Spam und legte Fuzzy-Hashes an (Flag 12 <code>LOCAL_FUZZY_PROB</code> aus <code>.Junk</code>, Flag 11 <code>LOCAL_FUZZY_DENIED</code> aus <code>expunged/.Junk</code>). Jeder Fehlalarm, den niemand binnen eines Tages zurückholte, machte so die nächste Ausgabe desselben Newsletters verdächtig. Was rspamd sicher als Spam erkennt, lernt das Autolearn ab 25 Punkten ohnehin. Wie viele Mails übersprungen wurden, steht im Log des Laufs („Skipped … Junk messages flagged by rspamd itself“).</p>
+<p>Aus den Junk-Ordnern lernt er nur Mails ohne <code>X-Spam: Yes</code> und ohne <code>X-Spam-Status: Yes</code>, also solche, die Nutzer selbst dorthin verschoben haben. Mails, die rspamd selbst markiert und <code>global_sieve_before.sieve</code> abgelegt hat, überspringt er. Bis November 2026 lernte er auch diese als Spam und legte Fuzzy-Hashes an (Flag 12 <code>LOCAL_FUZZY_PROB</code> aus <code>.Junk</code>, Flag 11 <code>LOCAL_FUZZY_DENIED</code> aus <code>expunged/.Junk</code>). Jeder Fehlalarm, den niemand binnen eines Tages zurückholte, machte so die nächste Ausgabe desselben Newsletters verdächtig. Autolearn lernt sie auch nicht: Es lernt Spam erst ab 25 Punkten, und eine Mail im Junk lag unter der Reject-Schwelle. Ab 25 Punkten lernt rspamd 4.3.2 mit der Array-Form <code>autolearn = [-0.5, 25.0]</code> eine Mail auch dann als Spam, wenn sie <code>BAYES_SPAM</code> trägt; es überspringt sie nur, wenn Bayes sie schon mit mindestens 95 % für Spam hält (Standard-<code>learn_condition</code> <code>can_learn</code>, pyrox/rspamd-docker#122). Spam, den rspamd übersehen hat, kommt über das Verschieben nach <code>Junk</code> ins Bayes-Korpus. Wie viele Mails übersprungen wurden, steht im Log des Laufs („Skipped … Junk messages flagged by rspamd itself“).</p>
 <p>Die Push-URL steht im Secret <code>mailstack-kuma-push</code> (Schlüssel <code>KUMA_PUSH_URL</code>), das von Hand angelegt wird und nicht im Repository steht. Sie hat die Form <code>https://&lt;kuma&gt;/api/push/&lt;token&gt;</code>. Eine angehängte Query, wie sie die Kuma-Oberfläche anzeigt, schneidet das Skript ab und setzt Status und Meldung selbst. Fehlt das Secret, läuft der Job ohne Heartbeat (<code>optional: true</code>), und Kuma meldet den Monitor nach Ablauf des Intervalls als „down“. Anlegen oder ersetzen mit verdeckter Eingabe:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs KUMA_PUSH_URL
 </span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n mailstack create secret generic mailstack-kuma-push <span class="se">\
@@ -2675,6 +2712,10 @@ mit <code>ACL_DRY_RUN=1</code>):</li>
 					<td>die Mail wurde schon gelernt (HTTP 208)</td>
 			</tr>
 			<tr>
+					<td><code>Not learned as spam: flagged by rspamd, deleted from Junk</code></td>
+					<td>eine von rspamd markierte Mail ging von <code>Junk</code> nach <code>Trash</code> und wurde nicht gelernt, siehe unten</td>
+			</tr>
+			<tr>
 					<td><code>removed fuzzy hashes flag &lt;n&gt;</code></td>
 					<td>Fuzzy-Hashes der Mail mit diesem Flag gelöscht; rspamd meldet das auch, wenn keiner gespeichert war</td>
 			</tr>
@@ -2693,6 +2734,7 @@ mit <code>ACL_DRY_RUN=1</code>):</li>
 	</tbody>
 </table>
 <p>Host und Passwort lesen die Skripte aus <code>/etc/dovecot/rspamd.conf</code> (Secret <code>dovecot-rspamd-config</code>). Bei einem Fehler enden sie mit Exit-Code 1, Dovecot führt die IMAP-Aktion trotzdem aus.</p>
+<p>Wer Mails aus <code>Junk</code> in den Papierkorb verschiebt (Regeln 6 und 7 in <code>imapsieve.conf.ext</code>), lernt sie als Spam, aber seit Chart 0.13.4 nur noch, wenn sie weder <code>X-Spam: Yes</code> noch <code>X-Spam-Status: Yes</code> tragen. Mails mit diesen Headern hat rspamd selbst markiert und <code>global_sieve_before.sieve</code> abgelegt; wer <code>Junk</code> leert, bestätigt damit nichts. Bis dahin lernte so jeder Fehlalarm erneut als Spam (pyrox/ops#122). Die Prüfung steht in <code>report-spam.sieve</code> und ist dieselbe wie im CronJob <code>rspamdcron</code>. Verschiebt ein Nutzer eine Mail selbst nach <code>Junk</code>, wird sie weiter gelernt, auch eine markierte.</p>
 <p>Quota-Warnungen verschickt <code>quota-warning.sh</code> bei 80, 95 und 100 % des Kontingents als Mail in die INBOX des Postfachs (<code>quota-warning.conf.ext</code>). Jede Warnung hinterlässt genau eine Zeile im Dovecot-Log; wie bei den Lernskripten erscheint sie als <code>quota-warning: Error:</code>, die eigentliche Stufe steht danach:</p>
 <table>
 	<thead>

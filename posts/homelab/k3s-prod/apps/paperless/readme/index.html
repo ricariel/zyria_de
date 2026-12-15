@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-20T11:44:21+01:00">
-		<meta property="article:modified_time" content="2026-11-20T11:44:21+01:00">
+		<meta property="article:published_time" content="2026-12-14T10:55:01+01:00">
+		<meta property="article:modified_time" content="2026-12-14T10:55:01+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-20T11:44:21\u002b01:00",
-    "datePublished": "2026-11-20T11:44:21\u002b01:00",
+    "dateCreated": "2026-12-14T10:55:01\u002b01:00",
+    "datePublished": "2026-12-14T10:55:01\u002b01:00",
     
-    "dateModified": "2026-11-20T11:44:21\u002b01:00",
+    "dateModified": "2026-12-14T10:55:01\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/paperless/readme/",
-    "wordCount": "666"
+    "wordCount": "1740"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-20T11:44:21&#43;01:00">20 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>666 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-14T10:55:01&#43;01:00">14 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1740 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1245,6 +1245,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
           </ul>
         </li>
+        <li><a href="#datenbank-und-broker">Datenbank und Broker</a>
+          <ul>
+            <li><a href="#ablauf-des-cutovers-wie-er-gelaufen-ist">Ablauf des Cutovers, wie er gelaufen ist</a></li>
+            <li><a href="#metriken-von-datenbank-und-broker">Metriken von Datenbank und Broker</a></li>
+          </ul>
+        </li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
       </ul>
@@ -1271,6 +1277,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#lokale-anpassungen">Lokale Anpassungen</a>
           <ul>
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
+          </ul>
+        </li>
+        <li><a href="#datenbank-und-broker">Datenbank und Broker</a>
+          <ul>
+            <li><a href="#ablauf-des-cutovers-wie-er-gelaufen-ist">Ablauf des Cutovers, wie er gelaufen ist</a></li>
+            <li><a href="#metriken-von-datenbank-und-broker">Metriken von Datenbank und Broker</a></li>
           </ul>
         </li>
         <li><a href="#installation">Installation</a></li>
@@ -1418,8 +1430,8 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 Diese Paperless-ngx-Instanz besteht aus mehreren Komponenten:</p>
 <ul>
 <li><strong>Paperless-ngx:</strong> Die Kernanwendung für das Dokumentenmanagement.</li>
-<li><strong>PostgreSQL:</strong> Die relationale Datenbank zum Speichern von Dokumentenmetadaten.</li>
-<li><strong>Redis:</strong> Wird für Caching und Aufgabenwarteschlangen verwendet.</li>
+<li><strong>PostgreSQL:</strong> Die relationale Datenbank zum Speichern von Dokumentenmetadaten, als eigenes Release des Charts <code>postgres</code> der CloudPirates-Charts (<code>values-database.yaml</code>).</li>
+<li><strong>Redis:</strong> Broker und Result-Backend der Hintergrundaufgaben, als eigenes Release des Charts <code>redis</code> derselben Sammlung (<code>values-redis.yaml</code>).</li>
 <li><strong>Gotenberg:</strong> Eine Docker-basierte zustandslose API zum Konvertieren verschiedener Dokumentformate in PDF, die für Dokumentenvorschauen verwendet wird.</li>
 <li><strong>Apache Tika:</strong> Ein Toolkit zum Erkennen und Extrahieren von Metadaten und strukturiertem Textinhalt aus verschiedenen Dateitypen, das für die anfängliche Dokumentenanalyse verwendet wird.</li>
 </ul>
@@ -1474,13 +1486,12 @@ Diese Paperless-ngx-Instanz besteht aus mehreren Komponenten:</p>
 <li><strong>Tagging</strong>: Basierend auf dem Inhalt werden automatisch Tags, Korrespondenten und Dokumententypen zugewiesen.</li>
 <li><strong>Archivierung</strong>: Das Originaldokument und die OCR-Daten werden gespeichert und über eine Weboberfläche zugänglich gemacht.</li>
 </ul>
-<p>Der Dienst besteht aus mehreren Containern:</p>
+<p>Im Pod der Anwendung laufen drei Container:</p>
 <ul>
 <li><strong>Paperless-ngx</strong>: Die Hauptanwendung.</li>
-<li><strong>PostgreSQL</strong>: Die Datenbank.</li>
-<li><strong>Redis</strong>: Message-Broker für Hintergrundaufgaben.</li>
 <li><strong>Gotenberg &amp; Tika</strong>: Dienste zur Konvertierung von Office-Dokumenten und anderen Formaten in PDFs für die Verarbeitung.</li>
 </ul>
+<p>Datenbank und Broker liegen daneben in eigenen Pods, siehe den Abschnitt „Datenbank und Broker&quot;.</p>
 
 <h3 class="relative group">Lokale Anpassungen
     <div id="lokale-anpassungen" class="anchor"></div>
@@ -1506,10 +1517,161 @@ Diese Paperless-ngx-Instanz besteht aus mehreren Komponenten:</p>
 <li><strong>Ingress</strong>: Der Zugriff auf die Weboberfläche wird über einen Ingress mit einem Hostnamen ermöglicht, beschränkt auf lokale Netze (<code>localnet</code>) und hinter der Authentik-Anmeldung (<code>kube-system-authentik</code>). Der zweite Ingress <code>api</code> lässt <code>/api</code> ohne Authentik-Anmeldung durch, weil die Mobil-Apps sich dort mit Token anmelden; <code>localnet</code> gilt auch dort.</li>
 <li><strong>Anmeldung</strong>: Paperless meldet nur per OpenID Connect über Authentik an (django-allauth, <code>PAPERLESS_SOCIALACCOUNT_PROVIDERS</code>); das Formular für Benutzername und Passwort ist abgeschaltet. Provider und App stehen im Blueprint <code>61-apps-user.yaml</code> in <code>apps/authentik</code>, zugelassen ist die AD-Gruppe <code>paperlessEnabled</code>. Ein bestehendes Konto wird beim ersten Login über die Mailadresse verknüpft (Authentik meldet sie als bestätigt); allauth macht dabei sein Passwort unbrauchbar, Basic-Auth auf <code>/api</code> geht danach nicht mehr. Neue Konten entstehen per SSO nicht (<code>PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS</code>), sie werden in Paperless angelegt und verknüpfen sich beim ersten Login. Das Client-Secret steht im Secret <code>paperless-oidc</code> (<code>secretGenerator</code>) und mit gleichem Wert am Provider in Authentik.</li>
 <li><strong>Gotenberg</strong>: Paperless schickt seine Dateien an die LibreOffice-Route, die Chromium-Routen sind mit <code>CHROMIUM_DISABLE_ROUTES=1</code> abgeschaltet und antworten mit 404. Zusätzlich läuft Chromium ohne JavaScript, und die Allowlist <code>^file:///tmp/</code> ist mit <code>^</code> verankert: Ein Muster ohne Anker trifft an jeder Stelle der URL, eine URL wie <code>http://fremd.example/?x=file:///tmp/</code> käme damit durch und umgeht zugleich <code>--chromium-deny-private-ips</code> und <code>--chromium-deny-public-ips</code>. Werden die Routen wieder eingeschaltet, bleibt die Allowlist eng.</li>
+<li><strong>Netzwerk</strong>: Datenbank und Broker hören seit dem Umzug in eigene Releases auf je einem Service im Namespace, nicht mehr nur auf <code>localhost</code> des Anwendungspods. Die NetworkPolicies <code>paperless-postgres</code> und <code>paperless-redis</code> in <a href="networkpolicy.yaml" >networkpolicy.yaml</a> lassen deshalb nur den Paperless-Pod an Port 5432 beziehungsweise 6379 (pyrox/k3s-prod#1824). Ein weiterer clusterinterner Nutzer, etwa ein CronJob, braucht dort eine eigene Regel; ohne sie läuft er in einen Timeout.</li>
 <li><strong>Speicher</strong>: Alle persistenten Daten (Dokumente, Datenbank, Redis) liegen auf Longhorn-Volumes.</li>
-<li><strong>Updates</strong>: Keel ist für paperless abgeschaltet. Die beweglichen Tags von PostgreSQL, Redis, Gotenberg und pgautoupgrade sind per Digest gepinnt, Renovate schlägt neue Builds und Versionen als PR vor. PostgreSQL steht auf <code>18-trixie</code>, nicht auf <code>18</code>: Die Sortierung von Text hängt an der glibc-Version, und der Tag <code>18</code> wandert mit dem nächsten Debian-Release auf eine neue glibc, was ein <code>REINDEX</code> verlangt. Keel hatte den Pod für jeden Neubau desselben Tags neu gestartet und dabei Longhorn-Rebuilds hängen lassen.</li>
+<li><strong>Updates</strong>: Keel ist für paperless abgeschaltet. Die beweglichen Tags von Gotenberg, PostgreSQL und Redis sind per Digest gepinnt, Renovate schlägt neue Builds und Versionen als PR vor. PostgreSQL steht auf <code>18.7-trixie</code>, nicht auf <code>18</code>: Die Sortierung von Text hängt an der glibc-Version, und der Tag <code>18</code> wandert mit dem nächsten Debian-Release auf eine neue glibc, was ein <code>REINDEX</code> verlangt. Keel hatte den Pod für jeden Neubau desselben Tags neu gestartet und dabei Longhorn-Rebuilds hängen lassen.</li>
 <li><strong>Version 3</strong>: <code>PAPERLESS_DBENGINE</code> muss gesetzt sein. Die Standards von v3 gelten bewusst: Archivdateien entstehen nur für Dokumente ohne Textebene (<code>PAPERLESS_ARCHIVE_FILE_GENERATION=auto</code>), Duplikate werden in der Oberfläche markiert statt abgewiesen. Volltextsuche nach Notizen und benutzerdefinierten Feldern braucht seit v3 die Präfixe <code>notes.note:</code> und <code>custom_fields.value:</code>.</li>
 </ul>
+
+<h3 class="relative group">Datenbank und Broker
+    <div id="datenbank-und-broker" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#datenbank-und-broker" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>PostgreSQL und Redis sind am 13.12.2026 aus dem Pod der Anwendung in eigene Releases der
+<a href="https://github.com/CloudPirates-io/helm-charts"  target="_blank" rel="noreferrer">CloudPirates-Charts</a>, konfiguriert über
+<code>values-database.yaml</code> und <code>values-redis.yaml</code>. Teil von pyrox/k3s-prod#1249, Vorbild ist HedgeDoc
+(<code>apps/hedgedoc/README.md</code>).</p>
+<table>
+	<thead>
+			<tr>
+					<th>Instanz</th>
+					<th>Form</th>
+					<th>Image</th>
+					<th>Volume</th>
+					<th>Zustand</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>paperless-postgres</code></td>
+					<td>CloudPirates <code>postgres</code></td>
+					<td><code>18.7-trixie</code></td>
+					<td><code>paperless-db-v2</code></td>
+					<td>produktiv seit 13.12.2026</td>
+			</tr>
+			<tr>
+					<td><code>paperless-redis</code></td>
+					<td>CloudPirates <code>redis</code></td>
+					<td><code>8.12.2</code></td>
+					<td><code>paperless-redis-v2</code></td>
+					<td>produktiv seit 13.12.2026</td>
+			</tr>
+			<tr>
+					<td>Container <code>postgres</code> im Deployment</td>
+					<td>app-template</td>
+					<td><code>18-trixie</code></td>
+					<td><code>paperless-db</code></td>
+					<td>entfernt, Volume bis zum Rückbau</td>
+			</tr>
+			<tr>
+					<td>Container <code>redis</code> im Deployment</td>
+					<td>app-template</td>
+					<td><code>8.12</code></td>
+					<td><code>paperless-redis</code></td>
+					<td>entfernt, Volume bis zum Rückbau</td>
+			</tr>
+	</tbody>
+</table>
+<p>Der Grund für den Umbau war nicht die Version, sondern die Kopplung: Jeder Rollout der Anwendung startete
+Datenbank und Broker mit neu, und bei <code>imagePullPolicy: IfNotPresent</code> auf einem rollenden Tag entschied
+damit der Image-Cache der Node, welche Version hochkam. Jetzt startet die Datenbank nur noch, wenn sie
+selbst angefasst wird. Probes, SecurityContext, Service und Secret kommen aus den Charts statt aus den
+Werten dieses Repositories.</p>
+<p>Das Image der Datenbank wechselte dabei nicht: Der Digest, den der Container fuhr, ist der Build von
+18.7-trixie. Gepinnt ist er als <code>18.7-trixie</code> wie in den übrigen PostgreSQL-Releases, damit Renovate den
+Patchstand sichtbar hebt und nicht nur den Digest.</p>
+<p>Die Datenbank zog per logischem Dump auf das leere Volume, nicht durch Übernahme des
+Datenverzeichnisses: Der Chart legt den Benutzer für den Metrik-Exporter nur bei leerem Datenverzeichnis
+an, und den braucht Stufe 2 von pyrox/k3s-prod#1249. Besitzer und Superuser der Instanz bleibt <code>paperless</code>
+mit demselben Passwort, damit der Cutover nicht zugleich ein Passwortwechsel war.</p>
+<p>Redis zog ohne Übernahme auf ein leeres Volume. Der alte Container schreibt nur ein RDB-Abbild, kein
+<code>appendonlydir</code>; eine Übernahme wäre also an <code>appendonly no</code> gebunden, und das Rezept der anderen Apps
+(<code>appendonly yes</code>) würde das Abbild still ignorieren und mit leerem Keyspace starten. Der Inhalt sind 16
+Schlüssel mit wartenden Aufgaben und ihren Ergebnissen, nicht die Dokumente; der consume-Ordner wird neu
+gelesen. Ein Volume behält die Instanz trotzdem, damit ein Neustart wartende Aufgaben nicht verwirft, wie
+heute auch.</p>
+<p>Anders als auf <code>localhost</code> ist der Broker nach dem Umzug im Namespace erreichbar und bekommt deshalb ein
+Passwort. Es steht nicht im Repository, sondern in einem von Hand angelegten Secret <code>paperless-redis</code> mit
+dem Schlüssel <code>redis-password</code>, auf das <code>auth.existingSecret</code> zeigt (wie bei <code>nextcloud-redis</code>). Das Secret
+muss vor dem ersten Sync dieses Verzeichnisses vorhanden sein, sonst bleibt der Pod in
+<code>CreateContainerConfigError</code> stehen. Ohne <code>existingSecret</code> würde der Chart das Passwort per
+<code>randAlphaNum 16</code> rendern, und weil Argo CD mit <code>kustomize --enable-helm</code> ohne Clusterzugriff rendert, ist
+sein <code>lookup</code> leer: Das Passwort wäre bei jedem Sync ein anderes.</p>
+<p>Der Init-Container <code>dbupgrade</code> mit <code>pgautoupgrade</code>, der bis zum Umzug bei jedem Podstart lief und ein
+Major-Update des Datenverzeichnisses anhob, steht jetzt als <code>pgautoupgrade</code> unter <code>initContainers</code> des
+Releases, als UID 999 statt als root. Auf einem Verzeichnis, das schon auf dem Major des Images steht, endet
+er sofort. Sein Tag steht auf demselben Major wie der Server, Renovate hebt beide in einem PR, und
+<code>allowedVersions</code> in <code>renovate.json5</code> begrenzt den Major auf das, was die Anwendung freigibt (Stand
+13.12.2026: unter 19).</p>
+<p><code>shared_buffers</code> bleibt beim Chart-Standard von 128 MB. Die Datenbank hält 31 MB in 77 Tabellen und passt
+damit vollständig hinein; Paperless steht deshalb nicht in der Liste der Instanzen, deren Cache die
+Erhebung vom 25.11.2026 heben musste (pyrox/k3s-prod#1423).</p>
+
+<h4 class="relative group">Ablauf des Cutovers, wie er gelaufen ist
+    <div id="ablauf-des-cutovers-wie-er-gelaufen-ist" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ablauf-des-cutovers-wie-er-gelaufen-ist" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<ol>
+<li>Pull Request 1 (pyrox/k3s-prod#1810): Beide Releases liefen leer neben der Anwendung mit, die Anwendung
+sprach weiter ihre Container über <code>localhost</code> an. Das neue Datenbank-Volume ist dynamisch bereitgestellt
+und trägt die Longhorn-Gruppen <code>default</code> und <code>hourly</code> wie das Volume, das es ersetzt.</li>
+<li>Fenster am 13.12.2026: Erst der Blick auf die Warteschlange, <code>llen celery</code> war 0 und der consume-Ordner
+leer. Dann <code>ALTER DATABASE paperless SET default_transaction_read_only = on</code> auf der alten Instanz und
+<code>pg_terminate_backend</code> für die bestehenden Verbindungen, weil die Einstellung erst bei einer neuen
+Verbindung greift. Ein <code>kubectl scale</code> auf 0 hilft nicht, weil Argo CD mit <code>selfHeal</code> arbeitet. Dann
+<code>pg_dump | psql -h paperless-postgres</code> aus dem alten Container heraus, also von Pod zu Pod; das Passwort
+kam aus <code>$POSTGRES_PASSWORD</code> des Pods und stand in keinem Befehl.</li>
+<li>Verglichen wurden Datenbank-Collation, Tabellenzahl, Zeilen-, Index- und Constraint-Zahl je Tabelle, die
+Spalten- und Index-Collations, der Stand jeder Sequenz und eine Inhaltsprüfsumme je Tabelle
+(<code>md5(string_agg(md5(t::text) … collate &quot;C&quot;))</code>, damit die Ordnung nicht von der libc abhängt; <code>timezone</code>,
+<code>datestyle</code> und <code>extra_float_digits</code> dafür in beiden Sitzungen gleich gesetzt). 642 Inventarzeilen,
+77 Tabellen und 21 097 Zeilen, alles gleich; die Größe fiel von 31 auf 28 MB, weil der Restore ohne
+Bloat neu aufbaut.</li>
+<li>Pull Request 3: Container <code>postgres</code> und <code>redis</code>, der Init-Container <code>dbupgrade</code> und die Volumes
+<code>paperless-db</code> und <code>paperless-redis</code> aus <code>values.yaml</code> heraus, <code>PAPERLESS_DBHOST</code> auf
+<code>paperless-postgres</code> und <code>PAPERLESS_REDIS</code> auf <code>paperless-redis</code> mit Passwort aus dem Secret.</li>
+<li>Offen: PVC und PV <code>paperless-db</code> und <code>paperless-redis</code> entfernen. Die Longhorn-Volumes bleiben wegen
+<code>persistentVolumeReclaimPolicy: Retain</code> als losgelöste Volumes bestehen und werden dort von Hand
+aufgeräumt.</li>
+</ol>
+<p>Für einen Rückweg auf das Altvolume ist die Einstellung aus Schritt 2 im Datenverzeichnis gespeichert
+(<code>pg_db_role_setting</code>) und mit <code>ALTER DATABASE paperless RESET default_transaction_read_only</code> zu lösen,
+sonst nimmt die alte Instanz keine Schreibzugriffe an.</p>
+
+<h4 class="relative group">Metriken von Datenbank und Broker
+    <div id="metriken-von-datenbank-und-broker" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#metriken-von-datenbank-und-broker" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Beide Releases tragen seit Stufe 2 von pyrox/k3s-prod#1249 einen Exporter als Sidecar
+(<code>metrics.enabled</code> in <code>values-database.yaml</code> und <code>values-redis.yaml</code>). Den ServiceMonitor bringen beide
+Charts mit, er braucht nur <code>metrics.serviceMonitor.enabled</code>; umbenannt wird nur der Job, vom Namen des
+Metrik-Service nach dem des Release. Alarme <code>PaperlessPostgresDown</code>, <code>PaperlessPostgresMetricsMissing</code>,
+<code>PaperlessRedisDown</code> und <code>PaperlessRedisMetricsMissing</code>, alle <code>warning</code>, in
+<a href="prometheus-rules.yaml" >prometheus-rules.yaml</a>. Schwellwerte für Verbindungen, Cache und Redis-Speicher
+stehen noch aus, sie kommen aus Messwerten in pyrox/k3s-prod#1686.</p>
+<p>Der PostgreSQL-Exporter meldet sich als <code>paperless</code> an, dem Bootstrap-Superuser dieser Instanz. Das Chart
+setzt <code>DATA_SOURCE_NAME</code> fest aus <code>auth.username</code>, und diese Umgebungsvariable gewinnt im Exporter gegen
+<code>--datasource.uri</code>; über <code>metrics.args</code> ist also kein Benutzer mit Leserechten zu erreichen. Ein solcher
+bräuchte einen eigenen Exporter in <code>extraContainers</code> samt eigenem Service und ServiceMonitor. Am
+14.12.2026 so entschieden wie bei crowdsec, parsedmarc und mastodon: Der Verkehr verlässt den Pod nicht,
+und der Exporter hat ohnehin dasselbe Secret eingebunden wie PostgreSQL selbst. Der Redis-Exporter nutzt
+dasselbe Passwort wie Redis (<code>auth.metrics</code> steht im Chart auf <code>true</code>), der Broker braucht also keine
+zweite Zugangskennung. Die NetworkPolicies lassen Prometheus auf 9187 und 9121 zu.</p>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>
@@ -1770,14 +1932,14 @@ Diese Paperless-ngx-Instanz besteht aus mehreren Komponenten:</p>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/hx53-de/readme/">
+              href="/posts/homelab/k3s-prod/apps/mastodon/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;hx53.de
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Mastodon
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-13T18:01:16&#43;01:00">13 Dezember 2026</time>
               </span>
             
           
@@ -1786,14 +1948,14 @@ Diese Paperless-ngx-Instanz besteht aus mehreren Komponenten:</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/localkit/readme/">
+              href="/posts/homelab/k3s-prod/apps/music-assistant/readme/">
               <span class="leading-6">
-                Localkit&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Music Assistant&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-21T22:34:39&#43;01:00">21 November 2026</time>
+                <time datetime="2026-12-15T00:16:48&#43;01:00">15 Dezember 2026</time>
               </span>
             
           
