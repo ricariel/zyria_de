@@ -9,15 +9,45 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Tue, 15 Dec 2026 00:19:59 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/gitops/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 15 Dec 2026 14:07:57 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/gitops/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>k3s-prod: Kubernetes Cluster Konfiguration und Anwendungsbereitstellung</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/</link>
-      <pubDate>Tue, 15 Dec 2026 00:19:59 +0100</pubDate>
+      <pubDate>Tue, 15 Dec 2026 13:54:27 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/</guid>
       <description>Zentrale Verwaltung eines k3s-Clusters und seiner Anwendungen mit ArgoCD, Helm und Kustomize.</description>
+      
+    </item>
+    
+    <item>
+      <title>Matrix</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</link>
+      <pubDate>Tue, 15 Dec 2026 10:38:36 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</guid>
+      <description>Diese Anwendung stellt einen Matrix-Homeserver (Synapse) mit Web-Client und Administrationsoberfläche aus dem offiziellen ESS-Chart bereit.</description>
+      
+    </item>
+    
+    <item>
+      <title></title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</link>
+      <pubDate>Tue, 15 Dec 2026 09:10:27 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</guid>
+      <description>&lt;h1 class=&#34;relative group&#34;&gt;cve-dashboard&#xA;    &lt;div id=&#34;cve-dashboard&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cve-dashboard&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Liefert die Übersicht der bekannten CVEs über alle Umgebungen als statische&#xA;Seite aus, erreichbar unter &lt;code&gt;cve.&amp;lt;domain&amp;gt;&lt;/code&gt;. Vorher lag sie nur als lokale Datei&#xA;auf einem Arbeitsplatzrechner und war per &lt;code&gt;file://&lt;/code&gt; zu öffnen.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Aufbau&#xA;    &lt;div id=&#34;aufbau&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#aufbau&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;components/static-site&lt;/code&gt; mit &lt;code&gt;nginx/nginx-unprivileged&lt;/code&gt; und git-sync, wie bei&#xA;den übrigen statischen Seiten. Der Inhalt kommt aus einem eigenen,&#xA;&lt;strong&gt;privaten&lt;/strong&gt; Repository, in das der Übersichtslauf seine Ausgabe pusht:&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>Mastodon</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</link>
+      <pubDate>Tue, 15 Dec 2026 08:10:43 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</guid>
+      <description>Mastodon ist eine Open-Source-Alternative zu kommerziellen sozialen Netzwerken. Es ermöglicht Benutzern, eigene, unabhängige Server (Instanzen) zu betreiben, die über das ActivityPub-Protokoll miteinander kommunizieren können (Föderation).</description>
       
     </item>
     
@@ -38,16 +68,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/paperless/readme/</guid>
       <description>This document describes the Paperless-ngx deployment, a document management system that transforms physical documents into searchable digital archives.</description>
-      
-    </item>
-    
-    <item>
-      <title>Mastodon</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</link>
-      <pubDate>Sun, 13 Dec 2026 18:01:16 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/</guid>
-      <description>Mastodon ist eine Open-Source-Alternative zu kommerziellen sozialen Netzwerken. Es ermöglicht Benutzern, eigene, unabhängige Server (Instanzen) zu betreiben, die über das ActivityPub-Protokoll miteinander kommunizieren können (Föderation).</description>
       
     </item>
     
@@ -82,16 +102,6 @@
     </item>
     
     <item>
-      <title>Matrix</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</link>
-      <pubDate>Wed, 09 Dec 2026 02:55:31 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</guid>
-      <description>Diese Anwendung stellt einen Matrix-Homeserver (Synapse) mit Web-Client und Administrationsoberfläche aus dem offiziellen ESS-Chart bereit.</description>
-      
-    </item>
-    
-    <item>
       <title>Plex Media Server</title>
       <link>https://zyria.de/posts/homelab/k3s-prod/apps/plex/readme/</link>
       <pubDate>Wed, 09 Dec 2026 02:42:48 +0100</pubDate>
@@ -118,16 +128,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-c/readme/</guid>
       <description>Ein Pod baut einen WireGuard-Tunnel zum WireGuard-Server im CDP-Cluster auf und annonciert die Adressbereiche des CDP-Tailnets via Headscale ins eigene Tailnet.</description>
-      
-    </item>
-    
-    <item>
-      <title></title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</link>
-      <pubDate>Mon, 07 Dec 2026 15:24:30 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/cve-dashboard/readme/</guid>
-      <description>&lt;h1 class=&#34;relative group&#34;&gt;cve-dashboard&#xA;    &lt;div id=&#34;cve-dashboard&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#cve-dashboard&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Liefert die Übersicht der bekannten CVEs über alle Umgebungen als statische&#xA;Seite aus, erreichbar unter &lt;code&gt;cve.&amp;lt;domain&amp;gt;&lt;/code&gt;. Vorher lag sie nur als lokale Datei&#xA;auf einem Arbeitsplatzrechner und war per &lt;code&gt;file://&lt;/code&gt; zu öffnen.&lt;/p&gt;&#xA;&#xA;&lt;h2 class=&#34;relative group&#34;&gt;Aufbau&#xA;    &lt;div id=&#34;aufbau&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#aufbau&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;components/static-site&lt;/code&gt; mit &lt;code&gt;nginx/nginx-unprivileged&lt;/code&gt; und git-sync, wie bei&#xA;den übrigen statischen Seiten. Der Inhalt kommt aus einem eigenen,&#xA;&lt;strong&gt;privaten&lt;/strong&gt; Repository, in das der Übersichtslauf seine Ausgabe pusht:&lt;/p&gt;</description>
       
     </item>
     

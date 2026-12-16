@@ -299,15 +299,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-15T00:19:59\u002b01:00",
-    "datePublished": "2026-12-15T00:19:59\u002b01:00",
+    "dateCreated": "2026-12-15T13:54:27\u002b01:00",
+    "datePublished": "2026-12-15T13:54:27\u002b01:00",
     
-    "dateModified": "2026-12-15T00:19:59\u002b01:00",
+    "dateModified": "2026-12-15T13:54:27\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/",
-    "wordCount": "1463"
+    "wordCount": "1440"
   }]
   </script>
 
@@ -1332,10 +1332,6 @@ nicht selbst anlegt: <code>default</code>, <code>kube-public</code>, <code>kube-
 					<td>Verteilter Blockspeicher für persistente Volumes</td>
 			</tr>
 			<tr>
-					<td><strong>Keel</strong></td>
-					<td>Ohne Aufgabe: kein Workload trägt mehr Annotationen, Images pinnt Renovate per Digest</td>
-			</tr>
-			<tr>
 					<td><strong>Renovate</strong></td>
 					<td>Hebt Chart- und Image-Versionen in diesem Repository</td>
 			</tr>
@@ -1427,11 +1423,6 @@ Verzeichnisses.</p>
 					<td><a href="apps/system-upgrade-controller/" ><code>system-upgrade-controller</code></a></td>
 					<td>ja</td>
 					<td>Aktualisiert k3s auf den Knoten</td>
-			</tr>
-			<tr>
-					<td><a href="apps/keel/" ><code>keel</code></a></td>
-					<td>ja</td>
-					<td>Image-Updates per Annotation, derzeit ohne Workload</td>
 			</tr>
 			<tr>
 					<td><a href="apps/argocd/" ><code>argocd</code></a></td>
@@ -1740,26 +1731,6 @@ Verzeichnisses.</p>
 					<td>Veröffentlicht die Oberfläche eines Wechselrichter-Auslesegeräts</td>
 			</tr>
 			<tr>
-					<td><a href="apps/ace1500/" ><code>ace1500</code></a></td>
-					<td>—</td>
-					<td>MQTT-Themenabbildung für einen Zendure-Speicher</td>
-			</tr>
-			<tr>
-					<td><a href="apps/sf1200/" ><code>sf1200</code></a></td>
-					<td>—</td>
-					<td>Dasselbe für den Solarflow Hub 1200</td>
-			</tr>
-			<tr>
-					<td><a href="apps/sf2000/" ><code>sf2000</code></a></td>
-					<td>—</td>
-					<td>Dasselbe für den Hub 2000</td>
-			</tr>
-			<tr>
-					<td><a href="apps/sf2000-2/" ><code>sf2000-2</code></a></td>
-					<td>—</td>
-					<td>Zweiter Hub 2000</td>
-			</tr>
-			<tr>
 					<td><a href="apps/music-assistant/" ><code>music-assistant</code></a></td>
 					<td>—</td>
 					<td>Musikwiedergabe im Haus</td>
@@ -1781,6 +1752,9 @@ Verzeichnisses.</p>
 			</tr>
 	</tbody>
 </table>
+<p>Die MQTT-Themenabbildungen der Zendure-Speicher (<code>ace1500</code>, <code>sf1200</code>, <code>sf2000</code>,
+<code>sf2000-2</code>) sind entfernt. Ihre letzte Fassung steht in der Git-Historie unter
+<code>apps/ARCHIVE/</code>, etwa mit <code>git show 5aafff97:apps/ARCHIVE/sf2000/values.yaml</code>.</p>
 
 <h4 class="relative group">Webseiten
     <div id="webseiten" class="anchor"></div>

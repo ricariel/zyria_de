@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-18T07:10:10+02:00">
-		<meta property="article:modified_time" content="2026-12-15T00:12:25+01:00">
+		<meta property="article:modified_time" content="2026-12-15T09:34:28+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Mail">
 		<meta property="article:tag" content="Postfix">
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-18T07:10:10\u002b02:00",
     "datePublished": "2025-10-18T07:10:10\u002b02:00",
     
-    "dateModified": "2026-12-15T00:12:25\u002b01:00",
+    "dateModified": "2026-12-15T09:34:28\u002b01:00",
     
     "keywords": ["kubernetes","mail","postfix","dovecot"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/mailstack/readme/",
-    "wordCount": "8605"
+    "wordCount": "8648"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-18T07:10:10&#43;02:00">18 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-15T00:12:25&#43;01:00">Aktualisiert: 15 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>8605 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-18T07:10:10&#43;02:00">18 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-15T09:34:28&#43;01:00">Aktualisiert: 15 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>8648 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1645,6 +1645,16 @@ beziehungsweise die Registry der Forgejo-Instanz bezogen.</p>
 					<td><code>RspamdBayesNotLearning</code></td>
 					<td>warning</td>
 					<td>Bayes-Statistik seit zwei Tagen unverändert</td>
+			</tr>
+			<tr>
+					<td><code>RspamdMapRuleMatchesEverything</code></td>
+					<td>critical</td>
+					<td>ein Map-Symbol trifft mindestens 80 % der Mails mit bestandenem DMARC in sechs Stunden (bei mindestens 10 Mails); Schwelle gemessen am 15.12.2026: 95. Perzentil 0,17 bis 0,27, Maximum 0,5 (pyrox/rspamd-docker#127)</td>
+			</tr>
+			<tr>
+					<td><code>RspamdMapWatchStale</code></td>
+					<td>warning</td>
+					<td><code>crashwatch</code> liest die rspamd-History seit über einer Stunde nicht</td>
 			</tr>
 			<tr>
 					<td><code>PostfixShowqUnavailable</code></td>
