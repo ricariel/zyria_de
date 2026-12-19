@@ -45,6 +45,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</loc>
+    <lastmod>2026-12-18T13:08:54+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/</loc>
     <lastmod>2026-12-15T13:54:27+01:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -161,12 +167,6 @@
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/rustdesk/readme/</loc>
     <lastmod>2026-12-07T09:26:09+01:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</loc>
-    <lastmod>2026-12-07T08:08:36+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/prometheus/readme/</loc>
-    <lastmod>2026-12-15T14:07:57+01:00</lastmod>
+    <lastmod>2026-12-18T12:25:01+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -616,7 +616,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/longhorn/readme/</loc>
-    <lastmod>2026-12-14T14:51:27+01:00</lastmod>
+    <lastmod>2026-12-18T12:11:19+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
