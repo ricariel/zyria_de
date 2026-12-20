@@ -95,3 +95,10 @@ repos:
       - id: no-infra-leaks
         # Blogartikel bleiben draussen, dort stehen Beispieladressen.
         exclude: ^content/
+      # Findet Kundenbegriffe in jeder Textdatei, beim Commit und beim Push.
+      # Die Liste steht in .git/info/forbidden-terms und damit im Checkout,
+      # nicht im Repository; ohne die Datei endet der Hook grün, in der CI
+      # also immer. Freigegeben sind nur Ehrenamt und eigene Hostnamen, die
+      # Gegenstand der Seite sind.
+      - id: forbid-terms
+        args: ['--allow', '(?i)^(thw|marburg|addc)$']

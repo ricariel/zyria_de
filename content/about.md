@@ -122,7 +122,7 @@ Als **Projektleiter** und **Experte** habe ich eine Vielzahl von Projekten in un
 * **Server & Dienste:** Microsoft AD, Samba AD DC, Openldap, Kerberos, Apache2, Postfix, Dovecot, Rspamd, Exim, Bind9, PowerDNS, Unbound
 * **Automatisierung & Cloud:** Kubernetes (K3s, Helm, Argo CD, Longhorn, Traefik, MetalLB), Podman, Docker, Saltstack, Chef, Ansible (Rollen, Collections, Semaphore), Renovate, pre-commit, Cloud Setups (Google Cloud, Azure, Hetzner)
 * **Sicherheit & Netzwerk:** Genua Firewall, IPFire, Opensense, PFSense, nftables, IPv6, VPN (Strongswan, Openvpn, WireGuard)
-* **Sonstiges:** Git, Forgejo, GitLab CI, Subversion, Hugo, Microsoft Office Suite, JTL-Shop, Magento, Dokuwiki, Mediawiki
+* **Sonstiges:** Git, Forgejo, GitLab CI, Subversion, Hugo, Microsoft Office Suite, JTL-Shop, Magento, Dokuwiki, Mediawiki <!-- infra-leak-ok: tools I have worked with, listed on purpose -->
 
 #### Branchen- & Themenfokus
 

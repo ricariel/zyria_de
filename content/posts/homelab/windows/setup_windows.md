@@ -18,5 +18,5 @@ tags:
 - Ansible laufen lassen (Neustarts notwendig und werden nicht durch Ansible
   ausgeführt. Einfach solange, bis es durchläuft)
 
-- Wawi testen
-- Rechner ausliefern und mit dem Endnutzer einrichten (Wawi, Mail, Browser)
+- Anwendungen testen
+- Rechner ausliefern und mit dem Endnutzer einrichten (Anwendungen, Mail, Browser)
