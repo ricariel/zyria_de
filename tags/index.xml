@@ -9,7 +9,27 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Sun, 20 Dec 2026 01:31:12 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 10:48:29 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Homelab</title>
+      <link>https://zyria.de/tags/homelab/</link>
+      <pubDate>Sun, 20 Dec 2026 10:48:29 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/homelab/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Windows</title>
+      <link>https://zyria.de/tags/windows/</link>
+      <pubDate>Sun, 20 Dec 2026 10:48:29 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/tags/windows/</guid>
+      <description></description>
+      
+    </item>
     
     <item>
       <title>Argocd</title>
@@ -37,16 +57,6 @@
       <pubDate>Sat, 19 Dec 2026 22:54:02 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/helm/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Homelab</title>
-      <link>https://zyria.de/tags/homelab/</link>
-      <pubDate>Sat, 19 Dec 2026 22:54:02 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/homelab/</guid>
       <description></description>
       
     </item>
@@ -427,16 +437,6 @@
       <pubDate>Wed, 14 Oct 2026 14:11:08 +0200</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/tags/vpn/</guid>
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Windows</title>
-      <link>https://zyria.de/tags/windows/</link>
-      <pubDate>Wed, 14 Oct 2026 14:11:08 +0200</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/tags/windows/</guid>
       <description></description>
       
     </item>
