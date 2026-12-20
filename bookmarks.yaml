@@ -1,8 +1,6 @@
 ---
 - Privat:
   - Neuer Ordner:
-    - title: Entwickler-Dokumentationen und technische Hilfen für JTL-Produkte
-      url: https://www.jtl-software.de/hilfecenter/entwickler-dokumentation
     - title: Login | Lexware
       url: https://app.lexoffice.de/sign-in/authenticate?redirect=%2Ffis%2Folb4%2F%23%2Ftransactionswop%2Fcd67e3bd-5d49-46a3-a167-6cea4ecd6664%3Fassignments%3Dfalse
     - title: https://app.lexoffice.de/fis/olb4/#/transactionswop/c821386f-67ad-4890-a2b9-344995d02b31?assignments=false
@@ -382,8 +380,6 @@
       url: https://www.lexoffice.de/service/vorlage-eigenbeleg-ersatzbeleg/
     - title: Kostenloser Antivirenproxy schützt vor Webangriffen | heise Security
       url: http://www.heise.de/security/artikel/Kostenloser-Antivirenproxy-schuetzt-vor-Webangriffen-1015088.html
-    - title: Kundencenter JTL-Software-GmbH
-      url: https://kundencenter.jtl-software.de/
     - title: Kurzanleitung VNC via SSH-Tunnel
       url: http://www.cs.uni-potsdam.de/ti/lehre/05-ALuP-I/anleitung_vncssh.html
     - title: LDAP Authentication In Linux
@@ -434,8 +430,6 @@
       url: http://www.linux-magazin.de/Ausgaben/2002/04/Zentrale-Meldestelle
     - title: mitp-Verlag | Der Onlineshop für IT, Business und Fotografie
       url: https://www.mitp.de/index.php?&redirected=1
-    - title: "Mozilla Observatory :: Scan Results for casa-due-pur.de"
-      url: https://observatory.mozilla.org/analyze/casa-due-pur.de#third-party
     - title: "Multiboot USB-Stick: Desinfec't 2014 einrichten - Good to Know Database"
       url: http://www.gtkdb.de/index_7_2587.html
     - title: 'Multiboot USB-Stick: USB-Stick vorbereiten - Good to Know Database'
@@ -578,8 +572,6 @@
       url: https://www.brentozar.com/archive/2012/01/sql-server-databases-on-network-shares-nas/
     - title: SSH_VPN - Community Ubuntu Documentation
       url: https://help.ubuntu.com/community/SSH_VPN
-    - title: 'SSL Server Test: www.casa-due-pur.de (Powered by Qualys SSL Labs)'
-      url: https://www.ssllabs.com/ssltest/analyze.html?d=www.casa-due-pur.de
     - title: SSL/TLS Server Test of www.zyria.de
       url: https://www.htbridge.com/ssl/?id=Kp80f7ZN
     - title: strimpak/dragndrop_attachments
