@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-30T17:24:46+02:00">
-		<meta property="article:modified_time" content="2026-12-18T12:11:19+01:00">
+		<meta property="article:modified_time" content="2026-12-20T00:32:41+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Longhorn">
 		<meta property="article:tag" content="Storage">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-30T17:24:46\u002b02:00",
     "datePublished": "2025-09-30T17:24:46\u002b02:00",
     
-    "dateModified": "2026-12-18T12:11:19\u002b01:00",
+    "dateModified": "2026-12-20T00:32:41\u002b01:00",
     
     "keywords": ["kubernetes","longhorn","storage"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/longhorn/readme/",
-    "wordCount": "2936"
+    "wordCount": "2968"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-18T12:11:19&#43;01:00">Aktualisiert: 18 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2936 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-30T17:24:46&#43;02:00">30 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-20T00:32:41&#43;01:00">Aktualisiert: 20 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2968 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1386,7 +1386,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <p><strong>Netzwerk-Policies</strong>: Es werden automatisch Netzwerk-Policies für k3s erstellt, um den Traffic zwischen den Longhorn-Komponenten zu kontrollieren.</p>
 </li>
 <li>
-<p><strong>Metriken</strong>: <code>networkpolicy-prometheus.yaml</code> lässt zusätzlich den Prometheus-Server an Port 9500 der longhorn-manager. Den Scrape-Job dazu definiert <code>apps/prometheus/values.yaml</code>.</p>
+<p><strong>Metriken</strong>: <code>networkpolicy-prometheus.yaml</code> lässt zusätzlich den Prometheus-Server an Port 9500 der longhorn-manager. Den Scrape-Job dazu definiert <code>apps/prometheus/values.yaml</code>. Laufende Rebuilds sind nur über <code>longhorn_engine_rebuild_progress</code> zu sehen: Ein Ersatzreplikat läuft als zusätzliches mit, das Volume bleibt dabei <code>healthy</code>. Der Alarm <code>LonghornRebuildStorm</code> und das Verlaufspanel des Dashboards werten deshalb diese Metrik aus.</p>
 </li>
 <li>
 <p><strong>Ingress</strong>: Der Zugriff auf die Longhorn-Weboberfläche wird über einen Ingress mit einem Hostnamen ermöglicht. Der Zugriff ist durch eine Middleware auf Traefik-Ebene auf lokale Netzwerke beschränkt und liegt hinter der Authentik-Anmeldung (<code>kube-system-authentik</code>). Weil Longhorn keine eigene Anmeldung hat, prüft ein eigener Proxy-Provider <code>Longhorn</code> (Modus <code>forward_single</code>, nur Admins) am eingebetteten Outpost von Authentik den Zugriff, nicht der Domain-Provider, der jedes Authentik-Konto durchlässt.</p>
