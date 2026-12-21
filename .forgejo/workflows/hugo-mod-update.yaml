@@ -34,10 +34,10 @@ on:
         required: false
         default: 'true'
       hugo-version:
-        description: 'Hugo version'
+        description: "Hugo version or 'latest'; empty = the version pinned in the action"
         type: string
         required: false
-        default: 'latest'
+        default: ''
 
 jobs:
   hugo-mod-update:
