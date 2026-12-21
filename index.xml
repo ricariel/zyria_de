@@ -9,7 +9,7 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Sun, 20 Dec 2026 10:48:29 +0100</lastBuildDate><atom:link href="https://zyria.de/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 20:15:10 +0100</lastBuildDate><atom:link href="https://zyria.de/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Erste Hilfe</title>
@@ -62,6 +62,16 @@
     </item>
     
     <item>
+      <title>Matrix</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</link>
+      <pubDate>Sun, 20 Dec 2026 19:37:56 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</guid>
+      <description>Diese Anwendung stellt einen Matrix-Homeserver (Synapse) mit Web-Client und Administrationsoberfläche aus dem offiziellen ESS-Chart bereit.</description>
+      
+    </item>
+    
+    <item>
       <title>Setup Windows Client</title>
       <link>https://zyria.de/posts/homelab/windows/setup_windows/</link>
       <pubDate>Sun, 20 Dec 2026 10:48:29 +0100</pubDate>
@@ -88,16 +98,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</guid>
       <description>OpenObserve speichert die Container-Logs, die Fluent Bit einliefert, 90 Tage lang auf einem Longhorn-Volume, macht sie durchsuchbar und liefert die Traefik-Access-Logs für ein Replay in CrowdSec. Anmeldung per Single Sign-on über Dex und Authentik.</description>
-      
-    </item>
-    
-    <item>
-      <title>Matrix</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</link>
-      <pubDate>Tue, 15 Dec 2026 10:38:36 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</guid>
-      <description>Diese Anwendung stellt einen Matrix-Homeserver (Synapse) mit Web-Client und Administrationsoberfläche aus dem offiziellen ESS-Chart bereit.</description>
       
     </item>
     

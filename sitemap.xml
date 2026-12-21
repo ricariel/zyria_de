@@ -45,6 +45,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</loc>
+    <lastmod>2026-12-20T19:37:56+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://zyria.de/posts/homelab/windows/setup_windows/</loc>
     <lastmod>2026-12-20T10:48:29+01:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -65,12 +71,6 @@
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/</loc>
     <lastmod>2026-12-15T13:54:27+01:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/matrix/readme/</loc>
-    <lastmod>2026-12-15T10:38:36+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -148,13 +148,13 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/external-secrets/readme/</loc>
-    <lastmod>2026-12-07T23:24:51+01:00</lastmod>
+    <lastmod>2026-12-20T11:26:31+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/</loc>
-    <lastmod>2026-12-09T02:42:48+01:00</lastmod>
+    <lastmod>2026-12-20T20:15:10+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -496,7 +496,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/mailstack/readme/</loc>
-    <lastmod>2026-12-15T09:34:28+01:00</lastmod>
+    <lastmod>2026-12-20T10:29:07+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/prometheus/readme/</loc>
-    <lastmod>2026-12-20T00:32:41+01:00</lastmod>
+    <lastmod>2026-12-20T11:26:31+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

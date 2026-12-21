@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-07T20:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:modified_time" content="2026-12-20T20:15:10+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Openbao">
 		<meta property="article:tag" content="Secrets">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-07T20:00:00\u002b01:00",
     "datePublished": "2026-12-07T20:00:00\u002b01:00",
     
-    "dateModified": "2026-12-09T02:42:48\u002b01:00",
+    "dateModified": "2026-12-20T20:15:10\u002b01:00",
     
     "keywords": ["kubernetes","openbao","secrets"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/",
-    "wordCount": "607"
+    "wordCount": "2735"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>607 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-20T20:15:10&#43;01:00">Aktualisiert: 20 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2735 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1147,6 +1147,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#erstinbetriebnahme">Erstinbetriebnahme</a></li>
         <li><a href="#zugang">Zugang</a></li>
         <li><a href="#konfiguration-ändern">Konfiguration ändern</a></li>
+        <li><a href="#snapshots">Snapshots</a></li>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#überwachung">Überwachung</a></li>
+        <li><a href="#notfall-raft-verloren-oder-ohne-quorum">Notfall: Raft verloren oder ohne Quorum</a></li>
+        <li><a href="#notfall-cluster-neu-aufgebaut">Notfall: Cluster neu aufgebaut</a></li>
+        <li><a href="#notfall-kein-login-mehr">Notfall: kein Login mehr</a></li>
         <li><a href="#updates">Updates</a></li>
         <li><a href="#seal-schlüssel-tauschen">Seal-Schlüssel tauschen</a></li>
       </ul>
@@ -1173,6 +1179,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#erstinbetriebnahme">Erstinbetriebnahme</a></li>
         <li><a href="#zugang">Zugang</a></li>
         <li><a href="#konfiguration-ändern">Konfiguration ändern</a></li>
+        <li><a href="#snapshots">Snapshots</a></li>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#überwachung">Überwachung</a></li>
+        <li><a href="#notfall-raft-verloren-oder-ohne-quorum">Notfall: Raft verloren oder ohne Quorum</a></li>
+        <li><a href="#notfall-cluster-neu-aufgebaut">Notfall: Cluster neu aufgebaut</a></li>
+        <li><a href="#notfall-kein-login-mehr">Notfall: kein Login mehr</a></li>
         <li><a href="#updates">Updates</a></li>
         <li><a href="#seal-schlüssel-tauschen">Seal-Schlüssel tauschen</a></li>
       </ul>
@@ -1342,7 +1354,10 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <li>Raft-Speicher auf der StorageClass <code>longhorn-local</code> (eine Replik, <code>strict-local</code>), weil Raft selbst repliziert.</li>
 <li>TLS mit einer eigenen CA aus cert-manager (<code>certs.yaml</code>). Pod-zu-Pod und ESO prüfen gegen sie.</li>
 <li>Audit-Log auf stdout, Fluent Bit bringt es nach OpenObserve.</li>
-<li>Keine Route über Traefik. Die NetworkPolicy lässt nur ESO, Prometheus, den Tailscale-Knoten und die OpenBao-Pods selbst an Port 8200.</li>
+<li>Keine Route über Traefik. Die NetworkPolicy lässt nur ESO, Prometheus, Uptime Kuma, den Tailscale-Knoten, den Snapshot- und den Export-Job und die OpenBao-Pods selbst an Port 8200.</li>
+<li>Täglicher Raft-Snapshot per CronJob <code>openbao-snapshot</code> auf das PVC <code>openbao-snapshots</code> (Abschnitt Snapshots).</li>
+<li>Monatlicher Export aller Werte, mit sops für einen age-Schlüssel verschlüsselt, per CronJob <code>openbao-export</code> auf dasselbe PVC (Abschnitt Export).</li>
+<li>Prometheus scrapt alle drei Pods über den Service <code>openbao-internal</code> (<code>servicemonitor.yaml</code>), nicht nur den aktiven; der ServiceMonitor des Charts ist aus, weil er nur <code>openbao-active</code> wählt. Alarmregeln in <code>prometheus-rules.yaml</code>, die für ESO in <code>apps/external-secrets/prometheus-rules.yaml</code> (Abschnitt Überwachung).</li>
 </ul>
 <p>Die Gründe stehen im Plan <code>openbao-secrets</code> des privaten Anweisungs-Repositorys (Abschnitte 3, 4 und 11).</p>
 
@@ -1403,7 +1418,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 <p>Mit einer Replik ausrollen. Der Pod startet auf leerem Speicher und führt <code>selfinit/selfinit.hcl</code> aus. Scheitert ein Request, verweigert er danach jedes Entsperren; dann sein PVC löschen und neu starten.</p>
 </li>
 <li>
-<p>Recovery-Schlüssel erzeugen. Der Self-Init legt keine an, ohne sie gibt es kein neues Root-Token (<code>bao operator generate-root</code>):</p>
+<p>Recovery-Schlüssel erzeugen. Der Self-Init legt keine an, ohne sie gibt es kein neues Root-Token (Notfall: kein Login mehr):</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">bao login -method<span class="o">=</span>oidc
 </span></span><span class="line"><span class="ln">2</span><span class="cl">bao write sys/rotate/recovery/init <span class="nv">secret_shares</span><span class="o">=</span><span class="m">5</span> <span class="nv">secret_threshold</span><span class="o">=</span><span class="m">3</span></span></span></code></pre></div></div>
 <p>Die fünf Teile offline ablegen, nicht im Cluster und nicht in Git.</p>
@@ -1436,6 +1451,267 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Der Self-Init läuft nur einmal. Spätere Änderungen an Policies, Rollen und Auth-Methoden laufen per <code>bao</code> mit OIDC-Login und werden in <code>selfinit/selfinit.hcl</code> nachgetragen, damit die Datei den Stand beschreibt. Drift erkennt niemand automatisch.</p>
+
+<h3 class="relative group">Snapshots
+    <div id="snapshots" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#snapshots" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Der CronJob <code>openbao-snapshot</code> (<code>snapshot-cronjob.yaml</code>) sichert täglich um 04:40 Ortszeit den Raft-Stand mit <code>bao operator raft snapshot save</code> nach <code>/snapshots/openbao-&lt;UTC-Zeit&gt;.snap</code> auf dem PVC <code>openbao-snapshots</code> und behält die 14 jüngsten. Das PVC liegt auf der StorageClass <code>longhorn</code> in der Backup-Gruppe <code>default</code>; das nächtliche Longhorn-Backup bringt die Dateien auf das Backupziel. Ein Snapshot ist mit dem Barrier-Schlüssel verschlüsselt und nur in einer OpenBao lesbar, die mit demselben Seal-Schlüssel entsperrt.</p>
+<p>Der Job meldet sich mit dem ServiceAccount <code>openbao-snapshot</code> an der Kubernetes-Auth-Rolle <code>openbao-snapshot</code> an (Token nur für die Audience <code>openbao</code>) und bekommt die Policy <code>raft-snapshot</code>, die nur <code>sys/storage/raft/snapshot</code> lesen darf. Beides steht in <code>selfinit/selfinit.hcl</code>. Auf einer Instanz, deren Self-Init vor dieser Ergänzung lief, legt sie ein Admin einmal an, angemeldet wie unter Zugang:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;path &#34;sys/storage/raft/snapshot&#34; { capabilities = [&#34;read&#34;] }\n&#39;</span> <span class="p">|</span> bao policy write raft-snapshot -
+</span></span><span class="line"><span class="ln">2</span><span class="cl">bao write auth/kubernetes/role/openbao-snapshot <span class="nv">bound_service_account_names</span><span class="o">=</span>openbao-snapshot <span class="nv">bound_service_account_namespaces</span><span class="o">=</span>openbao <span class="nv">audience</span><span class="o">=</span>openbao <span class="nv">token_policies</span><span class="o">=</span>raft-snapshot <span class="nv">token_ttl</span><span class="o">=</span>5m <span class="nv">token_max_ttl</span><span class="o">=</span>15m</span></span></code></pre></div></div>
+<p>Einen Lauf außer der Reihe startet:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao create job --from<span class="o">=</span>cronjob/openbao-snapshot openbao-snapshot-manual</span></span></code></pre></div></div>
+<p>Vorhandene Snapshots zeigt das Log des letzten Laufs (<code>ls -l</code> am Ende).</p>
+
+<h3 class="relative group">Export
+    <div id="export" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#export" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Der CronJob <code>openbao-export</code> (<code>export-cronjob.yaml</code>) läuft am Ersten jedes Monats um 05:10 Ortszeit. Das Skript <code>export.sh</code> geht mit <code>bao kv list</code> rekursiv durch <code>kv/</code>, liest jeden Pfad mit <code>bao kv get -format=json</code> und reicht das Ganze als ein JSON-Objekt (Pfad → Ausgabe von <code>kv get</code>) per Pipe an <code>sops encrypt</code> mit dem age-Empfänger aus <code>EXPORT_AGE_RECIPIENT</code>. Der Klartext berührt keine Platte. Ergebnis ist <code>/snapshots/openbao-export-zyria.sops.json</code> auf dem PVC <code>openbao-snapshots</code>; ein gescheiterter Lauf lässt die vorige Datei stehen. Die Pfade bleiben in der Datei lesbar, alle Werte sind verschlüsselt. Ein gelöschter, aber nicht zerstörter Pfad erscheint mit <code>&quot;data&quot;: null</code> und gesetzter <code>deletion_time</code>.</p>
+<p>Der Export ist die letzte Rückfallebene, wenn der Seal-Schlüssel verloren ist (Plan 7.2, R6), und der Ausgangspunkt für einen Ausstieg (Plan 8.2). Der private age-Schlüssel liegt offline beim Admin wie die Recovery-Schlüssel, nie im Cluster und nicht im Ansible-Vault; im Repository steht nur der öffentliche Teil. <code>sops</code> kommt per Init-Container aus dem Image des sops-Projekts, <code>bao</code> aus dem Server-Image.</p>
+<p>Der Job meldet sich mit dem ServiceAccount <code>openbao-export</code> an der Rolle <code>openbao-export</code> an und bekommt die Policy <code>kv-export</code>, die unter <code>kv/</code> nur auflisten und lesen darf. Beides steht in <code>selfinit/selfinit.hcl</code>; auf der laufenden Instanz legt es ein Admin einmal an, angemeldet wie unter Zugang:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;path &#34;kv/metadata/*&#34; { capabilities = [&#34;list&#34;] }\npath &#34;kv/data/*&#34; { capabilities = [&#34;read&#34;] }\n&#39;</span> <span class="p">|</span> bao policy write kv-export -
+</span></span><span class="line"><span class="ln">2</span><span class="cl">bao write auth/kubernetes/role/openbao-export <span class="nv">bound_service_account_names</span><span class="o">=</span>openbao-export <span class="nv">bound_service_account_namespaces</span><span class="o">=</span>openbao <span class="nv">audience</span><span class="o">=</span>openbao <span class="nv">token_policies</span><span class="o">=</span>kv-export <span class="nv">token_ttl</span><span class="o">=</span>10m <span class="nv">token_max_ttl</span><span class="o">=</span>15m</span></span></code></pre></div></div>
+<p>Einen Lauf außer der Reihe startet:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao create job --from<span class="o">=</span>cronjob/openbao-export openbao-export-manual</span></span></code></pre></div></div>
+<p>Entschlüsseln auf dem Rechner mit dem privaten Schlüssel; die Datei holt ein Hilfs-Pod vom PVC, solange kein Job läuft:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao run openbao-export-read --image<span class="o">=</span>quay.io/openbao/openbao:2.7.4 --restart<span class="o">=</span>Never --overrides<span class="o">=</span><span class="s1">&#39;{&#34;spec&#34;:{&#34;securityContext&#34;:{&#34;runAsUser&#34;:100,&#34;runAsGroup&#34;:1000,&#34;runAsNonRoot&#34;:true,&#34;seccompProfile&#34;:{&#34;type&#34;:&#34;RuntimeDefault&#34;}},&#34;containers&#34;:[{&#34;name&#34;:&#34;r&#34;,&#34;image&#34;:&#34;quay.io/openbao/openbao:2.7.4&#34;,&#34;command&#34;:[&#34;sleep&#34;,&#34;300&#34;],&#34;securityContext&#34;:{&#34;allowPrivilegeEscalation&#34;:false,&#34;capabilities&#34;:{&#34;drop&#34;:[&#34;ALL&#34;]}},&#34;volumeMounts&#34;:[{&#34;name&#34;:&#34;s&#34;,&#34;mountPath&#34;:&#34;/snapshots&#34;,&#34;readOnly&#34;:true}]}],&#34;volumes&#34;:[{&#34;name&#34;:&#34;s&#34;,&#34;persistentVolumeClaim&#34;:{&#34;claimName&#34;:&#34;openbao-snapshots&#34;}}]}}&#39;</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n openbao <span class="nb">wait</span> --for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready pod/openbao-export-read --timeout<span class="o">=</span>120s
+</span></span><span class="line"><span class="ln">3</span><span class="cl">kubectl -n openbao <span class="nb">exec</span> openbao-export-read -- cat /snapshots/openbao-export-zyria.sops.json &gt; openbao-export-zyria.sops.json
+</span></span><span class="line"><span class="ln">4</span><span class="cl">kubectl -n openbao delete pod openbao-export-read
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="nv">SOPS_AGE_KEY_FILE</span><span class="o">=</span>&lt;pfad-zum-privaten-schlüssel&gt; sops decrypt openbao-export-zyria.sops.json <span class="p">|</span> jq <span class="s1">&#39;keys&#39;</span></span></span></code></pre></div></div>
+<p>Zurückschreiben in eine neue Instanz (R6) geht je Pfad mit <code>bao kv put -mount=kv &lt;pfad&gt; @&lt;datei&gt;</code>, wobei die Datei <code>.[&quot;&lt;pfad&gt;&quot;].data.data</code> der entschlüsselten Ausgabe ist.</p>
+
+<h3 class="relative group">Überwachung
+    <div id="überwachung" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%c3%bcberwachung" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Alarm</th>
+					<th>Bedingung</th>
+					<th>Datei</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>OpenBaoSealed</code></td>
+					<td>ein Pod meldet zehn Minuten lang <code>vault_core_unsealed 0</code></td>
+					<td><code>prometheus-rules.yaml</code></td>
+			</tr>
+			<tr>
+					<td><code>OpenBaoNoLeader</code></td>
+					<td>fünf Minuten kein Pod aktiv oder keiner erreichbar</td>
+					<td><code>prometheus-rules.yaml</code></td>
+			</tr>
+			<tr>
+					<td><code>OpenBaoReplicaMissing</code></td>
+					<td>weniger entsperrte Pods als Replikas im StatefulSet, 15 Minuten</td>
+					<td><code>prometheus-rules.yaml</code></td>
+			</tr>
+			<tr>
+					<td><code>OpenBaoSnapshotOverdue</code></td>
+					<td>letzter erfolgreicher Snapshot älter als 26 Stunden</td>
+					<td><code>prometheus-rules.yaml</code></td>
+			</tr>
+			<tr>
+					<td><code>OpenBaoExportOverdue</code></td>
+					<td>letzter erfolgreicher Export älter als 33 Tage</td>
+					<td><code>prometheus-rules.yaml</code></td>
+			</tr>
+			<tr>
+					<td><code>ExternalSecretsNotReady</code></td>
+					<td>ein ExternalSecret, ClusterExternalSecret, SecretStore, ClusterSecretStore oder PushSecret 15 Minuten nicht <code>Ready</code></td>
+					<td><code>apps/external-secrets/prometheus-rules.yaml</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Von außerhalb des Stacks prüft der Uptime-Kuma-Monitor „OpenBao“ (Repository <code>kuma-monitors</code>, Gruppe Infrastruktur) <code>https://openbao-active.openbao.svc:8200/v1/sys/health</code> gegen die eigene CA (Auth-Methode mTLS, nur das CA-Zertifikat aus <code>openbao-ca</code>, kein Client-Schlüssel). Der Endpunkt antwortet ohne Token: 200 aktiv, 429 Standby, 503 versiegelt, 501 nicht initialisiert. Der Service <code>openbao-active</code> hat nur den Leader als Endpunkt, Kuma nimmt nur 2xx an; versiegelt, nicht initialisiert und ohne Leader (Verbindung scheitert) werden also rot. Damit bleibt ein Ausfall sichtbar, auch wenn Prometheus oder Alertmanager selbst stehen.</p>
+<p>Ein versiegelter Pod beantwortet <code>/v1/sys/metrics</code> weiter, mit <code>vault_core_unsealed 0</code>; deshalb reicht der Scrape aller Pods. Dass das Audit-Log ankommt, prüft ein Alarm in OpenObserve; er ist dort im UI angelegt, weil OpenObserve-Alarme nicht im Repository stehen. Er heißt <code>OpenBaoAuditMissing</code>. Einstellungen: Stream-Typ <code>logs</code>, Stream <code>kubernetes</code>, geplant (Scheduled), SQL-Modus, Zeitraum 60 Minuten, Häufigkeit 15 Minuten, auslösen bei mindestens einer Ergebniszeile, danach 60 Minuten Ruhe, Meldung auch bei Erholung. Ziel ist das Mail-Ziel <code>mail-admin</code> mit der Vorlage <code>mail-openbao-audit</code>, versandt über den SMTP-Zugang von OpenObserve. Ein Webhook an den Alertmanager im Cluster geht nicht: Der SSRF-Schutz von OpenObserve lehnt Ziele mit privater Adresse ab. Die Abfrage liefert genau dann eine Zeile, wenn in der Stunde keine Audit-Antwort ankam; im Normalbetrieb sind es rund 140 je Stunde (ESO-Refresh und <code>apps/openbao-test</code>).</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">audit_lines</span><span class="w">
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s2">&#34;kubernetes&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">kubernetes_namespace_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;openbao&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">kubernetes_container_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;openbao&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">str_match</span><span class="p">(</span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#34;type&#34;:&#34;response&#34;&#39;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="k">HAVING</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Notfall: Raft verloren oder ohne Quorum
+    <div id="notfall-raft-verloren-oder-ohne-quorum" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#notfall-raft-verloren-oder-ohne-quorum" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Gilt, wenn alle Raft-Volumes verloren sind oder Raft das Quorum nicht mehr zurückgewinnt (Plan 7.2, R4). Die Apps laufen mit ihren vorhandenen Kubernetes-Secrets weiter, ESO liest nur nichts Neues. Was nach dem letzten Snapshot in OpenBao geschrieben wurde, ist danach weg; Werte, die ein <code>PushSecret</code> aus einem Generator schreibt, schreibt ESO aus dem Kubernetes-Secret neu.</p>
+<ol>
+<li>
+<p>Prüfen, dass der Seal-Schlüssel da ist: <code>kubectl -n openbao get secret openbao-seal</code>. Fehlt er, zuerst das Playbook <code>openbao_secrets.yml</code> aus <code>ansible-main</code> laufen lassen. Ohne ihn ist jeder Snapshot wertlos.</p>
+</li>
+<li>
+<p>Den Snapshot wählen, der eingespielt wird. Liegen die Dateien noch auf dem PVC <code>openbao-snapshots</code>, steht die Liste im Log des letzten Snapshot-Jobs. Sonst das jüngste Longhorn-Backup des Volumes von <code>openbao-snapshots</code> in der Longhorn-Oberfläche als neues Volume wiederherstellen und dort per „Create PV/PVC“ als PVC <code>openbao-snapshots-restore</code> im Namespace <code>openbao</code> anlegen; dann in Schritt 4 diesen Namen als <code>claimName</code> eintragen.</p>
+</li>
+<li>
+<p>Die Raft-Volumes leeren. Das StatefulSet startet die Pods neu, wegen <code>OrderedReady</code> zuerst nur <code>openbao-0</code>, das uninitialisiert und versiegelt wartet. Die alten PVs bleiben wegen <code>reclaimPolicy: Retain</code> als <code>Released</code> stehen und werden nach gelungener Wiederherstellung in Longhorn gelöscht.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao delete pvc data-openbao-0 data-openbao-1 data-openbao-2 --wait<span class="o">=</span><span class="nb">false</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n openbao delete pod openbao-0 openbao-1 openbao-2</span></span></code></pre></div></div>
+</li>
+<li>
+<p>Einen Hilfs-Pod mit dem Snapshot-Volume starten. Er trägt das Label des Snapshot-Jobs, damit die NetworkPolicy ihn an Port 8200 lässt. Das Image entspricht dem in <code>snapshot-cronjob.yaml</code>; steht dort ein neuerer Tag, diesen nehmen. Läuft gerade der Snapshot-Job, vorher sein Ende abwarten (das PVC ist <code>ReadWriteOnce</code>).</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl">kubectl -n openbao apply -f - <span class="s">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="s">apiVersion: v1
+</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="s">kind: Pod
+</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="s">metadata:
+</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="s">  name: openbao-restore
+</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s">  namespace: openbao
+</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s">  labels:
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s">    app.kubernetes.io/name: openbao-snapshot
+</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s">spec:
+</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s">  restartPolicy: Never
+</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s">  automountServiceAccountToken: false
+</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s">  securityContext:
+</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s">    runAsNonRoot: true
+</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s">    runAsUser: 100
+</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s">    runAsGroup: 1000
+</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="s">  containers:
+</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="s">    - name: bao
+</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="s">      image: quay.io/openbao/openbao:2.7.4
+</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="s">      command: [&#34;sleep&#34;, &#34;3600&#34;]
+</span></span></span><span class="line"><span class="ln">20</span><span class="cl"><span class="s">      env:
+</span></span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="s">        - name: BAO_ADDR
+</span></span></span><span class="line"><span class="ln">22</span><span class="cl"><span class="s">          value: https://openbao-0.openbao-internal:8200
+</span></span></span><span class="line"><span class="ln">23</span><span class="cl"><span class="s">        - name: BAO_CACERT
+</span></span></span><span class="line"><span class="ln">24</span><span class="cl"><span class="s">          value: /openbao/tls/ca.crt
+</span></span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="s">      volumeMounts:
+</span></span></span><span class="line"><span class="ln">26</span><span class="cl"><span class="s">        - name: snapshots
+</span></span></span><span class="line"><span class="ln">27</span><span class="cl"><span class="s">          mountPath: /snapshots
+</span></span></span><span class="line"><span class="ln">28</span><span class="cl"><span class="s">          readOnly: true
+</span></span></span><span class="line"><span class="ln">29</span><span class="cl"><span class="s">        - name: ca
+</span></span></span><span class="line"><span class="ln">30</span><span class="cl"><span class="s">          mountPath: /openbao/tls
+</span></span></span><span class="line"><span class="ln">31</span><span class="cl"><span class="s">          readOnly: true
+</span></span></span><span class="line"><span class="ln">32</span><span class="cl"><span class="s">  volumes:
+</span></span></span><span class="line"><span class="ln">33</span><span class="cl"><span class="s">    - name: snapshots
+</span></span></span><span class="line"><span class="ln">34</span><span class="cl"><span class="s">      persistentVolumeClaim:
+</span></span></span><span class="line"><span class="ln">35</span><span class="cl"><span class="s">        claimName: openbao-snapshots
+</span></span></span><span class="line"><span class="ln">36</span><span class="cl"><span class="s">    - name: ca
+</span></span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="s">      secret:
+</span></span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="s">        secretName: openbao-server-tls
+</span></span></span><span class="line"><span class="ln">39</span><span class="cl"><span class="s">        items:
+</span></span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="s">          - key: ca.crt
+</span></span></span><span class="line"><span class="ln">41</span><span class="cl"><span class="s">            path: ca.crt
+</span></span></span><span class="line"><span class="ln">42</span><span class="cl"><span class="s">EOF</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl">kubectl -n openbao <span class="nb">wait</span> --for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready pod/openbao-restore --timeout<span class="o">=</span>5m
+</span></span><span class="line"><span class="ln">44</span><span class="cl">kubectl -n openbao <span class="nb">exec</span> -it openbao-restore -- sh</span></span></code></pre></div></div>
+</li>
+<li>
+<p>Im Hilfs-Pod <code>openbao-0</code> initialisieren und den Snapshot einspielen. Das Root-Token der Initialisierung bleibt in der Shell-Variable und wird mit dem Einspielen ungültig, ebenso der eine Recovery-Schlüssel dieser Initialisierung; danach gelten wieder die Recovery-Schlüssel und Zugänge aus dem Snapshot.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">bao status
+</span></span><span class="line"><span class="ln">2</span><span class="cl">ls -lt /snapshots
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nv">BAO_TOKEN</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>bao operator init -recovery-shares<span class="o">=</span><span class="m">1</span> -recovery-threshold<span class="o">=</span><span class="m">1</span> -format<span class="o">=</span>json <span class="p">|</span> sed -n <span class="s1">&#39;s/.*&#34;root_token&#34;: *&#34;\([^&#34;]*\)&#34;.*/\1/p&#39;</span><span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="nb">export</span> BAO_TOKEN
+</span></span><span class="line"><span class="ln">5</span><span class="cl">bao operator raft snapshot restore -force /snapshots/&lt;datei&gt;
+</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="nb">unset</span> BAO_TOKEN
+</span></span><span class="line"><span class="ln">7</span><span class="cl">bao status
+</span></span><span class="line"><span class="ln">8</span><span class="cl">exit</span></span></code></pre></div></div>
+<p><code>bao status</code> meldet vorher <code>Initialized false</code>, nachher <code>Initialized true</code> und <code>Sealed false</code>.</p>
+</li>
+<li>
+<p>Aufräumen und prüfen: Hilfs-Pod löschen, warten, bis <code>openbao-1</code> und <code>openbao-2</code> beigetreten sind, dann per OIDC anmelden (Zugang) und <code>bao operator raft list-peers</code> sowie eine Stichprobe mit <code>bao kv get</code> lesen. ESO synchronisiert beim nächsten Refresh von selbst; die Alarme <code>OpenBaoNoLeader</code> und <code>ExternalSecretsNotReady</code> müssen enden.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao delete pod openbao-restore
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n openbao get pods -l app.kubernetes.io/name<span class="o">=</span>openbao -w</span></span></code></pre></div></div>
+</li>
+</ol>
+<p>Die Befehlsfolge aus Initialisierung und <code>snapshot restore -force</code> ist mit OpenBao 2.7.4 geprüft, am 20.12.2026 auch im Cluster: Eine Wegwerf-Instanz mit einer Replika in einem eigenen Namespace spielte einen Snapshot des CronJobs ein, entsperrte sich danach auch nach einem Neustart selbst und trug Policies, Auth-Methoden, KV-Pfade und die Recovery-Konfiguration (5 Teile, 3 nötig) der laufenden Instanz. Wiederholung halbjährlich (Plan 7.3).</p>
+
+<h3 class="relative group">Notfall: Cluster neu aufgebaut
+    <div id="notfall-cluster-neu-aufgebaut" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#notfall-cluster-neu-aufgebaut" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Gilt, wenn der ganze Cluster neu entsteht (Plan 7.2, R5).</p>
+<ol>
+<li>Argo CD und <code>init.yaml</code> wie bei jedem Neuaufbau. OpenBao startet mit drei Replikas ohne Self-Init, <code>openbao-0</code> wartet uninitialisiert; die Apps mit <code>ExternalSecret</code> bleiben im Sync-Fehler, bis OpenBao läuft, und Argo CD wiederholt sie von selbst.</li>
+<li>Playbook <code>openbao_secrets.yml</code> aus <code>ansible-main</code> laufen lassen: Es schreibt <code>openbao-seal</code> und <code>openbao-bootstrap</code>. Den Tailscale-Zugang wie unter Bootstrap-Secrets neu anlegen.</li>
+<li>Das PVC <code>openbao-snapshots</code> ist im neuen Cluster leer. Den Snapshot aus dem Longhorn-Backup holen wie im Notfall oben, Schritt 2, und mit den Schritten 4 bis 6 dort einspielen. Schritt 3 entfällt, die Raft-Volumes sind ohnehin leer.</li>
+</ol>
+<p>Der Self-Init aus der Erstinbetriebnahme wird dafür nicht gebraucht: Policies, Rollen, Auth-Methoden und Werte kommen aus dem Snapshot.</p>
+
+<h3 class="relative group">Notfall: kein Login mehr
+    <div id="notfall-kein-login-mehr" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#notfall-kein-login-mehr" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Gilt, wenn weder OIDC noch der Notzugang <code>breakglass</code> ein Token liefern (Plan 7.2, R8). Dann entsteht aus drei der fünf Recovery-Schlüssel ein neues Root-Token.</p>
+<p>Seit OpenBao 2.6 nutzt <code>bao operator generate-root</code> den Endpunkt <code>sys/generate-root-token</code>, der selbst ein Token verlangt; ohne Token antwortet er mit 403. Die alten Endpunkte ohne Anmeldung unter <code>sys/generate-root/</code> sperrt die Listener-Option <code>disable_unauthed_generate_root_endpoints</code>, Standard <code>true</code>. Auch <code>bao operator generate-root -decode</code> fragt den Endpunkt mit Anmeldung und scheitert, deshalb wird lokal dekodiert. Der Weg braucht darum zuerst eine Konfigurationsänderung:</p>
+<ol>
+<li>
+<p>In <code>values.yaml</code> im Block <code>listener &quot;tcp&quot;</code> die Zeile <code>disable_unauthed_generate_root_endpoints = false</code> ergänzen und per Pull Request ausrollen. Weil <code>OnDelete</code> gilt, die Pods danach einzeln löschen und jeweils warten, bis der Pod wieder <code>Ready</code> ist; die Option wirkt erst nach dem Neustart, und ein Standby prüft sie, bevor er an den aktiven Pod weiterreicht.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao delete pod openbao-2 <span class="o">&amp;&amp;</span> kubectl -n openbao <span class="nb">wait</span> --for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready pod/openbao-2 --timeout<span class="o">=</span>5m
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n openbao delete pod openbao-1 <span class="o">&amp;&amp;</span> kubectl -n openbao <span class="nb">wait</span> --for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready pod/openbao-1 --timeout<span class="o">=</span>5m
+</span></span><span class="line"><span class="ln">3</span><span class="cl">kubectl -n openbao delete pod openbao-0 <span class="o">&amp;&amp;</span> kubectl -n openbao <span class="nb">wait</span> --for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready pod/openbao-0 --timeout<span class="o">=</span>5m</span></span></code></pre></div></div>
+</li>
+<li>
+<p>In einem OpenBao-Pod eine Shell öffnen. Dort zeigen <code>BAO_ADDR</code> und <code>BAO_CACERT</code> schon auf den lokalen Listener.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao <span class="nb">exec</span> -it openbao-0 -c openbao -- sh</span></span></code></pre></div></div>
+</li>
+<li>
+<p>Im Pod die Erzeugung starten, drei Recovery-Schlüssel verdeckt eingeben, das Token lokal dekodieren (base64 ohne Padding, XOR mit dem OTP) und in der Shell-Variable behalten. Nichts davon wird angezeigt.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">umask</span> 077<span class="p">;</span> <span class="nb">cd</span> <span class="s2">&#34;</span><span class="nv">$HOME</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">f<span class="o">()</span> <span class="o">{</span> sed -n <span class="s2">&#34;s/.*\&#34;</span><span class="nv">$1</span><span class="s2">\&#34;: *\&#34;\{0,1\}\([^\&#34;,}]*\).*/\1/p&#34;</span> <span class="p">|</span> head -n 1<span class="p">;</span> <span class="o">}</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="nv">R</span><span class="o">=</span><span class="k">$(</span>bao write -format<span class="o">=</span>json -f sys/generate-root/attempt<span class="k">)</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="nv">NONCE</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$R</span><span class="s2">&#34;</span> <span class="p">|</span> f nonce<span class="k">)</span><span class="p">;</span> <span class="nv">OTP</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$R</span><span class="s2">&#34;</span> <span class="p">|</span> f otp<span class="k">)</span><span class="p">;</span> <span class="nv">R</span><span class="o">=</span><span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="k">for</span> i in <span class="m">1</span> <span class="m">2</span> 3<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="nb">printf</span> <span class="s1">&#39;Recovery-Schlüssel %s: &#39;</span> <span class="s2">&#34;</span><span class="nv">$i</span><span class="s2">&#34;</span><span class="p">;</span> stty -echo<span class="p">;</span> <span class="nb">read</span> -r K<span class="p">;</span> stty echo<span class="p">;</span> <span class="nb">echo</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">  <span class="nv">R</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$K</span><span class="s2">&#34;</span> <span class="p">|</span> bao write -format<span class="o">=</span>json sys/generate-root/update <span class="nv">nonce</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$NONCE</span><span class="s2">&#34;</span> <span class="nv">key</span><span class="o">=</span>-<span class="k">)</span><span class="p">;</span> <span class="nv">K</span><span class="o">=</span><span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">  <span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$R</span><span class="s2">&#34;</span> <span class="p">|</span> f progress
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="k">done</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="nv">E</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$R</span><span class="s2">&#34;</span> <span class="p">|</span> f encoded_token<span class="k">)</span><span class="p">;</span> <span class="nv">R</span><span class="o">=</span><span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="k">while</span> <span class="o">[</span> <span class="k">$((</span> <span class="si">${#</span><span class="nv">E</span><span class="si">}</span> <span class="o">%</span> <span class="m">4</span> <span class="k">))</span> -ne <span class="m">0</span> <span class="o">]</span><span class="p">;</span> <span class="k">do</span> <span class="nv">E</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$E</span><span class="s2">=&#34;</span><span class="p">;</span> <span class="k">done</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$E</span><span class="s2">&#34;</span> <span class="p">|</span> base64 -d <span class="p">|</span> od -An -tu1 -v <span class="p">|</span> tr -s <span class="s1">&#39; &#39;</span> <span class="s1">&#39;\n&#39;</span> <span class="p">|</span> grep -v <span class="s1">&#39;^$&#39;</span> &gt; .a
+</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$OTP</span><span class="s2">&#34;</span> <span class="p">|</span> od -An -tu1 -v <span class="p">|</span> tr -s <span class="s1">&#39; &#39;</span> <span class="s1">&#39;\n&#39;</span> <span class="p">|</span> grep -v <span class="s1">&#39;^$&#39;</span> &gt; .b
+</span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="nv">BAO_TOKEN</span><span class="o">=</span><span class="k">$(</span>paste .a .b <span class="p">|</span> awk <span class="s1">&#39;{printf &#34;%c&#34;, xor($1,$2)}&#39;</span><span class="k">)</span><span class="p">;</span> <span class="nb">export</span> BAO_TOKEN
+</span></span><span class="line"><span class="ln">15</span><span class="cl">rm -f .a .b<span class="p">;</span> <span class="nv">E</span><span class="o">=</span><span class="s2">&#34;&#34;</span><span class="p">;</span> <span class="nv">OTP</span><span class="o">=</span><span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">bao token lookup <span class="p">|</span> grep -E <span class="s1">&#39;^(display_name|policies) &#39;</span></span></span></code></pre></div></div>
+</li>
+<li>
+<p>Mit dem Token den Zugang reparieren, etwa das Passwort von <code>breakglass</code> neu setzen oder die OIDC-Konfiguration korrigieren. Danach das Token widerrufen und die Shell verlassen; <code>bao token lookup</code> muss jetzt mit 403 enden.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">bao token revoke -self
+</span></span><span class="line"><span class="ln">2</span><span class="cl">bao token lookup
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">unset</span> BAO_TOKEN
+</span></span><span class="line"><span class="ln">4</span><span class="cl">exit</span></span></code></pre></div></div>
+</li>
+<li>
+<p>Die Zeile aus Schritt 1 wieder entfernen und die Pods wie dort neu starten: Solange sie gilt, kann jeder, der Port 8200 erreicht, eine laufende Erzeugung abbrechen.</p>
+</li>
+</ol>
+<p>Bricht der Ablauf nach dem dritten Schlüssel ab, existiert ein Root-Token, das niemand kennt. Mit dem nächsten Root-Token findet <code>bao list auth/token/accessors</code> es, <code>bao token lookup -accessor &lt;accessor&gt;</code> zeigt die Policy <code>root</code>, und <code>bao token revoke -accessor &lt;accessor&gt;</code> widerruft es.</p>
+<p>Geprüft am 20.12.2026 in der Wiederherstellungsprobe mit OpenBao 2.7.4: Alte API, Recovery-Schlüssel der laufenden Instanz und lokales Dekodieren funktionierten; die Probe sprach die alte API per <code>wget</code> über HTTP an. Die Schritte oben mit <code>bao write</code> über TLS sind so nicht durchgespielt, belegt ist nur, dass der CLI im Pod ohne Token Anfragen an Endpunkte ohne Anmeldung stellt.</p>
 
 <h3 class="relative group">Updates
     <div id="updates" class="anchor"></div>
