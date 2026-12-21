@@ -8,7 +8,7 @@
 #       - cron: '0 4 * * 1'
 #   jobs:
 #     calver-tag:
-#       uses: https://git.zyria.de/pyrox/actions/.forgejo/workflows/calver-tag.yaml@v1
+#       uses: https://git.zyria.de/pyrox/actions/.forgejo/workflows/calver-tag.yaml@v2
 #       secrets: inherit
 #
 # Creates the tag ONLY (plus a dated changelog section). A Forgejo release
