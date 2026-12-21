@@ -3,6 +3,25 @@
 All notable changes to this repository.
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org) via [git-cliff](https://git-cliff.org).
 
+## [2026.51] - 2026-12-21 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.50...2026.51))
+
+### 🐛 Bug Fixes
+
+- **config**: Publish only the files the site renders from k3s-prod ([f164dce](https://git.zyria.de/pyrox/zyria_de/commit/f164dce85851c7939fa07fa7b1c32f3f5ff1e098))
+
+### 🔧 CI/Build
+
+- **pre-commit**: Reject customer terms in this public repository ([f833af2](https://git.zyria.de/pyrox/zyria_de/commit/f833af26d571b87de7d5427ed11563f69bfb2dec))
+
+### 🧹 Miscellaneous
+
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+
 ## [2026.50] - 2026-12-14 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.49...2026.50))
 
 ### 🐛 Bug Fixes
