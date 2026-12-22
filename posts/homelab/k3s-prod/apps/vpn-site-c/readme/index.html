@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-09T02:42:48+01:00">
-		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:published_time" content="2026-12-21T12:15:32+01:00">
+		<meta property="article:modified_time" content="2026-12-21T12:15:32+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-09T02:42:48\u002b01:00",
-    "datePublished": "2026-12-09T02:42:48\u002b01:00",
+    "dateCreated": "2026-12-21T12:15:32\u002b01:00",
+    "datePublished": "2026-12-21T12:15:32\u002b01:00",
     
-    "dateModified": "2026-12-09T02:42:48\u002b01:00",
+    "dateModified": "2026-12-21T12:15:32\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-c/readme/",
-    "wordCount": "1514"
+    "wordCount": "1575"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1514 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T12:15:32&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1575 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1476,10 +1476,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
+<p>Die Geheimnisse liegen in OpenBao unter <code>kv/vpn-site-c/</code>, die ExternalSecrets in <code>external-secrets.yaml</code> legen daraus die Secrets an.</p>
 <ol>
-<li><strong><code>wg/wg0.conf</code></strong>: Peer „Fabrice Zuhause“ aus wg-portal auf <code>vpn.casa-due-pur.de</code>, ergänzt um <code>PostUp</code>/<code>PostDown</code>. Die vom Portal generierte <code>DNS</code>-Zeile muss bei jedem Neu-Export wieder entfernt werden.</li>
+<li><strong><code>wg0.conf</code> unter <code>kv/vpn-site-c/vpn-site-c-config</code></strong>: Peer „Fabrice Zuhause“ aus wg-portal auf <code>vpn.casa-due-pur.de</code>, ergänzt um <code>PostUp</code>/<code>PostDown</code>. Die vom Portal generierte <code>DNS</code>-Zeile muss bei jedem Neu-Export wieder entfernt werden.</li>
 <li><strong><code>TS_ROUTES</code> in <code>values.yaml</code></strong>: identisch mit <code>AllowedIPs</code> in <code>wg0.conf</code>, bis auf <code>10.26.15.112/32</code>. Diese Adresse braucht nur der DNS-Forwarder, sie darf nicht ins Tailnet annonciert werden.</li>
-<li><strong><code>TS_AUTHKEY</code> in <code>kustomization.yaml</code></strong>: Pre-Auth-Key mit Forced Tag <code>tag:site-c</code>, siehe unten.</li>
+<li><strong><code>TS_AUTHKEY</code> unter <code>kv/vpn-site-c/vpn-site-c-tailscale-authkey</code></strong>: Pre-Auth-Key mit Forced Tag <code>tag:site-c</code>, siehe unten.</li>
 </ol>
 <p>Der Key wird nur beim ersten Start verbraucht. Danach liegt der Node-State im Secret <code>vpn-site-c-tailscale-state</code>, das <code>tailscaled</code> selbst pflegt (siehe <code>rbac.yaml</code>).</p>
 
@@ -1513,7 +1514,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </h3>
 <p>Der Node trägt <code>tag:site-c</code> als <strong>Forced Tag vom Pre-Auth-Key</strong>, nicht über <code>--advertise-tags</code>:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n headscale <span class="nb">exec</span> deploy/headscale -- <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  headscale preauthkeys create --user &lt;user&gt; --reusable --tags tag:site-c --expiration 8760h</span></span></code></pre></div></div>
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  headscale preauthkeys create --user &lt;user&gt; --reusable --tags tag:site-c --expiration 8760h -o json <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="p">|</span> jq -j .key <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv vpn-site-c/vpn-site-c-tailscale-authkey <span class="nv">TS_AUTHKEY</span><span class="o">=</span>-</span></span></code></pre></div></div>
+<p>Der Befehl schreibt den Key nach OpenBao, ohne ihn auszugeben (angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang). Eine neue <code>wg0.conf</code> kommt mit <code>bao kv put -mount=kv vpn-site-c/vpn-site-c-config wg0.conf=@wg0.conf</code> dorthin.</p>
 <p>Serverseitig gesetzt ist der Tag autoritativ und vom Client nicht überschreibbar. Schickt der Client zusätzlich <code>--advertise-tags</code>, prüft Headscale das gegen <code>tagOwners</code> und lehnt die Registrierung ab, solange die Policy den Tag nicht kennt.</p>
 <p>In <code>apps/headscale/config-patch.yaml</code> stehen dafür:</p>
 <ul>
@@ -1872,14 +1875,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/openbao-test/readme/">
+              href="/posts/homelab/k3s-prod/apps/cve-dashboard/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;OpenBao-Test
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-08T00:00:00&#43;01:00">8 Dezember 2026</time>
+                <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1895,7 +1898,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-09T02:42:48&#43;01:00">9 Dezember 2026</time>
+                <time datetime="2026-12-21T12:15:32&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

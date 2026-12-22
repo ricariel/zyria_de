@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-21T22:34:39+01:00">
-		<meta property="article:modified_time" content="2026-11-21T22:34:39+01:00">
+		<meta property="article:published_time" content="2026-12-21T13:02:29+01:00">
+		<meta property="article:modified_time" content="2026-12-21T13:02:29+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-21T22:34:39\u002b01:00",
-    "datePublished": "2026-11-21T22:34:39\u002b01:00",
+    "dateCreated": "2026-12-21T13:02:29\u002b01:00",
+    "datePublished": "2026-12-21T13:02:29\u002b01:00",
     
-    "dateModified": "2026-11-21T22:34:39\u002b01:00",
+    "dateModified": "2026-12-21T13:02:29\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/localkit/readme/",
-    "wordCount": "1211"
+    "wordCount": "1255"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-21T22:34:39&#43;01:00">21 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1211 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T13:02:29&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1255 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1421,11 +1421,15 @@ Home Assistant.</p>
 <li>Localkit läuft aus dem eigenen Fork <code>git.zyria.de/pyrox/localkit</code>
 (Repository <code>pyrox/localkit</code>, Abschnitt &ldquo;About this fork&rdquo; in dessen
 README), der Broker aus <code>ghcr.io/dwyschka/localkit-broker</code>. Der Fork
-veröffentlicht Versionstags (<code>X.Y.Z</code>), gepinnt ohne Digest: Sein
-wöchentlicher Neubau pusht denselben Tag erneut, und die Forgejo-Registry
-löscht dabei das vorige Manifest. Ein gepinnter Digest lieferte danach
-404 (21.10.2026, Pod in <code>ImagePullBackOff</code>). Den Broker gibt es nur als
-Branch-Tag <code>main</code>, er ist per Digest gepinnt. Renovate hebt beide.</li>
+veröffentlicht Versionstags (<code>X.Y.Z</code>), gepinnt mit Tag und Digest wie
+alle Images hier. Ein Neubau unter gleichem Tag lässt die
+Forgejo-Registry das vorige Manifest löschen; der Digest des Vorgängers
+liefert dann 404 (21.10.2026, Pod in <code>ImagePullBackOff</code>, damals noch
+ohne schnellen Digest-PR). Renovate bringt den neuen Digest ohne
+Karenzzeit, laufende Pods behalten ihr Image. Treten solche Ausfälle
+wieder auf, wird das Löschen in der Registry geändert, nicht der Pin.
+Den Broker gibt es nur als Branch-Tag <code>main</code>, er ist per Digest
+gepinnt. Renovate hebt beide.</li>
 <li>Gründe für den Fork: Upstream kodiert bei jedem etwa 4 s langen
 Kamerasegment das ganze bisherige Event neu nach MP4, in der Anfrage des
 Geräts. Bei längeren Events wurde der Container deshalb mehrfach am
@@ -1497,7 +1501,11 @@ und den Fork archivieren.</li>
 			</tr>
 			<tr>
 					<td><code>kustomization.yaml</code></td>
-					<td>Chart-Einbindung und die Secrets</td>
+					<td>Chart-Einbindung</td>
+			</tr>
+			<tr>
+					<td><code>external-secrets.yaml</code></td>
+					<td>Secrets aus OpenBao</td>
 			</tr>
 			<tr>
 					<td><code>device/</code></td>
@@ -1697,8 +1705,9 @@ sich nur auf der Netzwerkseite abschotten.</p>
 </h3>
 <ol>
 <li>
-<p>Die Secrets stehen per <code>secretGenerator</code> in <code>kustomization.yaml</code>:
-<code>localkit-app</code> (<code>APP_KEY</code> sowie <code>LOCALKIT_S3_KEY</code> und <code>LOCALKIT_S3_SECRET</code>)
+<p>Die Werte liegen in OpenBao unter <code>kv/localkit/localkit</code> (<code>app_key</code>,
+<code>s3_access_key</code>, <code>s3_secret_key</code>, <code>rpc_secret</code>); <code>external-secrets.yaml</code>
+legt daraus <code>localkit-app</code> (<code>APP_KEY</code> sowie <code>LOCALKIT_S3_KEY</code> und <code>LOCALKIT_S3_SECRET</code>)
 und <code>localkit-storage</code> (<code>GARAGE_RPC_SECRET</code> und dieselben S3-Werte als
 <code>GARAGE_DEFAULT_*</code>). Der im Image eingebaute <code>APP_KEY</code> ist für alle
 Installationen gleich und wird deshalb überschrieben. Die S3-Werte wirken
@@ -1963,14 +1972,14 @@ Original-Firmware und spricht mit der Petkit-Cloud.</p>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/hx53-de/readme/">
+              href="/posts/homelab/k3s-prod/apps/corenetworks-dns-operator/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;hx53.de
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-21T12:50:20&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1979,14 +1988,14 @@ Original-Firmware und spricht mit der Petkit-Cloud.</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/home-assistant/readme/">
+              href="/posts/homelab/k3s-prod/apps/paperless/readme/">
               <span class="leading-6">
-                Home Assistant&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Paperless-ngx&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-21T22:34:39&#43;01:00">21 November 2026</time>
+                <time datetime="2026-12-21T13:08:20&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

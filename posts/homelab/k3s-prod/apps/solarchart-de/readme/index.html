@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-20T00:29:08+01:00">
-		<meta property="article:modified_time" content="2026-11-20T00:29:08+01:00">
+		<meta property="article:published_time" content="2026-12-21T10:37:07+01:00">
+		<meta property="article:modified_time" content="2026-12-21T10:37:07+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-20T00:29:08\u002b01:00",
-    "datePublished": "2026-11-20T00:29:08\u002b01:00",
+    "dateCreated": "2026-12-21T10:37:07\u002b01:00",
+    "datePublished": "2026-12-21T10:37:07\u002b01:00",
     
-    "dateModified": "2026-11-20T00:29:08\u002b01:00",
+    "dateModified": "2026-12-21T10:37:07\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/solarchart-de/readme/",
-    "wordCount": "277"
+    "wordCount": "289"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>277 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>289 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1460,11 +1460,12 @@ Abschnitt „git-sync bei Ausfällen der Quelle“.</p>
     
 </h3>
 <p>Das Repository ist privat. git-sync liest Benutzername und Token aus dem Secret
-<code>solarchart-de-git</code>, das nicht in Git liegt und von Hand angelegt wird. Ein
-Forgejo-Token mit dem Scope <code>read:repository</code> genügt:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n solarchart-de create secret generic solarchart-de-git <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">username</span><span class="o">=</span>pyrox <span class="se">\
-</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">&#39;&lt;forgejo-token&gt;&#39;</span></span></span></code></pre></div></div>
+<code>solarchart-de-git</code>, das das <code>ExternalSecret</code> in <code>external-secrets.yaml</code> aus
+OpenBao anlegt, Pfad <code>kv/solarchart-de/solarchart-de-git</code>. Ein Forgejo-Token
+mit dem Scope <code>read:repository</code> genügt (angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s2">&#34;TOKEN?Forgejo-Token: &#34;</span><span class="p">;</span> <span class="nb">echo</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$TOKEN</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv solarchart-de/solarchart-de-git <span class="nv">username</span><span class="o">=</span>pyrox <span class="nv">password</span><span class="o">=</span>-
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">unset</span> TOKEN</span></span></code></pre></div></div>
 <p>Fehlt das Secret, startet der Pod nicht (<code>CreateContainerConfigError</code>).</p>
 
 <h3 class="relative group">Lokale Anpassungen
@@ -1519,7 +1520,7 @@ bevor die Anfrage nginx erreicht. Maßgeblich ist der Ingress in <code>values.ya
 <ul>
 <li>Ingress-Controller (Traefik) mit den Middlewares <code>localnet</code> und <code>authentik</code></li>
 <li>reloader, damit Änderungen an der nginx-Konfiguration ankommen</li>
-<li>Secret <code>solarchart-de-git</code> im Namespace</li>
+<li>Wert unter <code>kv/solarchart-de/solarchart-de-git</code> in OpenBao</li>
 <li>Forgejo-Instanz mit dem Quell-Repository</li>
 </ul>
 
@@ -1754,14 +1755,14 @@ bevor die Anfrage nginx erreicht. Maßgeblich ist der Ingress in <code>values.ya
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/zyria-de/readme/">
+              href="/posts/homelab/k3s-prod/apps/ucg-cert/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;zyria.de Webseite
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;UCG-Zertifikat
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1770,14 +1771,14 @@ bevor die Anfrage nginx erreicht. Maßgeblich ist der Ingress in <code>values.ya
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/quaecki-de/readme/">
+              href="/posts/homelab/k3s-prod/apps/cve-dashboard/readme/">
               <span class="leading-6">
-                quaecki.de&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                &ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-20T00:29:08&#43;01:00">20 November 2026</time>
+                <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

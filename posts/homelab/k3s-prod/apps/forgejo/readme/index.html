@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T11:57:17+02:00">
-		<meta property="article:modified_time" content="2026-12-15T13:11:04+01:00">
+		<meta property="article:modified_time" content="2026-12-22T01:07:36+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Forgejo">
 		<meta property="article:tag" content="Git">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T11:57:17\u002b02:00",
     "datePublished": "2025-10-17T11:57:17\u002b02:00",
     
-    "dateModified": "2026-12-15T13:11:04\u002b01:00",
+    "dateModified": "2026-12-22T01:07:36\u002b01:00",
     
     "keywords": ["kubernetes","forgejo","git"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/forgejo/readme/",
-    "wordCount": "2173"
+    "wordCount": "2794"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-15T13:11:04&#43;01:00">Aktualisiert: 15 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2173 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-22T01:07:36&#43;01:00">Aktualisiert: 22 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2794 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1151,6 +1151,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#vorgaben-für-pull-requests">Vorgaben für Pull Requests</a></li>
           </ul>
         </li>
+        <li><a href="#aufbewahrung-der-actions-läufe">Aufbewahrung der Actions-Läufe</a>
+          <ul>
+            <li><a href="#token">Token</a></li>
+          </ul>
+        </li>
         <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
         <li><a href="#installation">Installation</a></li>
         <li><a href="#abhängigkeiten">Abhängigkeiten</a></li>
@@ -1183,6 +1188,11 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
             <li><a href="#wichtige-einstellungen">Wichtige Einstellungen</a></li>
             <li><a href="#erscheinungsbild">Erscheinungsbild</a></li>
             <li><a href="#vorgaben-für-pull-requests">Vorgaben für Pull Requests</a></li>
+          </ul>
+        </li>
+        <li><a href="#aufbewahrung-der-actions-läufe">Aufbewahrung der Actions-Läufe</a>
+          <ul>
+            <li><a href="#token">Token</a></li>
           </ul>
         </li>
         <li><a href="#metriken-der-datenbank">Metriken der Datenbank</a></li>
@@ -1438,8 +1448,22 @@ sind Googlebot/Bingbot (halten sich an robots.txt) sowie generische Clients wie
 <li><strong>Metriken</strong>: <code>/metrics</code> ist ohne Token eingeschaltet. Prometheus holt die Werte clusterintern am Service <code>forgejo-http</code> ab (Annotationen <code>prometheus.io/*</code>, Job <code>kubernetes-service-endpoints</code>). Über Traefik sperrt die IngressRoute <code>forgejo-metrics</code> den Pfad mit <code>ai-bot-deny</code> für alle; <code>localnet</code> allein reicht nicht, siehe <a href="/posts/homelab/k3s-prod/apps/traefik/readme/" >traefik</a>.</li>
 <li><strong>Datenbank</strong>: MariaDB läuft als eigenes Release <code>forgejo-mariadb</code> aus dem
 CloudPirates-Chart auf dem Volume <code>forgejo-db</code>, bewusst auf <code>lts</code> samt Digest.
-Die Zugangsdaten liegen im von Hand angelegten Secret <code>forgejo-mariadb-auth</code>
-(Schlüssel <code>mariadb-root-password</code>, <code>mariadb-password</code>, <code>metricsExporterPassword</code>), nicht im Repository.
+Das Volume hat seit 21.12.2026 20 GiB statt 5 GiB: <code>action_run</code> behält jeden
+Lauf samt Ereignis-Nutzlast (rund 15 KB je Lauf) und wuchs zuletzt um etwa
+0,7 GB im Monat. Vergrößert wird in zwei Schritten, erst der PVC, nach der
+Longhorn-Erweiterung die Kapazität des statischen PV; zieht das PV zuerst
+nach, setzt Argo es zurück oder der Resizer überspringt die Erweiterung.
+Die Zugangsdaten liegen im Secret <code>forgejo-mariadb-auth</code>
+(Schlüssel <code>mariadb-root-password</code>, <code>mariadb-password</code>, <code>metricsExporterPassword</code>). Es entsteht
+aus <code>kv/forgejo/generated/mariadb</code> in OpenBao (<code>external-secrets.yaml</code>); ein Generator
+(<code>generated.yaml</code>) schreibt dort nur, wenn der Pfad leer ist. <code>mariadb-password</code> steht
+zusätzlich als <code>FORGEJO__database__PASSWD</code> in <code>values.yaml</code> und muss gleich bleiben.
+Das Postfach-Kennwort für eingehende Mail (<code>forgejo-email-incoming</code>, Schlüssel <code>password</code>)
+kommt aus <code>kv/forgejo/forgejo-email-incoming</code>.
+<code>SECRET_KEY</code>, <code>LFS_JWT_SECRET</code> und <code>INTERNAL_TOKEN</code> stehen nicht mehr in <code>values.yaml</code>: <code>deployment.env</code>
+liest sie per <code>secretKeyRef</code> aus <code>forgejo-app-secrets</code> (<code>kv/forgejo/forgejo-app-secrets</code>, übernommen,
+nie neu erzeugen, <code>SECRET_KEY</code> verschlüsselt Geheimnisse in der Datenbank), das Datenbank-Passwort aus
+<code>forgejo-mariadb-auth</code> und das Mail-Passwort aus <code>forgejo-email-incoming</code> (dasselbe Postfach).
 Renovate hebt den Digest per PR ohne Automerge, weil <code>lts</code> auch die
 Hauptversion wechseln kann; <code>MARIADB_AUTO_UPGRADE</code> zieht das
 Datenverzeichnis beim Start nach.</li>
@@ -1451,6 +1475,10 @@ Ein-/Ausgabe über Longhorn. Mit dem Standardwert liefen solche Abfragen am
 25.11.2026 zwischen 14 und 47 Sekunden und die Seite antwortete teils mit HTTP 500.
 Wächst der Datenbestand weiter, gehört der Wert mit ihm angehoben; gemessen wird er
 mit <code>SELECT ROUND(SUM(data_length+index_length)/1048576) FROM information_schema.tables</code> in <code>statefulset/forgejo-mariadb</code>.</li>
+<li><strong>Undo-Tablespaces</strong>: <code>innodb_undo_log_truncate</code> ist an, damit der Purge die drei
+Undo-Dateien (<code>undo001</code> bis <code>undo003</code>) wieder auf <code>innodb_max_undo_log_size</code>
+verkleinert. Ohne die Einstellung wachsen sie nur; am 21.12.2026 belegten sie
+940 MB des 5-GiB-Volumes.</li>
 <li><strong>Image-Updates</strong>: Alle Images pflegt Renovate, Keel ist nicht im Spiel.</li>
 <li><strong>Speicher</strong>: Sowohl die Git-Daten als auch die Datenbank werden persistent auf Longhorn-Volumes (PVC) gespeichert.</li>
 <li><strong>Datenlokalität</strong>: <code>forgejo-data</code> steht in Longhorn auf <code>dataLocality: disabled</code>, abweichend vom Cluster-Standard <code>best-effort</code>. Zieht der Pod auf einen anderen Node, etwa nach einem Neustart, liest er die Daten über das Storage-Netz, statt dass Longhorn ein lokales Replikat des 50-GiB-Volumes kopiert. Eine solche Kopie hat am 19.10.2026 bei Plex etcd blockiert. Die Einstellung liegt am Longhorn-Volume, nicht in diesem Verzeichnis, weil das PV statisch angelegt ist: <code>kubectl patch volumes.longhorn.io -n longhorn-system forgejo-data --type merge -p '{&quot;spec&quot;:{&quot;dataLocality&quot;:&quot;disabled&quot;}}'</code>. <code>forgejo-db</code> bleibt auf <code>best-effort</code>.</li>
@@ -1541,6 +1569,111 @@ Datei.</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">FORGEJO_URL</span><span class="o">=</span>https://&lt;host&gt; <span class="nv">FORGEJO_TOKEN</span><span class="o">=</span>&lt;token&gt; python3 apps/forgejo/repo-defaults.py</span></span></code></pre></div></div>
 <p>Mit <code>--apply</code> setzt das Skript die Werte.</p>
 
+<h3 class="relative group">Aufbewahrung der Actions-Läufe
+    <div id="aufbewahrung-der-actions-läufe" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#aufbewahrung-der-actions-l%c3%a4ufe" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Forgejo behält jeden Actions-Lauf samt Ereignis-Nutzlast in <code>action_run</code>
+(rund 11 bis 15 KB je Lauf) und hat dafür keine Aufbewahrungsfrist:
+<code>cron.cleanup_actions</code> räumt nur Logs und Artefakte, <code>cron.delete_old_actions</code>
+den Aktivitäts-Feed. Der CronJob <code>forgejo-prune-action-runs</code>
+(<code>prune-action-runs.yaml</code>, Skript <code>prune-action-runs.py</code>) löscht deshalb jede
+Nacht um 04:15 Ortszeit alle beendeten Läufe, die älter als 90 Tage sind
+(<code>RETENTION_DAYS</code>).</p>
+<p>Er geht über die API, nicht per SQL: <code>DELETE /repos/{owner}/{repo}/actions/runs/{id}</code>
+löscht in einer Transaktion Jobs, Tasks, Steps, Step-Zusammenfassungen,
+Task-Ausgaben und Logs des Laufs und markiert seine Artefakte zum Löschen
+(<code>services/actions/run.go</code>, <code>DeleteRun</code>). Laufende oder wartende Läufe lehnt
+Forgejo ab; das Skript überspringt sie und zählt sie mit. Die Einträge in
+<code>commit_status</code> bleiben, der Haken am Commit also auch; nur ihr Link auf die
+Laufseite führt danach ins Leere.</p>
+<p>Die Repositories ermittelt das Skript selbst über <code>/repos/search</code>.
+Archivierte Repositories sind dabei, die Lösch-Route sperrt sie nicht. Ein
+Repository mit abgeschalteten Actions beantwortet die Lauf-Liste mit 404 und
+wird übersprungen; seine alten Läufe bleiben, bis Actions dort wieder an sind.
+Die
+Lauf-Liste ist nach ID absteigend sortiert und kennt keinen Altersfilter. Das
+Skript beginnt deshalb auf der letzten Seite und arbeitet sich nach vorn, bis
+eine Seite einen Lauf jünger als die Frist enthält.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Variable</th>
+					<th>Standard</th>
+					<th>Zweck</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>RETENTION_DAYS</code></td>
+					<td>90</td>
+					<td>Mindestalter eines Laufs in Tagen</td>
+			</tr>
+			<tr>
+					<td><code>MAX_DELETIONS</code></td>
+					<td>15000</td>
+					<td>höchstens so viele Löschungen je Nacht, der Rest folgt in der nächsten</td>
+			</tr>
+			<tr>
+					<td><code>DELETE_DELAY</code></td>
+					<td>0.3</td>
+					<td>Pause in Sekunden nach jeder Löschung, schont die Datenbank</td>
+			</tr>
+			<tr>
+					<td><code>PAGE_LIMIT</code></td>
+					<td>50</td>
+					<td>Läufe je Listenabfrage</td>
+			</tr>
+			<tr>
+					<td><code>DRY_RUN</code></td>
+					<td>false</td>
+					<td><code>true</code> zählt nur, was gelöscht würde</td>
+			</tr>
+	</tbody>
+</table>
+<p>Das Protokoll des Jobs nennt je Repository die gelöschten, übersprungenen und
+gescheiterten Läufe und am Ende die Summe. Scheitert eine Löschung, endet der
+Job mit Code 1 und bleibt als fehlgeschlagen stehen (<code>backoffLimit: 0</code>, kein
+zweiter Versuch in derselben Nacht).</p>
+<p>Der Job spricht Forgejo am Service <code>forgejo-http</code> an; die NetworkPolicy
+<code>forgejo</code> lässt dafür Pods mit dem Label
+<code>app.kubernetes.io/name: forgejo-prune-action-runs</code> auf Port 3000 zu.</p>
+<p>Den Platz in den <code>.ibd</code>-Dateien gibt MariaDB erst nach einem
+<code>OPTIMIZE TABLE</code> zurück; das läuft nur von Hand und sperrt die Tabelle
+während des Neuaufbaus kurz.</p>
+
+<h4 class="relative group">Token
+    <div id="token" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#token" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Das Skript braucht das Token eines Administrators mit dem Scope
+<code>write:repository</code>: Nur ein Administrator sieht über <code>/repos/search</code> alle
+Repositories und darf in jedem Läufe löschen. Es liegt in OpenBao unter
+<code>kv/forgejo/forgejo-prune-action-runs</code> (Schlüssel <code>token</code>), das
+ExternalSecret in <code>prune-action-runs.yaml</code> legt daraus das Secret
+<code>forgejo-prune-action-runs</code> an. Anlegen, ohne dass der Wert erscheint
+(angemeldet an OpenBao wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n forgejo <span class="nb">exec</span> deploy/forgejo -c forgejo -- <span class="se">\
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  forgejo admin user generate-access-token --username &lt;admin&gt; <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  --token-name prune-action-runs --scopes write:repository --raw <span class="se">\
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="p">|</span> tr -d <span class="s1">&#39;\n&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl">  <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv forgejo/forgejo-prune-action-runs <span class="nv">token</span><span class="o">=</span>- &gt;/dev/null</span></span></code></pre></div></div>
+<p>Zum Wechseln dasselbe mit neuem <code>--token-name</code>, danach das alte Token in den
+Einstellungen des Kontos unter Anwendungen löschen. Das ExternalSecret zieht
+den neuen Wert spätestens nach einer Stunde.</p>
+<p>Von Hand, zunächst ohne Löschung:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">FORGEJO_URL</span><span class="o">=</span>https://&lt;host&gt; <span class="nv">FORGEJO_TOKEN</span><span class="o">=</span>&lt;token&gt; <span class="nv">DRY_RUN</span><span class="o">=</span><span class="nb">true</span> python3 apps/forgejo/prune-action-runs.py</span></span></code></pre></div></div>
+
 <h3 class="relative group">Metriken der Datenbank
     <div id="metriken-der-datenbank" class="anchor"></div>
     
@@ -1560,25 +1693,18 @@ des Secrets <code>forgejo-mariadb-auth</code>; ohne diesen Schlüssel startet de
 Benutzer selbst legt der CronJob <code>mariadb-exporter-user.yaml</code> an, alle
 15 Minuten und idempotent, auch ohne Sync: Der Chart tut das nur in einem leeren
 Datenverzeichnis, auf einer bestehenden oder aus einem Dump wiederhergestellten
-Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel legt, wie die übrigen Secrets dieser
-App, einmal jemand von Hand an:</p>
+Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel
+erzeugt heute der Generator unter <code>kv/forgejo/generated/mariadb</code>. Eingeschaltet wurde der
+Exporter so:</p>
 <ol>
-<li>
-<p>Schlüssel anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;kubectl -n forgejo patch secret forgejo-mariadb-auth --type merge -p &#34;{\&#34;data\&#34;:{\&#34;metricsExporterPassword\&#34;:\&#34;$(openssl rand -hex 24 | tr -d &#34;\n&#34; | base64)\&#34;}}&#34;&#39;</span></span></span></code></pre></div></div>
-<p>Ein geändertes Secret startet über Reloader die Pods neu, die es
-einbinden (hier die MariaDB).</p>
-</li>
-<li>
-<p>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
+<li>Schlüssel anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet. Ein geändertes Secret startet über Reloader die Pods neu, die es
+einbinden (hier die MariaDB).</li>
+<li>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
 legt der CronJob den Benutzer beim nächsten Lauf an (höchstens 15 Minuten). Bis dahin meldet der Exporter
-<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</p>
-</li>
-<li>
-<p>Prüfen: Job <code>forgejo-mariadb</code> in Prometheus auf <code>up == 1</code> und
+<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</li>
+<li>Prüfen: Job <code>forgejo-mariadb</code> in Prometheus auf <code>up == 1</code> und
 <code>mysql_up == 1</code>. Fehlt der Benutzer, steht der Grund im Log des Jobs
-<code>forgejo-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</p>
-</li>
+<code>forgejo-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</li>
 </ol>
 <p>Auf einer frischen Instanz gibt man den Schlüssel gleich beim Anlegen des
 Secrets mit. Das Pod-Label <code>app.kubernetes.io/name: mariadb-exporter-user</code> des
@@ -1741,7 +1867,8 @@ Aufgaben ein. Eine aus <code>values.yaml</code> gestrichene Option bleibt in
 <code>/data/gitea/conf/app.ini</code> stehen und muss dort von Hand entfernt werden.</li>
 <li><code>cron.delete_old_actions</code> räumt den <strong>Aktivitäts-Feed</strong> (Tabelle <code>action</code>)
 auf, nicht die Forgejo-Actions-Läufe. Für <code>action_run</code>/<code>action_task</code> gibt es
-in v16 keinen eingebauten Aufräum-Task.
+auch in v17 keinen eingebauten Aufräum-Task; die Läufe räumt der CronJob aus
+dem Abschnitt <a href="/posts/homelab/k3s-prod/apps/forgejo/readme/#aufbewahrung-der-actions-l%c3%a4ufe" >Aufbewahrung der Actions-Läufe</a>.
 Aufbewahrt werden die Einträge 8784h (366 Tage), damit die Heatmap auf der
 Profilseite ein volles Jahr zeigt; mit kürzerer Frist bleibt sie teilweise
 leer.</li>

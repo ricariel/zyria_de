@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-10-23T23:00:00+02:00">
-		<meta property="article:modified_time" content="2026-12-07T11:30:21+01:00">
+		<meta property="article:modified_time" content="2026-12-21T21:49:14+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Crowdsec">
 		<meta property="article:tag" content="Security">
@@ -313,12 +313,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-10-23T23:00:00\u002b02:00",
     "datePublished": "2026-10-23T23:00:00\u002b02:00",
     
-    "dateModified": "2026-12-07T11:30:21\u002b01:00",
+    "dateModified": "2026-12-21T21:49:14\u002b01:00",
     
     "keywords": ["kubernetes","crowdsec","security","traefik","postgresql"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/crowdsec/readme/",
-    "wordCount": "2117"
+    "wordCount": "2149"
   }]
   </script>
 
@@ -965,7 +965,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-10-23T23:00:00&#43;02:00">23 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-07T11:30:21&#43;01:00">Aktualisiert: 7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2117 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-10-23T23:00:00&#43;02:00">23 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T21:49:14&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2149 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1185,6 +1185,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#konfiguration">Konfiguration</a></li>
         <li><a href="#central-api-und-console">Central API und Console</a></li>
         <li><a href="#secrets">Secrets</a></li>
+        <li><a href="#agents-und-bouncer-auf-den-hosts">Agents und Bouncer auf den Hosts</a></li>
         <li><a href="#appsec">AppSec</a></li>
         <li><a href="#betrieb">Betrieb</a></li>
         <li><a href="#bouncer-testen">Bouncer testen</a></li>
@@ -1211,6 +1212,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#konfiguration">Konfiguration</a></li>
         <li><a href="#central-api-und-console">Central API und Console</a></li>
         <li><a href="#secrets">Secrets</a></li>
+        <li><a href="#agents-und-bouncer-auf-den-hosts">Agents und Bouncer auf den Hosts</a></li>
         <li><a href="#appsec">AppSec</a></li>
         <li><a href="#betrieb">Betrieb</a></li>
         <li><a href="#bouncer-testen">Bouncer testen</a></li>
@@ -1520,8 +1522,9 @@ statt einer Stunde: Jeder Traefik-Pod legt einen Eintrag
 mehr als 250 AppSec-Alarme pro Stunde, und die 5000 reichten nur für
 etwa 19 Stunden; ältere Alarme waren aus der Datenbank verschwunden,
 bevor jemand sie ansah. <code>max_age</code> bleibt bei 7 Tagen.</li>
-<li><code>allowed_ranges</code> der automatischen Registrierung umfasst nur das Pod-Netz
-des Clusters.</li>
+<li><code>allowed_ranges</code> der automatischen Registrierung umfasst das Pod-Netz des
+Clusters und die eigenen Netze, aus denen die Linux-Hosts kommen
+(Abschnitt Agents und Bouncer auf den Hosts).</li>
 <li>Eigene Adressen stehen in der Whitelist <code>zyria-whitelist.yaml</code>
 (<code>config.parsers.s02-enrich</code>), dieselben wie in der Middleware
 <code>localnet</code> von <code>apps/traefik</code>. Private Bereiche deckt der Parser
@@ -1553,7 +1556,7 @@ mit Szenario und Zeitpunkt an die CrowdSec SAS (Frankreich) und bezieht
 dafür die Community-Blockliste. Anfrageinhalte und Nutzerdaten werden nicht
 übertragen.</p>
 <p>Die Console (app.crowdsec.net) ist vorbereitet: Die LAPI meldet sich dort
-an, sobald das Secret <code>crowdsec-keys</code> einen <code>ENROLL_KEY</code> enthält. Ohne
+an, sobald das Secret <code>crowdsec-keys</code> einen <code>ENROLL_KEY</code> enthält (aus OpenBao, siehe Secrets). Ohne
 den Schlüssel überspringt das Startskript die Anmeldung. Über die Console
 fließen zusätzlich Alarme und Metriken ab. Die angemeldete Instanz muss in
 der Console einmal angenommen werden.</p>
@@ -1585,45 +1588,45 @@ Anfrage selbst (Abschnitt AppSec).</p>
 	<tbody>
 			<tr>
 					<td><code>crowdsec-keys</code></td>
-					<td><code>secretGenerator</code> in <code>kustomization.yaml</code></td>
-					<td><code>postgres-password</code></td>
-					<td>Superuser <code>postgres</code></td>
+					<td><code>kv/crowdsec/generated/postgres</code> (Generator)</td>
+					<td><code>postgres-password</code>, <code>CUSTOM_PASSWORD</code></td>
+					<td>Superuser <code>postgres</code>, Eigentümer der Datenbank <code>crowdsec</code></td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
-					<td><code>CUSTOM_USER</code>, <code>CUSTOM_DB</code>, <code>CUSTOM_PASSWORD</code></td>
+					<td>Template</td>
+					<td><code>CUSTOM_USER</code>, <code>CUSTOM_DB</code></td>
 					<td>Rolle und Datenbank <code>crowdsec</code></td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
-					<td><code>csLapiSecret</code></td>
-					<td>Signierschlüssel der LAPI</td>
+					<td><code>kv/crowdsec/generated/lapi</code> (Generator)</td>
+					<td><code>csLapiSecret</code>, <code>registrationToken</code></td>
+					<td>Signierschlüssel der LAPI, Token für die Registrierung der Agents</td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
-					<td><code>registrationToken</code></td>
-					<td>Token für die automatische Registrierung der Agents</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
+					<td><code>kv/crowdsec/crowdsec-keys</code></td>
 					<td><code>ENROLL_KEY</code></td>
 					<td>optional, Anmeldung an der Console</td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
+					<td><code>kv/crowdsec/crowdsec-keys</code></td>
 					<td><code>BOUNCER_KEY_traefik</code></td>
 					<td>registriert den Bouncer von Traefik bei der LAPI</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>kv/crowdsec/generated/bouncer-hosts</code> (Generator)</td>
+					<td><code>BOUNCER_KEY_hosts</code></td>
+					<td>registriert die Firewall-Bouncer der Linux-Hosts, ein Schlüssel für alle</td>
 			</tr>
 			<tr>
 					<td><code>crowdsec-bouncer-key</code></td>
 					<td><code>secretGenerator</code> in <code>apps/traefik/kustomization.yaml</code>, Namespace <code>kube-system</code></td>
 					<td><code>BOUNCER_KEY_traefik</code></td>
-					<td>derselbe Wert, Traefik liest ihn als Datei</td>
+					<td>derselbe Wert, Traefik liest ihn als Datei; bleibt Bootstrap, weil Traefik ohne das Secret nicht startet</td>
 			</tr>
 			<tr>
 					<td><code>crowdsec-capi-credentials</code></td>
@@ -1633,59 +1636,62 @@ Anfrage selbst (Abschnitt AppSec).</p>
 			</tr>
 	</tbody>
 </table>
-<p>Das Chart würde <code>csLapiSecret</code> und <code>registrationToken</code> selbst erzeugen,
-per <code>lookup</code> und Zufallswert. Unter Kustomize liefert <code>lookup</code> nichts, jedes
-Rendern durch Argo CD ergäbe neue Werte. Deshalb kommen beide aus
-<code>crowdsec-keys</code> (<code>secrets.externalSecret</code> in <code>values.yaml</code>).</p>
-<p>Angelegt wird <code>crowdsec-keys</code> mit diesem Befehl aus dem Wurzelverzeichnis
-des Repositories. Er erzeugt die Werte, ohne sie auszugeben, und setzt
-<code>.secretGenerator</code> neu. Für eine bestehende Datenbank nur zusammen mit
-einem leeren Datenverzeichnis verwenden, denn PostgreSQL liest die
-Passwörter nur beim ersten Start:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">/apps/crowdsec&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">ADMIN_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">OWNER_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">       <span class="nv">LAPI_SECRET</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">REG_TOKEN</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;crowdsec-keys&#34;, &#34;namespace&#34;: &#34;crowdsec&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s1">         &#34;postgres-password=&#34; + strenv(ADMIN_PW),
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">         &#34;CUSTOM_USER=crowdsec&#34;,
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">         &#34;CUSTOM_DB=crowdsec&#34;,
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s1">         &#34;CUSTOM_PASSWORD=&#34; + strenv(OWNER_PW),
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s1">         &#34;csLapiSecret=&#34; + strenv(LAPI_SECRET),
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s1">         &#34;registrationToken=&#34; + strenv(REG_TOKEN)]}]
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;password=|PASSWORD=|csLapiSecret=|registrationToken=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">13</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ADMIN_PW OWNER_PW LAPI_SECRET REG_TOKEN <span class="se">\
-</span></span></span><span class="line"><span class="ln">14</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat kustomization.yaml</span></span></code></pre></div></div>
-<p>Den Enroll-Key der Console (app.crowdsec.net, &ldquo;Security Engines&rdquo;,
-&ldquo;Enroll command&rdquo;) ergänzt dieser Befehl. Er fragt den Schlüssel verdeckt ab
-und hängt ihn an <code>crowdsec-keys</code> an:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">/apps/crowdsec&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;Enroll key: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs ENROLL <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">ENROLL</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> ENROLL <span class="se">\
-</span></span></span><span class="line"><span class="ln">5</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;(.secretGenerator[] | select(.name == &#34;crowdsec-keys&#34;) | .literals) += [&#34;ENROLL_KEY=&#34; + strenv(ENROLL)]
-</span></span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;^ENROLL_KEY=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">7</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ENROLL <span class="se">\
-</span></span></span><span class="line"><span class="ln">8</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat kustomization.yaml</span></span></code></pre></div></div>
-<p>Den Schlüssel des Bouncers erzeugt dieser Befehl, ohne ihn auszugeben,
-und schreibt ihn in beide Secrets. Er überschreibt einen vorhandenen
-<code>BOUNCER_KEY_traefik</code>:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">/apps&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">BOUNCER_KEY</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;(.secretGenerator[] | select(.name == &#34;crowdsec-keys&#34;) | .literals) |= (map(select(test(&#34;^BOUNCER_KEY_traefik=&#34;) | not)) + [&#34;BOUNCER_KEY_traefik=&#34; + strenv(BOUNCER_KEY)])
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;^BOUNCER_KEY_traefik=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> crowdsec/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;crowdsec-bouncer-key&#34;, &#34;namespace&#34;: &#34;kube-system&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">         &#34;BOUNCER_KEY_traefik=&#34; + strenv(BOUNCER_KEY)]}]
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[]) line_comment = &#34;gitleaks:allow&#34;&#39;</span> traefik/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> BOUNCER_KEY <span class="se">\
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat crowdsec/kustomization.yaml traefik/kustomization.yaml</span></span></code></pre></div></div>
-<p><code>.secretGenerator = [...]</code> in <code>apps/traefik/kustomization.yaml</code> setzt
-die Liste dort neu. Kommt dort später ein weiteres Secret dazu, muss der
-Befehl angepasst werden.</p>
+<p><code>crowdsec-keys</code> legt ESO aus OpenBao an (<code>external-secrets.yaml</code>, Generator in
+<code>generated.yaml</code>, der nur in leere Pfade schreibt). Das Chart würde
+<code>csLapiSecret</code> und <code>registrationToken</code> selbst erzeugen, per <code>lookup</code> und
+Zufallswert; unter Kustomize liefert <code>lookup</code> nichts, deshalb kommen beide aus
+<code>crowdsec-keys</code> (<code>secrets.externalSecret</code> in <code>values.yaml</code>). Die
+Datenbank-Passwörter gelten nur beim Anlegen des leeren Datenverzeichnisses.</p>
+<p>Den Enrollment-Key der Console setzt man in OpenBao (angemeldet wie in
+<code>apps/openbao/README.md</code>, Abschnitt Zugang):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s2">&#34;ENROLL?Enrollment-Key: &#34;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$ENROLL</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv patch -mount<span class="o">=</span>kv crowdsec/crowdsec-keys <span class="nv">ENROLL_KEY</span><span class="o">=</span>- &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ENROLL</span></span></code></pre></div></div>
+<p>Einen neuen Schlüssel des Bouncers schreibt dieser Befehl in OpenBao und in
+den Bootstrap-Generator von Traefik, ohne ihn auszugeben; beide gehen danach
+mit einem Pull Request und dem Nachtfenster zusammen aus:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">/apps&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">BOUNCER_KEY</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$BOUNCER_KEY</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv patch -mount<span class="o">=</span>kv crowdsec/crowdsec-keys <span class="nv">BOUNCER_KEY_traefik</span><span class="o">=</span>- &gt;/dev/null <span class="se">\
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;(.secretGenerator[] | select(.name == &#34;crowdsec-bouncer-key&#34;) | .literals) = [&#34;BOUNCER_KEY_traefik=&#34; + strenv(BOUNCER_KEY)]
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="s1">     | (.secretGenerator[] | select(.name == &#34;crowdsec-bouncer-key&#34;) | .literals[]) line_comment = &#34;gitleaks:allow&#34;&#39;</span> traefik/kustomization.yaml <span class="se">\
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> BOUNCER_KEY <span class="se">\
+</span></span></span><span class="line"><span class="ln">7</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat traefik/kustomization.yaml</span></span></code></pre></div></div>
 <p><code>crowdsec-capi-credentials</code> gehört nicht zu Argo CD und bleibt beim
 Entfernen der App stehen. Wird es gelöscht, registriert der Job die
 Instanz beim nächsten Sync neu.</p>
+
+<h3 class="relative group">Agents und Bouncer auf den Hosts
+    <div id="agents-und-bouncer-auf-den-hosts" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#agents-und-bouncer-auf-den-hosts" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Die Linux-Hosts außerhalb des Clusters (Proxmox, k3s-Nodes und weitere)
+haben einen eigenen Agent und den Firewall-Bouncer für nftables,
+eingerichtet mit der Rolle <code>ricariel.unixoid.crowdsec</code> aus <code>ansible-main</code>.
+Beide sprechen mit dieser LAPI über den Ingress <code>crowdsec-lapi</code>
+(<code>lapi-ingress.yaml</code>), der nur aus den eigenen Netzen erreichbar ist
+(<code>localnet</code>).</p>
+<ul>
+<li>Die Agents melden sich mit <code>registrationToken</code> per automatischer
+Registrierung an. Die LAPI sieht die Hosts über Traefik und nimmt deren
+Adresse aus <code>X-Forwarded-For</code>, aber nur von Traefik selbst
+(<code>trusted_ips</code>: Pod-Netz).</li>
+<li>Alle Firewall-Bouncer nutzen den Schlüssel <code>BOUNCER_KEY_hosts</code>; die LAPI
+führt jeden als <code>hosts@&lt;Adresse&gt;</code>.</li>
+<li>Die Bouncer verwerfen Pakete gesperrter Adressen auf dem Host selbst, für
+alle Dienste, nicht nur für HTTP. Die Whitelist der Host-Agents pflegt
+das Inventar (<code>crowdsec_whitelist_cidrs</code>).</li>
+<li>Ansible bekommt <code>registrationToken</code> und <code>BOUNCER_KEY_hosts</code> als Kopie im
+Ansible-Vault (<code>vault_crowdsec_registration_token</code>,
+<code>vault_crowdsec_firewall_bouncer_api_key</code>), nicht per Lookup aus OpenBao.
+Wer einen der beiden Werte in OpenBao ändert, muss die Kopie im Inventar
+nachziehen und die Rolle erneut laufen lassen, sonst verlieren die Hosts
+die Verbindung zur LAPI. Eine bestehende Registrierung eines Agents hängt
+nicht am Token, nur eine neue.</li>
+</ul>
 
 <h3 class="relative group">AppSec
     <div id="appsec" class="anchor"></div>

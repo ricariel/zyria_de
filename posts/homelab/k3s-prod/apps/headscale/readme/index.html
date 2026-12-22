@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-09-02T09:39:40+02:00">
-		<meta property="article:modified_time" content="2026-12-09T02:55:31+01:00">
+		<meta property="article:modified_time" content="2026-12-21T14:19:59+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Headscale">
 		<meta property="article:tag" content="Tailscale">
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-09-02T09:39:40\u002b02:00",
     "datePublished": "2025-09-02T09:39:40\u002b02:00",
     
-    "dateModified": "2026-12-09T02:55:31\u002b01:00",
+    "dateModified": "2026-12-21T14:19:59\u002b01:00",
     
     "keywords": ["kubernetes","headscale","tailscale","vpn"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/headscale/readme/",
-    "wordCount": "1368"
+    "wordCount": "1536"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-09-02T09:39:40&#43;02:00">2 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:55:31&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1368 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-09-02T09:39:40&#43;02:00">2 September 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T14:19:59&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1536 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1382,7 +1382,7 @@ Das Helm-Chart stammt aus der OCI-Registry <a href="https://codeberg.org/wrenix"
 <li>Die Persistenz läuft über die StorageClass <code>longhorn</code> (siehe <code>storage.yaml</code>).</li>
 <li>Es sind Patches für den DERP-Dienst enthalten, um Dual-Stack (IPv4/IPv6)-Unterstützung zu ermöglichen.</li>
 <li>TLS-Zertifikate werden über Cert-Manager verwaltet.</li>
-<li>Private Schlüssel für WireGuard, Noise und DERP werden als Secrets generiert.</li>
+<li>Die privaten Schlüssel für WireGuard, Noise und DERP und das Client-Secret des Authentik-Providers liegen in OpenBao (<code>kv/headscale/headscale-keys</code>, <code>kv/headscale/generated/oidc/headscale</code>). <code>external-secrets.yaml</code> legt daraus das Secret <code>headscale-keys</code> an, das unter <code>/etc/headscale/secrets</code> hängt; die Konfiguration liest das Client-Secret per <code>oidc.client_secret_path</code>.</li>
 <li>Das Chart markiert das Secret <code>headscale</code> als Helm-Hook. Ein Patch in <code>kustomization.yaml</code> entfernt die Annotation, damit Argo CD das Secret normal abgleicht (siehe <a href="/posts/homelab/k3s-prod/apps/headscale/readme/#acl-policy-setzen" >ACL-Policy setzen</a>).</li>
 </ul>
 
@@ -1504,7 +1504,7 @@ Sekunden auf den Knoten; ein Subnet-Router eignet sich am besten dafür:</p>
 	<tbody>
 			<tr>
 					<td><code>HeadscaleMapChangesDropped</code></td>
-					<td><code>increase(headscale_mapper_changes_dropped_total{reason!=&quot;empty&quot;}[1h]) &gt; 0</code>, 5 min</td>
+					<td><code>increase(headscale_mapper_changes_dropped_total{reason!=&quot;empty&quot;}[1h]) &gt; 0</code> oder eine solche Serie, die vor einer Stunde noch fehlte, 5 min</td>
 					<td>warning</td>
 					<td>Ein verworfener Peer-Wechsel lässt Knoten mit veralteter Peer-Liste arbeiten</td>
 			</tr>
@@ -1516,8 +1516,9 @@ Sekunden auf den Knoten; ein Subnet-Router eignet sich am besten dafür:</p>
 			</tr>
 	</tbody>
 </table>
-<p>Beide Grenzen sind Bedingungen und keine gemessenen Werte: Die eine zählt ein Ereignis, das außerhalb seines Routinegrundes nicht vorkommen darf, die andere vergleicht gegen Null. Eine Messung gegen den Verlauf gibt es nicht, weil der Cluster Headscale erst seit dem 06.12.2026 abfragt. Ein ausgefallenes Ziel deckt <code>TargetDown</code> aus den Standardregeln ab, deshalb gibt es hier keinen <code>absent</code>-Wächter.</p>
+<p>Beide Grenzen sind Bedingungen und keine gemessenen Werte: Die eine zählt ein Ereignis, das außerhalb seines Routinegrundes nicht vorkommen darf, die andere vergleicht gegen Null. Die Messung über sieben Tage (14.12. bis 21.12.2026, pyrox/k3s-prod#1618) bestätigt beide: Der Knotenspeicher stand in jeder Minute auf 21, auch über drei Pods und einen gescheiterten Rollout hinweg, und außer <code>empty</code> trat kein Grund für verworfene Änderungen auf. Ein ausgefallenes Ziel deckt <code>TargetDown</code> aus den Standardregeln ab, deshalb gibt es hier keinen <code>absent</code>-Wächter.</p>
 <p><code>reason=&quot;empty&quot;</code> ist ausgenommen, und genau darum geht es bei dem Matcher: Der Batcher zählt einen Änderungssatz ohne Inhalt als verworfen, und das gehört zum Normalbetrieb. Am laufenden Endpunkt gemessen am 06.12.2026: 389 verworfene Sätze, alle mit <code>reason=&quot;empty&quot;</code>, etwa zehn je Stunde. Ohne den Matcher stünde die Regel dauerhaft in Matrix und sagte nichts. Jeder andere Grund alarmiert, ein neuer Grund einer künftigen Headscale-Version wird also nicht stillschweigend mitausgenommen.</p>
+<p>Über sieben Tage bis 21.12.2026 waren es 26603 verworfene Sätze, alle <code>empty</code>, im Median 144 und in der Spitze 912 je Stunde; die Rate ist also mit der Zahl der Knoten gestiegen, der Grund nicht. Der zweite Zweig der Regel fängt den ersten Drop eines anderen Grundes: Headscale legt die Serie für einen Grund erst beim ersten Vorkommen an, sie beginnt also bei 1 oder höher, und <code>increase()</code> sieht davon nichts, solange sie nicht weiter wächst. Belegt am 21.12.2026: Die <code>empty</code>-Serie eines frisch gestarteten Pods begann bei 5, und <code>increase()</code> lieferte für sie beim ersten Sample nichts. Ein einzelner Drop mit neuem Grund hätte also nie alarmiert. Dasselbe Muster wie bei <code>MatrixZustellungGescheitert</code>.</p>
 <p>Die beiden Objekte müssen im Render landen: Der Chart-Schalter wäre hier
 wirkungslos, und ein verlorener ServiceMonitor fällt im Betrieb nicht auf.</p>
 

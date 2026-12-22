@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-18T13:08:54+01:00">
-		<meta property="article:modified_time" content="2026-12-18T13:08:54+01:00">
+		<meta property="article:published_time" content="2026-12-21T20:22:53+01:00">
+		<meta property="article:modified_time" content="2026-12-21T20:22:53+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-18T13:08:54\u002b01:00",
-    "datePublished": "2026-12-18T13:08:54\u002b01:00",
+    "dateCreated": "2026-12-21T20:22:53\u002b01:00",
+    "datePublished": "2026-12-21T20:22:53\u002b01:00",
     
-    "dateModified": "2026-12-18T13:08:54\u002b01:00",
+    "dateModified": "2026-12-21T20:22:53\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/",
-    "wordCount": "3190"
+    "wordCount": "3206"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-18T13:08:54&#43;01:00">18 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3190 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T20:22:53&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3206 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1764,11 +1764,13 @@ zeigt und als zweiter Eintrag den Server-Side-Diff von Argo CD bricht (App
     </span>
     
 </h3>
+<p>Die Secrets entstehen per External Secrets Operator aus OpenBao
+(<code>external-secrets.yaml</code>, <code>generated.yaml</code>, <code>apps/fluent-bit/external-secrets.yaml</code>):</p>
 <table>
 	<thead>
 			<tr>
 					<th>Secret</th>
-					<th>Herkunft</th>
+					<th>Pfad in OpenBao</th>
 					<th>Schlüssel</th>
 					<th>Zweck</th>
 			</tr>
@@ -1776,51 +1778,51 @@ zeigt und als zweiter Eintrag den Server-Side-Diff von Argo CD bricht (App
 	<tbody>
 			<tr>
 					<td><code>openobserve-keys</code></td>
-					<td><code>secretGenerator</code> in <code>kustomization.yaml</code></td>
+					<td><code>kv/openobserve/openobserve-keys</code></td>
 					<td><code>ZO_ROOT_USER_EMAIL</code>, <code>ZO_ROOT_USER_PASSWORD</code></td>
 					<td>Root-Konto, legt OpenObserve beim ersten Start an</td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
-					<td><code>ZO_REPORT_SERVER_SECRET</code></td>
-					<td>Schlüssel des Report-Servers, siehe unten</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-					<td><code>O2_DEX_CLIENT_SECRET</code></td>
-					<td>Secret zwischen OpenObserve und Dex</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
-					<td><code>AUTHENTIK_CLIENT_SECRET</code></td>
-					<td>Client-Secret des Authentik-Providers <code>OpenObserve</code>, von Dex genutzt</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td></td>
+					<td><code>kv/openobserve/openobserve-keys</code></td>
 					<td><code>O2_AI_API_KEY</code></td>
 					<td>API-Key für Anthropic, von o2ai genutzt</td>
 			</tr>
 			<tr>
 					<td></td>
-					<td></td>
+					<td><code>kv/openobserve/openobserve-keys</code></td>
 					<td><code>ZO_SMTP_PASSWORD</code></td>
-					<td>Passwort des Mailkontos <code>o2@zyria.de</code></td>
+					<td>Passwort des Mailkontos von OpenObserve</td>
 			</tr>
 			<tr>
 					<td></td>
+					<td><code>kv/openobserve/generated/report-server</code> (<code>secret</code>)</td>
+					<td><code>ZO_REPORT_SERVER_SECRET</code></td>
+					<td>Schlüssel des Report-Servers, siehe unten</td>
+			</tr>
+			<tr>
 					<td></td>
+					<td><code>kv/openobserve/generated/ai-internal</code> (<code>secret</code>)</td>
 					<td><code>O2_AI_INTERNAL_SECRET</code></td>
 					<td>Zufallswert zwischen OpenObserve und o2ai</td>
 			</tr>
 			<tr>
+					<td></td>
+					<td><code>kv/openobserve/generated/oidc/dex</code> (<code>client_secret</code>)</td>
+					<td><code>O2_DEX_CLIENT_SECRET</code></td>
+					<td>Secret zwischen OpenObserve und Dex</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>kv/openobserve/generated/oidc/openobserve</code> (<code>client_secret</code>)</td>
+					<td><code>AUTHENTIK_CLIENT_SECRET</code></td>
+					<td>Client-Secret des Authentik-Providers <code>OpenObserve</code>, von Dex genutzt</td>
+			</tr>
+			<tr>
 					<td><code>fluent-bit-openobserve</code></td>
-					<td><code>secretGenerator</code> in <code>apps/fluent-bit/kustomization.yaml</code></td>
+					<td><code>kv/fluent-bit/openobserve-ingest</code></td>
 					<td><code>OPENOBSERVE_USER</code>, <code>OPENOBSERVE_PASSWORD</code></td>
-					<td>Einlieferung durch Fluent Bit, dasselbe Root-Konto</td>
+					<td>Einlieferung durch Fluent Bit im Cluster, vorerst das Root-Konto (siehe unten)</td>
 			</tr>
 	</tbody>
 </table>
@@ -1828,45 +1830,38 @@ zeigt und als zweiter Eintrag den Server-Side-Diff von Argo CD bricht (App
 neu, weil <code>lookup</code> in Argo CD keinen Clusterzugriff hat, und würde den Pod mit
 jedem Sync neu starten. <code>kustomization.yaml</code> entfernt deshalb das Secret des
 Charts samt Checksum-Annotation und verweist auf <code>openobserve-keys</code>.</p>
-<p>Angelegt werden beide Secrets mit diesem Befehl aus dem Wurzelverzeichnis des
-Repositories. Er erzeugt die Werte, ohne sie auszugeben, und setzt
-<code>.secretGenerator</code> in beiden Dateien neu. Das Root-Passwort muss Groß- und
-Kleinbuchstaben, eine Ziffer und ein Sonderzeichen enthalten, sonst bricht
-OpenObserve den Start ab; daher der feste Rahmen <code>Ob-…7Z</code>. Es gilt nur beim
-ersten Start mit leerem Volume; danach wird es in der Oberfläche geändert:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">ROOT_PW</span><span class="o">=</span><span class="s2">&#34;Ob-</span><span class="k">$(</span>openssl rand -hex 20<span class="k">)</span><span class="s2">7Z&#34;</span> <span class="nv">REPORT_SECRET</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">       <span class="nv">DEX_SECRET</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">AK_SECRET</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 48<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl">       <span class="nv">INTERNAL_SECRET</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 32<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;openobserve-keys&#34;, &#34;namespace&#34;: &#34;openobserve&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">         &#34;ZO_ROOT_USER_EMAIL=fabrice@zyria.de&#34;,
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">         &#34;ZO_ROOT_USER_PASSWORD=&#34; + strenv(ROOT_PW),
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s1">         &#34;ZO_REPORT_SERVER_SECRET=&#34; + strenv(REPORT_SECRET),
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s1">         &#34;O2_DEX_CLIENT_SECRET=&#34; + strenv(DEX_SECRET),
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s1">         &#34;AUTHENTIK_CLIENT_SECRET=&#34; + strenv(AK_SECRET),
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s1">         &#34;O2_AI_INTERNAL_SECRET=&#34; + strenv(INTERNAL_SECRET)]}]
-</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;PASSWORD=|SECRET=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> apps/openobserve/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">14</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;fluent-bit-openobserve&#34;, &#34;namespace&#34;: &#34;fluent-bit&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="s1">         &#34;OPENOBSERVE_USER=fabrice@zyria.de&#34;,
-</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="s1">         &#34;OPENOBSERVE_PASSWORD=&#34; + strenv(ROOT_PW)]}]
-</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;PASSWORD=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> apps/fluent-bit/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">19</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ROOT_PW REPORT_SECRET DEX_SECRET AK_SECRET INTERNAL_SECRET <span class="se">\
-</span></span></span><span class="line"><span class="ln">20</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat</span></span></code></pre></div></div>
-<p>API-Key und SMTP-Passwort kommen nicht aus dem Zufallsgenerator. Dieser
-Befehl fragt beide verdeckt ab und hängt sie an <code>openobserve-keys</code> an; ein
-vorhandener Eintrag desselben Namens wird ersetzt. Er braucht ein
-interaktives Terminal:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;Anthropic API key: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs O2_AI_KEY <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;SMTP password o2@zyria.de: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs SMTP_PW <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">O2_AI_KEY</span><span class="si">}</span><span class="s2">&#34;</span> <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">SMTP_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">5</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> O2_AI_KEY SMTP_PW <span class="se">\
-</span></span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;(.secretGenerator[] | select(.name == &#34;openobserve-keys&#34;) | .literals) |= (map(select(test(&#34;^(O2_AI_API_KEY|ZO_SMTP_PASSWORD)=&#34;) | not)) + [&#34;O2_AI_API_KEY=&#34; + strenv(O2_AI_KEY), &#34;ZO_SMTP_PASSWORD=&#34; + strenv(SMTP_PW)])
-</span></span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;PASSWORD=|SECRET=|API_KEY=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> apps/openobserve/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">8</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> O2_AI_KEY SMTP_PW <span class="se">\
-</span></span></span><span class="line"><span class="ln">9</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat</span></span></code></pre></div></div>
+<p>Die drei internen Zufallswerte unter <code>generated/</code> (Report-Server, o2ai, Dex)
+legen Generator und <code>PushSecret</code> aus <code>generated.yaml</code> an, wenn sie in OpenBao
+fehlen; vorhandene bleiben. Das Root-Passwort entsteht nicht per Generator:
+OpenObserve verlangt Groß- und Kleinbuchstaben, eine Ziffer und ein
+Sonderzeichen und bricht den Start sonst ab, was der Generator nicht zusichert.
+Es gilt nur beim ersten Start mit leerem Volume; danach wird es in der
+Oberfläche geändert und in OpenBao nachgezogen. Werte von außen legt der Admin
+in OpenBao an (Zugang im README von <code>apps/openbao</code>), ohne sie auszugeben;
+<code>bao kv patch</code> ändert nur die genannten Schlüssel:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;Anthropic API key: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs O2_AI_KEY <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;SMTP password: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs SMTP_PW <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">O2_AI_KEY</span><span class="si">}</span><span class="s2">&#34;</span> <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">SMTP_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  <span class="o">&amp;&amp;</span> jq -n --arg k <span class="s2">&#34;</span><span class="nv">$O2_AI_KEY</span><span class="s2">&#34;</span> --arg s <span class="s2">&#34;</span><span class="nv">$SMTP_PW</span><span class="s2">&#34;</span> <span class="s1">&#39;{O2_AI_API_KEY: $k, ZO_SMTP_PASSWORD: $s}&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl">  <span class="p">|</span> bao kv patch -mount<span class="o">=</span>kv openobserve/openobserve-keys - &gt;/dev/null <span class="se">\
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> O2_AI_KEY SMTP_PW</span></span></code></pre></div></div>
+<p>Fluent Bit im Cluster liefert vorerst mit dem Root-Konto ein; die Hosts
+ebenso, ihr Zugang liegt im Ansible-Vault (<code>vault_fluent_bit_openobserve_*</code>).
+Ein eigenes Konto scheiterte am 21.12.2026 mit v1.1.2: Ein Ingestion-Token
+(IAM, Ingestion Tokens) bekam per Basic Auth mit dem Token-Namen 401, ein
+Service Account (<code>&lt;name&gt;.&lt;org&gt;@sa.internal</code> mit Token) kam durch, wurde aber
+von der Passwort-Richtlinie der Enterprise-Ausgabe wiederholt für 480 s
+gesperrt, sobald alle Pods ihren Rückstau schickten. Der Root-Zugang steht
+deshalb in <code>kv/fluent-bit/openobserve-ingest</code>, kopiert aus
+<code>kv/openobserve/openobserve-keys</code> ohne Ausgabe:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">bao kv get -mount<span class="o">=</span>kv -format<span class="o">=</span>json openobserve/openobserve-keys <span class="se">\
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl">  <span class="p">|</span> jq -e <span class="s1">&#39;.data.data | {OPENOBSERVE_USER: .ZO_ROOT_USER_EMAIL, OPENOBSERVE_PASSWORD: .ZO_ROOT_USER_PASSWORD}&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv fluent-bit/openobserve-ingest - &gt;/dev/null</span></span></code></pre></div></div>
+<p>Ein anderer Zugang kommt auf demselben Weg nach <code>kv/fluent-bit/openobserve-ingest</code>
+(Schlüssel <code>OPENOBSERVE_USER</code>, <code>OPENOBSERVE_PASSWORD</code>). Danach liest ESO ihn
+mit dem nächsten Refresh oder sofort per
+<code>kubectl -n fluent-bit annotate externalsecret fluent-bit-openobserve force-sync=&quot;$(date +%s)&quot; --overwrite</code>,
+und Reloader startet Fluent Bit neu.</p>
 <p>Den Provider in Authentik legt der Blueprint mit einem eigenen Zufallssecret
 an. Nach dem ersten Sync von Authentik schreibt dieser Befehl den Wert aus
 <code>openobserve-keys</code> per Pipe hinein, ohne ihn auszugeben, und zeigt zum
@@ -2424,14 +2419,14 @@ Prüfen ohne Anwenden:</p>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/cve-dashboard/readme/">
+              href="/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Ansible Semaphore
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-15T09:10:27&#43;01:00">15 Dezember 2026</time>
+                <time datetime="2026-12-21T19:56:40&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -2440,14 +2435,14 @@ Prüfen ohne Anwenden:</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/paperless/readme/">
+              href="/posts/homelab/k3s-prod/apps/fluent-bit/readme/">
               <span class="leading-6">
-                Paperless-ngx&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                Fluent Bit&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-19T22:54:02&#43;01:00">19 Dezember 2026</time>
+                <time datetime="2026-12-21T20:22:53&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

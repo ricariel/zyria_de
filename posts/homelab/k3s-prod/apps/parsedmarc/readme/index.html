@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-10-21T17:00:00+02:00">
-		<meta property="article:modified_time" content="2026-12-07T11:30:21+01:00">
+		<meta property="article:modified_time" content="2026-12-21T13:34:43+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Dmarc">
 		<meta property="article:tag" content="Mail">
@@ -313,12 +313,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-10-21T17:00:00\u002b02:00",
     "datePublished": "2026-10-21T17:00:00\u002b02:00",
     
-    "dateModified": "2026-12-07T11:30:21\u002b01:00",
+    "dateModified": "2026-12-21T13:34:43\u002b01:00",
     
     "keywords": ["kubernetes","dmarc","mail","grafana","postgresql"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/parsedmarc/readme/",
-    "wordCount": "1570"
+    "wordCount": "1435"
   }]
   </script>
 
@@ -965,7 +965,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-10-21T17:00:00&#43;02:00">21 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-07T11:30:21&#43;01:00">Aktualisiert: 7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1570 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-10-21T17:00:00&#43;02:00">21 Oktober 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T13:34:43&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1435 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1545,13 +1545,14 @@ den Container neu.</p>
     </span>
     
 </h3>
-<p>Alle Zugangsdaten stehen im <code>secretGenerator</code> von <code>kustomization.yaml</code>:</p>
+<p>Alle Zugangsdaten kommen aus OpenBao, die ExternalSecrets stehen in <code>external-secrets.yaml</code>:</p>
 <table>
 	<thead>
 			<tr>
 					<th>Secret</th>
 					<th>Namespace</th>
 					<th>Schlüssel</th>
+					<th>Pfad in OpenBao</th>
 					<th>Zweck</th>
 			</tr>
 	</thead>
@@ -1560,62 +1561,59 @@ den Container neu.</p>
 					<td><code>parsedmarc</code></td>
 					<td><code>parsedmarc</code></td>
 					<td><code>postgres-password</code></td>
+					<td><code>kv/parsedmarc/generated/postgres</code></td>
 					<td>Superuser <code>postgres</code></td>
 			</tr>
 			<tr>
 					<td></td>
 					<td></td>
-					<td><code>CUSTOM_USER</code>, <code>CUSTOM_DB</code>, <code>CUSTOM_PASSWORD</code></td>
-					<td>Rolle und Datenbank <code>parsedmarc</code>, Eigentümer der Tabellen</td>
+					<td><code>CUSTOM_USER</code>, <code>CUSTOM_DB</code></td>
+					<td><code>kv/parsedmarc/parsedmarc</code></td>
+					<td>Rolle und Datenbank <code>parsedmarc</code></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td><code>CUSTOM_PASSWORD</code></td>
+					<td><code>kv/parsedmarc/generated/postgres</code></td>
+					<td>Eigentümer der Tabellen</td>
 			</tr>
 			<tr>
 					<td></td>
 					<td></td>
 					<td><code>GRAFANA_PASSWORD</code></td>
+					<td><code>kv/shared/generated/parsedmarc-grafana</code> (<code>password</code>)</td>
 					<td>Rolle <code>grafana</code>, nur <code>SELECT</code></td>
 			</tr>
 			<tr>
 					<td></td>
 					<td></td>
 					<td><code>IMAP_PASSWORD</code></td>
+					<td><code>kv/parsedmarc/parsedmarc</code></td>
 					<td>DMARC-Postfach</td>
 			</tr>
 			<tr>
 					<td><code>grafana-datasource-parsedmarc</code></td>
 					<td><code>prometheus</code></td>
 					<td><code>parsedmarc.yaml</code></td>
-					<td>Datenquelle mit dem Passwort der Rolle <code>grafana</code>, als JSON in einer Zeile</td>
+					<td><code>kv/shared/generated/parsedmarc-grafana</code></td>
+					<td>Datenquelle, per Template als JSON in einer Zeile</td>
 			</tr>
 	</tbody>
 </table>
+<p>Die PostgreSQL-Passwörter erzeugt ein Generator (<code>generated.yaml</code>), das
+Grafana-Passwort ein Generator in <code>apps/external-secrets/shared/</code>; beide
+schreiben nur, wenn der Pfad leer ist. Das Grafana-Passwort liegt geteilt
+unter <code>kv/shared/</code>, weil es die Namespaces <code>parsedmarc</code> und <code>prometheus</code>
+brauchen (Label <code>secrets.zyria.de/parsedmarc-grafana</code>, Store
+<code>openbao-shared</code>).</p>
 <p>PostgreSQL wertet die Passwörter nur beim Anlegen des leeren
 Datenverzeichnisses aus. Danach ändert man sie mit <code>ALTER ROLE</code> in der
-Datenbank und im Secret.</p>
-<p>Angelegt wurden sie mit diesem Befehl, der die Werte erzeugt, ohne sie
-auszugeben. Das IMAP-Passwort übernimmt er aus dem vorhandenen Eintrag; beim
-ersten Anlegen kam es aus der inzwischen entfernten App <code>dmarc-report</code>.
-Er setzt <code>.secretGenerator</code> neu und überschreibt einen vorhandenen Eintrag,
-für ein neu aufgesetztes Volume also nur zusammen mit einem leeren
-Datenverzeichnis verwenden:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">/apps/parsedmarc&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">IMAP_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>yq <span class="s1">&#39;.secretGenerator[] | select(.name == &#34;parsedmarc&#34;) | .literals[] | select(test(&#34;^IMAP_PASSWORD=&#34;)) | sub(&#34;^IMAP_PASSWORD=&#34;; &#34;&#34;)&#39;</span> kustomization.yaml<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">ADMIN_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">OWNER_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">GRAFANA_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> <span class="nv">DS</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>jq -cn --arg pw <span class="s2">&#34;</span><span class="si">${</span><span class="nv">GRAFANA_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="s1">&#39;{apiVersion: 1, datasources: [{name: &#34;parsedmarc&#34;, uid: &#34;parsedmarc&#34;, type: &#34;grafana-postgresql-datasource&#34;, access: &#34;proxy&#34;, url: &#34;parsedmarc-postgres.parsedmarc.svc:5432&#34;, user: &#34;grafana&#34;, editable: false, jsonData: {database: &#34;parsedmarc&#34;, sslmode: &#34;disable&#34;, postgresVersion: 1800}, secureJsonData: {password: $pw}}]}&#39;</span><span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">IMAP_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;parsedmarc&#34;, &#34;namespace&#34;: &#34;parsedmarc&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">         &#34;postgres-password=&#34; + strenv(ADMIN_PW),
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s1">         &#34;CUSTOM_USER=parsedmarc&#34;,
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s1">         &#34;CUSTOM_DB=parsedmarc&#34;,
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s1">         &#34;CUSTOM_PASSWORD=&#34; + strenv(OWNER_PW),
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s1">         &#34;GRAFANA_PASSWORD=&#34; + strenv(GRAFANA_PW),
-</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s1">         &#34;IMAP_PASSWORD=&#34; + strenv(IMAP_PW)]},
-</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;grafana-datasource-parsedmarc&#34;, &#34;namespace&#34;: &#34;prometheus&#34;,
-</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s1">        &#34;options&#34;: {&#34;labels&#34;: {&#34;grafana_datasource&#34;: &#34;1&#34;}},
-</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="s1">        &#34;literals&#34;: [&#34;parsedmarc.yaml=&#34; + strenv(DS)]}]
-</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;PASSWORD=|password=|parsedmarc.yaml=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">18</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> IMAP_PW ADMIN_PW OWNER_PW GRAFANA_PW DS <span class="se">\
-</span></span></span><span class="line"><span class="ln">19</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat kustomization.yaml</span></span></code></pre></div></div>
+Datenbank und danach in OpenBao (angemeldet wie in <code>apps/openbao/README.md</code>,
+Abschnitt Zugang), etwa das IMAP-Passwort:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s2">&#34;PW?IMAP-Passwort: &#34;</span><span class="p">;</span> <span class="nb">echo</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$PW</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv patch -mount<span class="o">=</span>kv parsedmarc/parsedmarc <span class="nv">IMAP_PASSWORD</span><span class="o">=</span>-
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">unset</span> PW</span></span></code></pre></div></div>
 
 <h3 class="relative group">Grafana
     <div id="grafana" class="anchor"></div>

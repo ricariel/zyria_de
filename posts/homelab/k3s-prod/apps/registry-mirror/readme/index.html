@@ -31,7 +31,7 @@
     
   
   
-    <meta name="description" content="Eine Zot-Instanz spiegelt docker.io, ghcr.io, quay.io, gcr.io, registry.k8s.io und public.ecr.aws. Nodes und die dind-Container der Forgejo-Runner ziehen darüber; jedes Image kommt einmal vom Upstream und danach aus dem Cluster, Tags werden bei jedem Abruf frisch aufgelöst.">
+    <meta name="description" content="Eine Zot-Instanz spiegelt jede Registry, aus der die vier Cluster Images ziehen, von docker.io bis oci.element.io. Nodes und die dind-Container der Forgejo-Runner ziehen darüber; jedes Image kommt einmal vom Upstream und danach aus dem Cluster, Tags werden bei jedem Abruf frisch aufgelöst.">
   
   
     <meta name="keywords" content="kubernetes,registry,cache,ci,">
@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-13T12:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-13T12:09:42+01:00">
+		<meta property="article:modified_time" content="2026-12-22T01:57:03+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Registry">
 		<meta property="article:tag" content="Cache">
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-13T12:00:00\u002b01:00",
     "datePublished": "2026-12-13T12:00:00\u002b01:00",
     
-    "dateModified": "2026-12-13T12:09:42\u002b01:00",
+    "dateModified": "2026-12-22T01:57:03\u002b01:00",
     
     "keywords": ["kubernetes","registry","cache","ci"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/registry-mirror/readme/",
-    "wordCount": "844"
+    "wordCount": "924"
   }]
   </script>
 
@@ -937,6 +937,8 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   
 
   
+    
+  
 
   
     
@@ -962,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-13T12:00:00&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>844 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-13T12:00:00&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-22T01:57:03&#43;01:00">Aktualisiert: 22 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>924 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1331,7 +1333,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p><a href="https://zotregistry.dev"  target="_blank" rel="noreferrer">Zot</a> (<code>ghcr.io/project-zot/zot</code>, nicht <code>zot-minimal</code>, dem die Sync-Erweiterung fehlt), eingebunden über das offizielle Chart <code>zot</code> (<code>charts/zot-0.2.0</code>).</p>
+<p><a href="https://zotregistry.dev"  target="_blank" rel="noreferrer">Zot</a> (<code>ghcr.io/project-zot/zot</code>, nicht <code>zot-minimal</code>, dem die Sync-Erweiterung fehlt), eingebunden über das offizielle Chart <code>zot</code>; die Version führt allein die <code>kustomization.yaml</code>.</p>
 
 <h3 class="relative group">Dokumentation
     <div id="dokumentation" class="anchor"></div>
@@ -1397,14 +1399,60 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 					<td><code>/public.ecr.aws</code></td>
 					<td><code>&lt;zot&gt;:5000/public.ecr.aws/docker/library/busybox</code></td>
 			</tr>
+			<tr>
+					<td>codeberg.org</td>
+					<td><code>/codeberg.org</code></td>
+					<td><code>&lt;zot&gt;:5000/codeberg.org/forgejo/forgejo:17.0.4-rootless</code></td>
+			</tr>
+			<tr>
+					<td>code.forgejo.org</td>
+					<td><code>/code.forgejo.org</code></td>
+					<td><code>&lt;zot&gt;:5000/code.forgejo.org/forgejo/runner:13.3.0</code></td>
+			</tr>
+			<tr>
+					<td>docker.elastic.co</td>
+					<td><code>/docker.elastic.co</code></td>
+					<td><code>&lt;zot&gt;:5000/docker.elastic.co/eck/eck-operator:3.6.0</code></td>
+			</tr>
+			<tr>
+					<td>mcr.microsoft.com</td>
+					<td><code>/mcr.microsoft.com</code></td>
+					<td><code>&lt;zot&gt;:5000/mcr.microsoft.com/mssql/server</code></td>
+			</tr>
+			<tr>
+					<td>o2cr.ai</td>
+					<td><code>/o2cr.ai</code></td>
+					<td><code>&lt;zot&gt;:5000/o2cr.ai/openobserve/openobserve-enterprise:v1.1.2</code></td>
+			</tr>
+			<tr>
+					<td>oci.element.io</td>
+					<td><code>/oci.element.io</code></td>
+					<td><code>&lt;zot&gt;:5000/oci.element.io/synapse:v1.167.1</code></td>
+			</tr>
+			<tr>
+					<td>registry.gitlab.com</td>
+					<td><code>/registry.gitlab.com</code></td>
+					<td><code>&lt;zot&gt;:5000/registry.gitlab.com/gitlab-org/gitlab-runner</code></td>
+			</tr>
+			<tr>
+					<td>registry.opensuse.org</td>
+					<td><code>/registry.opensuse.org</code></td>
+					<td><code>&lt;zot&gt;:5000/registry.opensuse.org/isv/suse/edge/containers/images/endpoint-copier-operator:v0.3.0</code></td>
+			</tr>
 	</tbody>
 </table>
+<p>Zwei weitere Namen bekommen keinen eigenen Pfad, weil sie nur eine zweite Front
+derselben Registry sind: <code>ecr-public.aws.com</code> liefert <code>public.ecr.aws</code>
+(identische Manifeste, der Token-Dienst heißt weiter <code>public.ecr.aws</code>) und
+<code>lscr.io</code> liefert <code>ghcr.io/linuxserver</code> (gleiche Repository-Pfade, gleiche
+Digests). In <code>registries_config_yaml</code> zeigen beide auf den Pfad der Registry
+hinter ihnen, damit der Cache eine Kopie hält statt zwei.</p>
 <p>Nutzer:</p>
 <ul>
 <li><strong>Nodes</strong>: containerd bekommt je Registry einen Endpunkt in <code>registries_config_yaml</code> (<code>ansible/inventory.yaml</code>). Ein Endpunkt mit Pfad (<code>http://&lt;zot&gt;:5000/v2/ghcr.io</code>) bekommt von k3s <code>override_path</code>, containerd hängt dann nur noch <code>/&lt;repo&gt;/manifests/&lt;ref&gt;</code> an. containerd fragt nicht <code>?ns=</code> ab, deshalb ein Eintrag je Upstream statt eines gemeinsamen. Die IP statt eines Namens, weil containerd mit dem Resolver der Node auflöst, nicht mit dem Cluster-DNS.</li>
-<li><strong>Forgejo-Runner</strong>: Die <code>dind</code>-Container tragen <code>zot.registry-mirror.svc.cluster.local:5000</code> in <code>daemon.json</code> als <code>registry-mirrors</code> ein. dockerd nutzt diesen Schlüssel nur für Docker Hub und nimmt keinen Pfad an, deshalb liegt docker.io in der Wurzel. Die übrigen fünf Registries leiten <code>hosts.toml</code>-Dateien unter <code>/etc/docker/certs.d</code> um, siehe <code>apps/forgejo-runner/README.md</code>.</li>
+<li><strong>Forgejo-Runner</strong>: Die <code>dind</code>-Container tragen <code>zot.registry-mirror.svc.cluster.local:5000</code> in <code>daemon.json</code> als <code>registry-mirrors</code> ein. dockerd nutzt diesen Schlüssel nur für Docker Hub und nimmt keinen Pfad an, deshalb liegt docker.io in der Wurzel. Fünf weitere Registries leiten <code>hosts.toml</code>-Dateien unter <code>/etc/docker/certs.d</code> um, siehe <code>apps/forgejo-runner/README.md</code>.</li>
 </ul>
-<p>Entstanden ist der Spiegel als <code>registry:3</code> nur für docker.io im Namespace <code>forgejo-runner</code> (pyrox/k3s-prod#1777), wurde in diese App verschoben (pyrox/k3s-prod#1785) und durch Zot für alle sechs Registries ersetzt. Zot statt Harbor, weil Harbor Postgres und Redis braucht; Zot statt je einer <code>registry:3</code>-Instanz pro Upstream, weil eine Instanz alle Upstreams bedient. Spegel (<code>embedded-registry</code>) teilt Images nur zwischen den Nodes und sieht einen neu gebauten Tag nicht, solange eine Node den alten hat.</p>
+<p>Entstanden ist der Spiegel als <code>registry:3</code> nur für docker.io im Namespace <code>forgejo-runner</code> (pyrox/k3s-prod#1777), wurde in diese App verschoben (pyrox/k3s-prod#1785) und durch Zot für alle Upstreams ersetzt. Zot statt Harbor, weil Harbor Postgres und Redis braucht; Zot statt je einer <code>registry:3</code>-Instanz pro Upstream, weil eine Instanz alle Upstreams bedient. Spegel (<code>embedded-registry</code>) teilt Images nur zwischen den Nodes und sieht einen neu gebauten Tag nicht, solange eine Node den alten hat.</p>
 
 <h3 class="relative group">Lokale Anpassungen
     <div id="lokale-anpassungen" class="anchor"></div>
@@ -1426,7 +1474,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h4>
 <ul>
-<li><strong>Reihenfolge und Ausschluss</strong>: Zot fragt bei einem fehlenden Image die Upstreams in der Reihenfolge von <code>registries</code> ab, deren <code>content</code> passt. docker.io steht mit Ziel <code>/</code> zuletzt und schließt per <code>exclude</code> die Pfade der anderen fünf aus, damit eine Anfrage nach <code>ghcr.io/...</code> nicht zuerst bei Docker Hub landet. Lokal mit v2.1.24 geprüft: Mit docker.io an erster Stelle und ohne <code>exclude</code> fragte Zot für jedes ghcr-Image zuerst Docker Hub (401), mit dieser Konfiguration nicht.</li>
+<li><strong>Reihenfolge und Ausschluss</strong>: Zot fragt bei einem fehlenden Image die Upstreams in der Reihenfolge von <code>registries</code> ab, deren <code>content</code> passt. docker.io steht mit Ziel <code>/</code> zuletzt und schließt per <code>exclude</code> die Pfade der anderen Upstreams aus, damit eine Anfrage nach <code>ghcr.io/...</code> nicht zuerst bei Docker Hub landet. Lokal mit v2.1.24 geprüft: Mit docker.io an erster Stelle und ohne <code>exclude</code> fragte Zot für jedes ghcr-Image zuerst Docker Hub (401), mit dieser Konfiguration nicht.</li>
 <li><strong>Tags bleiben aktuell</strong>: <code>manifestCheckInterval</code> steht auf dem Standard 0. Jeder Abruf per Tag fragt das Upstream per HEAD nach dem aktuellen Digest und lädt nur bei Abweichung neu. Bei Docker Hub zählt HEAD nicht gegen das Pull-Limit. Antwortet das Upstream nicht innerhalb von <code>manifestCheckTimeout</code> (10s), liefert Zot den gespeicherten Stand; lokal geprüft mit einem Container ohne Netz.</li>
 <li><strong>Digests bleiben gleich</strong>: <code>http.compat: docker2s2</code> lässt Docker-v2-Manifeste unverändert. Ohne die Einstellung antwortet Zot für sie mit 503 (etwa <code>rancher/mirrored-pause</code>), und die im Repository gepinnten Digests passten nicht. Lokal geprüft: Index-Digest über Zot gleich dem Upstream, auch der Abruf per Digest geht.</li>
 <li><strong>Platz</strong>: Retention behält Tags und ungetaggte Manifeste, die in den letzten 30 Tagen über Zot abgerufen wurden (<code>pulledWithin: 720h</code>); der Rest geht nach 24 Stunden Wartezeit mit der täglichen Garbage Collection. Ungetaggte Manifeste zählen mit, weil Nodes Images mit <code>tag@sha256:...</code> per Digest ziehen. Ein entferntes Image holt Zot beim nächsten Abruf neu.</li>

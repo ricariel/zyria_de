@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-20T14:23:44+02:00">
-		<meta property="article:modified_time" content="2026-12-09T02:42:48+01:00">
+		<meta property="article:modified_time" content="2026-12-21T13:50:04+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Nextcloud">
 		<meta property="article:tag" content="Dateien">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-20T14:23:44\u002b02:00",
     "datePublished": "2025-10-20T14:23:44\u002b02:00",
     
-    "dateModified": "2026-12-09T02:42:48\u002b01:00",
+    "dateModified": "2026-12-21T13:50:04\u002b01:00",
     
     "keywords": ["kubernetes","nextcloud","dateien"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/nextcloud/readme/",
-    "wordCount": "6579"
+    "wordCount": "6517"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-20T14:23:44&#43;02:00">20 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-09T02:42:48&#43;01:00">Aktualisiert: 9 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>6579 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-20T14:23:44&#43;02:00">20 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T13:50:04&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>6517 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1888,8 +1888,8 @@ ignoriert coolwsd die Variable <code>extra_params</code>.</p>
     </span>
     
 </h5>
-<p>Zwei Secrets liegen bewusst nicht im Repo, solange es keine Secret-Verwaltung
-fuer ArgoCD gibt, und werden von ArgoCD nicht verwaltet.</p>
+<p>Beide Secrets entstehen aus OpenBao (<code>external-secrets.yaml</code>), siehe
+Abschnitt Secrets.</p>
 <table>
 	<thead>
 			<tr>
@@ -1911,16 +1911,15 @@ fuer ArgoCD gibt, und werden von ArgoCD nicht verwaltet.</p>
 			</tr>
 	</tbody>
 </table>
-<p>Neu anlegen oder rotieren, ohne dass Werte auf dem Terminal landen:</p>
+<p>Den Proof-Key wechseln, ohne dass Werte auf dem Terminal landen (angemeldet
+wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang); ESO holt den Wert binnen
+einer Stunde, Reloader startet Collabora neu:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">T</span><span class="o">=</span><span class="k">$(</span>mktemp -d<span class="k">)</span> <span class="o">&amp;&amp;</span> chmod <span class="m">700</span> <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span>
 </span></span><span class="line"><span class="ln">2</span><span class="cl">ssh-keygen -q -t rsa -b <span class="m">4096</span> -N <span class="s2">&#34;&#34;</span> -m PEM -C collabora-wopi-proof -f <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/proof_key&#34;</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">printf</span> admin &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/username&#34;</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">openssl rand -base64 <span class="m">48</span> <span class="p">|</span> tr -d <span class="s1">&#39;\n/+=&#39;</span> <span class="p">|</span> head -c <span class="m">40</span> &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/password&#34;</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl">kubectl -n nextcloud delete secret collabora-proof-key collabora-admin --ignore-not-found
-</span></span><span class="line"><span class="ln">6</span><span class="cl">kubectl -n nextcloud create secret generic collabora-proof-key --from-file<span class="o">=</span><span class="nv">proof_key</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/proof_key&#34;</span> --from-file<span class="o">=</span>proof_key.pub<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/proof_key.pub&#34;</span>
-</span></span><span class="line"><span class="ln">7</span><span class="cl">kubectl -n nextcloud create secret generic collabora-admin --from-file<span class="o">=</span><span class="nv">username</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/username&#34;</span> --from-file<span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/password&#34;</span>
-</span></span><span class="line"><span class="ln">8</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="ln">9</span><span class="cl">kubectl -n nextcloud rollout restart deploy/collabora-online</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">bao kv put -mount<span class="o">=</span>kv nextcloud/collabora-proof-key <span class="nv">proof_key</span><span class="o">=</span>@<span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/proof_key&#34;</span> proof_key.pub<span class="o">=</span>@<span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/proof_key.pub&#34;</span> &gt;/dev/null
+</span></span><span class="line"><span class="ln">4</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
+<p>Das Admin-Passwort erzeugt ein Generator; neu würfeln lässt es sich, indem
+man <code>kv/nextcloud/generated/collabora-admin</code> löscht.</p>
 <p>Nach einem Wechsel des Proof-Keys in Nextcloud <code>occ richdocuments:activate-config</code>
 ausfuehren, damit die neue Discovery mit dem oeffentlichen Schluessel geladen
 wird.</p>
@@ -2130,7 +2129,7 @@ zwei Läufen kostet die Prüfung kaum etwas.</p>
     </span>
     
 </h5>
-<p>Das Secret liegt nicht im Repository. Der Container liest es per <code>envFrom</code>
+<p>Das Secret entsteht aus <code>kv/nextcloud/icloudpd</code>. Der Container liest es per <code>envFrom</code>
 und <code>optional: true</code>, damit ein fehlendes Secret den Pod nicht am Start
 hindert. Ohne Secret scheitert die Anmeldung einmal
 je Lauf und Mediathek.</p>
@@ -2157,9 +2156,9 @@ je Lauf und Mediathek.</p>
 	</tbody>
 </table>
 <p>Anlegen oder ändern, ohne dass Werte auf dem Terminal oder in der Historie
-landen:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;ICLOUD_PASSWORD?Apple-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -r <span class="s1">&#39;SMTP_USERNAME?SMTP-Konto: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs <span class="s1">&#39;SMTP_PASSWORD?SMTP-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> kubectl -n nextcloud create secret generic icloudpd --from-literal<span class="o">=</span><span class="nv">ICLOUD_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$ICLOUD_PASSWORD</span><span class="s2">&#34;</span> --from-literal<span class="o">=</span><span class="nv">SMTP_USERNAME</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$SMTP_USERNAME</span><span class="s2">&#34;</span> --from-literal<span class="o">=</span><span class="nv">SMTP_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$SMTP_PASSWORD</span><span class="s2">&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -f - <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ICLOUD_PASSWORD SMTP_PASSWORD
-</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n nextcloud rollout restart deploy/nextcloud-icloudpd</span></span></code></pre></div></div>
+landen (angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang; Reloader
+startet den Pod neu, sobald ESO das Secret aktualisiert hat):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;ICLOUD_PASSWORD?Apple-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -r <span class="s1">&#39;SMTP_USERNAME?SMTP-Konto: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs <span class="s1">&#39;SMTP_PASSWORD?SMTP-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> jq -n --arg a <span class="s2">&#34;</span><span class="nv">$ICLOUD_PASSWORD</span><span class="s2">&#34;</span> --arg b <span class="s2">&#34;</span><span class="nv">$SMTP_USERNAME</span><span class="s2">&#34;</span> --arg c <span class="s2">&#34;</span><span class="nv">$SMTP_PASSWORD</span><span class="s2">&#34;</span> <span class="s1">&#39;{ICLOUD_PASSWORD: $a, SMTP_USERNAME: $b, SMTP_PASSWORD: $c}&#39;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv nextcloud/icloudpd - &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ICLOUD_PASSWORD SMTP_PASSWORD</span></span></code></pre></div></div>
 <p>Der Befehl ist für zsh geschrieben (<code>read 'VAR?Prompt'</code>). Als SMTP-Konto
 eignet sich ein Dienstkonto wie <code>uptimebot@ad.zyria.de</code>, das schon Uptime
 Kuma nutzt. Der Mailstack nimmt nur Absender an, die dem angemeldeten Konto
@@ -2264,7 +2263,7 @@ Passwort lässt sich unter <a href="https://account.apple.com"  target="_blank" 
     </span>
     
 </h5>
-<p>Das Secret liegt nicht im Repository und wird als Dateien unter <code>/secrets</code>
+<p>Das Secret entsteht aus <code>kv/nextcloud/vdirsyncer</code> und wird als Dateien unter <code>/secrets</code>
 eingehängt. Fehlt es, startet der Pod nicht, und der Lauf endet nach
 <code>activeDeadlineSeconds</code> (30 Minuten) als gescheitert.</p>
 <table>
@@ -2285,7 +2284,7 @@ eingehängt. Fehlt es, startet der Pod nicht, und der Lauf endet nach
 			</tr>
 	</tbody>
 </table>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;ICLOUD_APP_PASSWORD?Apple, app-spezifisches Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs <span class="s1">&#39;NEXTCLOUD_APP_PASSWORD?Nextcloud, App-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> kubectl -n nextcloud create secret generic vdirsyncer --from-literal<span class="o">=</span><span class="nv">ICLOUD_APP_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$ICLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> --from-literal<span class="o">=</span><span class="nv">NEXTCLOUD_APP_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$NEXTCLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -f - <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ICLOUD_APP_PASSWORD NEXTCLOUD_APP_PASSWORD</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;ICLOUD_APP_PASSWORD?Apple, app-spezifisches Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs <span class="s1">&#39;NEXTCLOUD_APP_PASSWORD?Nextcloud, App-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> jq -n --arg a <span class="s2">&#34;</span><span class="nv">$ICLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> --arg b <span class="s2">&#34;</span><span class="nv">$NEXTCLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> <span class="s1">&#39;{ICLOUD_APP_PASSWORD: $a, NEXTCLOUD_APP_PASSWORD: $b}&#39;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv nextcloud/vdirsyncer - &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> ICLOUD_APP_PASSWORD NEXTCLOUD_APP_PASSWORD</span></span></code></pre></div></div>
 <p>Einen Lauf außer der Reihe startet
 <code>kubectl -n nextcloud create job --from=cronjob/nextcloud-vdirsyncer vdirsyncer-manual</code>.
 Er hängt am CronJob (<code>ownerReferences</code>), der ihn nach Erfolg wie die
@@ -2439,6 +2438,7 @@ zuletzt gesichert wurden.</p>
     </span>
     
 </h5>
+<p>Entsteht aus <code>kv/nextcloud/icloud-backup</code>.</p>
 <table>
 	<thead>
 			<tr>
@@ -2453,7 +2453,7 @@ zuletzt gesichert wurden.</p>
 			</tr>
 	</tbody>
 </table>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;NEXTCLOUD_APP_PASSWORD?Nextcloud, App-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> kubectl -n nextcloud create secret generic icloud-backup --from-literal<span class="o">=</span><span class="nv">NEXTCLOUD_APP_PASSWORD</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$NEXTCLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -f - <span class="o">&amp;&amp;</span> <span class="nb">unset</span> NEXTCLOUD_APP_PASSWORD</span></span></code></pre></div></div>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;NEXTCLOUD_APP_PASSWORD?Nextcloud, App-Passwort: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$NEXTCLOUD_APP_PASSWORD</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv nextcloud/icloud-backup <span class="nv">NEXTCLOUD_APP_PASSWORD</span><span class="o">=</span>- &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> NEXTCLOUD_APP_PASSWORD</span></span></code></pre></div></div>
 <p>Einen Lauf außer der Reihe startet
 <code>kubectl -n nextcloud create job --from=cronjob/nextcloud-icloud-backup icloud-backup-manual</code>.
 <code>concurrencyPolicy: Forbid</code> erfasst so angelegte Jobs nicht: Läuft der
@@ -2484,25 +2484,20 @@ des Secrets <code>nextcloud-db</code>; ohne diesen Schlüssel startet der Pod ni
 Benutzer selbst legt der CronJob <code>mariadb-exporter-user.yaml</code> an, alle
 15 Minuten und idempotent, auch ohne Sync: Der Chart tut das nur in einem leeren
 Datenverzeichnis, auf einer bestehenden oder aus einem Dump wiederhergestellten
-Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel legt, wie die übrigen Secrets dieser
-App, einmal jemand von Hand an:</p>
+Instanz fehlt er sonst, und ein Argo-CD-Hook liefe nur bei einem Sync. Den Schlüssel
+erzeugt der Generator in <code>generated.yaml</code> unter
+<code>kv/nextcloud/generated/mariadb</code>, siehe Abschnitt Secrets. Eingeschaltet wurde
+der Exporter so:</p>
 <ol>
-<li>
-<p>Schlüssel anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;kubectl -n nextcloud patch secret nextcloud-db --type merge -p &#34;{\&#34;data\&#34;:{\&#34;metricsExporterPassword\&#34;:\&#34;$(openssl rand -hex 24 | tr -d &#34;\n&#34; | base64)\&#34;}}&#34;&#39;</span></span></span></code></pre></div></div>
-<p>Ein geändertes Secret startet über Reloader die Pods neu, die es
-einbinden: außer der MariaDB auch die Nextcloud-Pods, die <code>nextcloud-db</code> lesen. Der Schlüssel gehört deshalb in einen Moment, in dem ein Neustart der App nicht stört.</p>
-</li>
-<li>
-<p>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
+<li>Schlüssel anlegen, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet.
+Ein geändertes Secret startet über Reloader die Pods neu, die es
+einbinden: außer der MariaDB auch die Nextcloud-Pods, die <code>nextcloud-db</code> lesen. Der Schlüssel gehört deshalb in einen Moment, in dem ein Neustart der App nicht stört.</li>
+<li>Merge. Argo CD fügt den Sidecar hinzu, der Pod startet einmal neu, danach
 legt der CronJob den Benutzer beim nächsten Lauf an (höchstens 15 Minuten). Bis dahin meldet der Exporter
-<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</p>
-</li>
-<li>
-<p>Prüfen: Job <code>nextcloud-mariadb</code> in Prometheus auf <code>up == 1</code> und
+<code>mysql_up 0</code>; der Alarm braucht zehn Minuten.</li>
+<li>Prüfen: Job <code>nextcloud-mariadb</code> in Prometheus auf <code>up == 1</code> und
 <code>mysql_up == 1</code>. Fehlt der Benutzer, steht der Grund im Log des Jobs
-<code>nextcloud-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</p>
-</li>
+<code>nextcloud-mariadb-exporter-user</code> (der letzte Lauf bleibt stehen).</li>
 </ol>
 <p>Auf einer frischen Instanz gibt man den Schlüssel gleich beim Anlegen des
 Secrets mit. Das Pod-Label <code>app.kubernetes.io/name: mariadb-exporter-user</code> des
@@ -2552,20 +2547,15 @@ zusätzlichen Aufruf, und es liest sie nichts.</li>
 <li>Schwellen auf freien Platz, Nutzerzahlen und App-Updates folgen aus
 Messwerten.</li>
 </ul>
-<p>Das Token legt, wie die übrigen Secrets dieser App, einmal jemand von Hand
-an, <strong>vor</strong> dem Merge, der <code>metrics.enabled</code> einschaltet. Der Befehl erzeugt
-den Wert, setzt ihn in der App-Einstellung und schreibt ihn in das Secret,
-ohne ihn auszugeben:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;T=$(openssl rand -hex 24) &amp;&amp; kubectl -n nextcloud exec deploy/nextcloud -c nextcloud -- php occ config:app:set serverinfo token --value &#34;$T&#34; &gt;/dev/null &amp;&amp; kubectl -n nextcloud patch secret nextcloud-admin --type merge -p &#34;{\&#34;data\&#34;:{\&#34;nextcloud-metrics-token\&#34;:\&#34;$(printf %s &#34;$T&#34; | base64 | tr -d &#34;\n&#34;)\&#34;}}&#34; &amp;&amp; unset T&#39;</span></span></span></code></pre></div></div>
-<p>Zweierlei dazu:</p>
-<ol>
-<li>Der Wert steht für die Dauer des Aufrufs in der Argumentliste von
+<p>Das Token erzeugt der Generator in <code>generated.yaml</code> unter
+<code>kv/nextcloud/generated/nextcloud-admin</code> (Schlüssel <code>nextcloud-metrics-token</code>).
+Nextcloud muss denselben Wert in der App-Einstellung tragen. Nach einem neu
+gewürfelten Token (Neuaufbau ohne Snapshot, gelöschter Pfad) setzt dieser
+Befehl den Wert aus dem Secret, ohne ihn auszugeben:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">direnv <span class="nb">exec</span> ~/git/zyria sh -c <span class="s1">&#39;T=$(kubectl -n nextcloud get secret nextcloud-admin -o jsonpath=&#34;{.data.nextcloud-metrics-token}&#34; | base64 -d) &amp;&amp; kubectl -n nextcloud exec deploy/nextcloud -c nextcloud -- php occ config:app:set serverinfo token --value &#34;$T&#34; &gt;/dev/null &amp;&amp; unset T&#39;</span></span></span></code></pre></div></div>
+<p>Der Wert steht für die Dauer des Aufrufs in der Argumentliste von
 <code>kubectl exec</code>, also kurz in <code>ps</code> des eigenen Rechners. <code>occ</code> nimmt ihn
-nicht über die Standardeingabe.</li>
-<li>Ein geändertes Secret startet über Reloader die Pods neu, die es
-einbinden, hier den Nextcloud-Pod. Der Befehl gehört deshalb in einen
-Moment, in dem ein Neustart der App nicht stört.</li>
-</ol>
+nicht über die Standardeingabe.</p>
 <p>Prüfen nach dem Merge: Job <code>nextcloud</code> in Prometheus auf <code>up == 1</code> und
 <code>nextcloud_up == 1</code>.</p>
 
@@ -2578,47 +2568,90 @@ Moment, in dem ein Neustart der App nicht stört.</li>
     </span>
     
 </h3>
-<p>Die App braucht neben den unter den einzelnen Abschnitten genannten Secrets
-(<code>icloudpd</code>, <code>vdirsyncer</code>, <code>icloud-backup</code>, <code>collabora-*</code>) drei weitere. Sie
-liegen nicht im Repository und werden einmal von Hand angelegt, ohne dass
-ein Wert auf dem Terminal erscheint:</p>
+<p>Alle Secrets der App entstehen aus OpenBao (<code>external-secrets.yaml</code>, Store
+<code>openbao</code> aus <code>components/openbao-secretstore</code>). Zufällige interne Werte
+erzeugt ein Generator (<code>generated.yaml</code>), der nur schreibt, wenn der Pfad
+leer ist; Namen, die nicht geheim sind, stehen im Template des
+<code>ExternalSecret</code>.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Secret</th>
 					<th>Schlüssel</th>
+					<th>Pfad in OpenBao</th>
 					<th>Zweck</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>nextcloud-db</code></td>
-					<td><code>db-username</code>, <code>db-password</code>, <code>db-name</code>, <code>db-hostname-or-ip</code>, <code>mariadb-root-password</code>, <code>metricsExporterPassword</code></td>
+					<td><code>db-password</code>, <code>mariadb-root-password</code>, <code>metricsExporterPassword</code></td>
+					<td><code>kv/nextcloud/generated/mariadb</code></td>
 					<td>Zugang von Nextcloud zu MariaDB; MariaDB legt Nutzer und Root damit an</td>
 			</tr>
 			<tr>
+					<td></td>
+					<td><code>db-username</code>, <code>db-name</code>, <code>db-hostname-or-ip</code></td>
+					<td>Template</td>
+					<td><code>owncloud</code>, <code>nextcloud</code>, <code>nextcloud-mariadb</code></td>
+			</tr>
+			<tr>
 					<td><code>nextcloud-admin</code></td>
-					<td><code>nextcloud-username</code>, <code>nextcloud-password</code>, <code>nextcloud-metrics-token</code></td>
+					<td><code>nextcloud-password</code>, <code>nextcloud-metrics-token</code></td>
+					<td><code>kv/nextcloud/generated/nextcloud-admin</code></td>
 					<td>vom Chart verlangt; nur die frische Installation beim Umstieg nutzt es, der Import der Datenbank ersetzt das Konto. Das Token liest der Exporter, siehe „Metriken der Anwendung“</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>nextcloud-username</code></td>
+					<td>Template</td>
+					<td><code>install-admin</code></td>
 			</tr>
 			<tr>
 					<td><code>nextcloud-redis</code></td>
 					<td><code>redis-password</code></td>
+					<td><code>kv/nextcloud/generated/redis</code></td>
 					<td>Redis-Anmeldung</td>
+			</tr>
+			<tr>
+					<td><code>collabora-admin</code></td>
+					<td><code>password</code> (<code>username</code> per Template)</td>
+					<td><code>kv/nextcloud/generated/collabora-admin</code></td>
+					<td>Collabora-Admin</td>
+			</tr>
+			<tr>
+					<td><code>collabora-proof-key</code></td>
+					<td><code>proof_key</code>, <code>proof_key.pub</code></td>
+					<td><code>kv/nextcloud/collabora-proof-key</code></td>
+					<td>WOPI-Proof-Key</td>
+			</tr>
+			<tr>
+					<td><code>icloudpd</code></td>
+					<td><code>ICLOUD_PASSWORD</code>, <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code></td>
+					<td><code>kv/nextcloud/icloudpd</code></td>
+					<td>siehe iCloud-Fotos</td>
+			</tr>
+			<tr>
+					<td><code>vdirsyncer</code></td>
+					<td><code>ICLOUD_APP_PASSWORD</code>, <code>NEXTCLOUD_APP_PASSWORD</code></td>
+					<td><code>kv/nextcloud/vdirsyncer</code></td>
+					<td>siehe vdirsyncer</td>
+			</tr>
+			<tr>
+					<td><code>icloud-backup</code></td>
+					<td><code>NEXTCLOUD_APP_PASSWORD</code></td>
+					<td><code>kv/nextcloud/icloud-backup</code></td>
+					<td>siehe icloud-backup</td>
 			</tr>
 	</tbody>
 </table>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">T</span><span class="o">=</span><span class="k">$(</span>mktemp -d<span class="k">)</span> <span class="o">&amp;&amp;</span> chmod <span class="m">700</span> <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">gen<span class="o">()</span> <span class="o">{</span> openssl rand -base64 <span class="m">48</span> <span class="p">|</span> tr -d <span class="s1">&#39;\n/+=&#39;</span> <span class="p">|</span> head -c <span class="m">40</span> &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">&#34;</span><span class="p">;</span> <span class="o">}</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">printf</span> owncloud &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-username&#34;</span><span class="p">;</span> <span class="nb">printf</span> nextcloud &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-name&#34;</span><span class="p">;</span> <span class="nb">printf</span> nextcloud-mariadb &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-hostname-or-ip&#34;</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">gen db-password<span class="p">;</span> gen mariadb-root-password<span class="p">;</span> gen nextcloud-password<span class="p">;</span> gen redis-password
-</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="nb">printf</span> install-admin &gt; <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-username&#34;</span>
-</span></span><span class="line"><span class="ln">6</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-db --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-username&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-password&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-name&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/db-hostname-or-ip&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/mariadb-root-password&#34;</span>
-</span></span><span class="line"><span class="ln">7</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-admin --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-username&#34;</span> --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/nextcloud-password&#34;</span>
-</span></span><span class="line"><span class="ln">8</span><span class="cl">kubectl -n nextcloud create secret generic nextcloud-redis --from-file<span class="o">=</span><span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">/redis-password&#34;</span>
-</span></span><span class="line"><span class="ln">9</span><span class="cl">rm -rf <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span></span></span></code></pre></div></div>
-<p>Der Datenbanknutzer heißt wie in der Altinstallation <code>owncloud</code>; das Passwort
-ist neu, weil MariaDB auf einem neuen Volume beginnt.</p>
+<p>Die Datenbank wertet ihre Passwörter nur beim Anlegen des leeren
+Datenverzeichnisses aus. Ein Passwort ändert man daher in MariaDB und danach
+in OpenBao (angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang),
+etwa <code>bao kv patch -mount=kv nextcloud/generated/mariadb db-password=-</code> mit
+dem Wert auf der Standardeingabe. Ein gelöschter Pfad unter <code>generated/</code>
+wird neu gewürfelt; nach einem Neuaufbau ohne OpenBao-Snapshot passt er dann
+nicht mehr zur zurückgespielten Datenbank.</p>
 
 <h3 class="relative group">Umstieg auf das offizielle Chart
     <div id="umstieg-auf-das-offizielle-chart" class="anchor"></div>

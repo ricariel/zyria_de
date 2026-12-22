@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-19T22:54:02+01:00">
-		<meta property="article:modified_time" content="2026-12-19T22:54:02+01:00">
+		<meta property="article:published_time" content="2026-12-21T13:08:20+01:00">
+		<meta property="article:modified_time" content="2026-12-21T13:08:20+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-19T22:54:02\u002b01:00",
-    "datePublished": "2026-12-19T22:54:02\u002b01:00",
+    "dateCreated": "2026-12-21T13:08:20\u002b01:00",
+    "datePublished": "2026-12-21T13:08:20\u002b01:00",
     
-    "dateModified": "2026-12-19T22:54:02\u002b01:00",
+    "dateModified": "2026-12-21T13:08:20\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/paperless/readme/",
-    "wordCount": "1738"
+    "wordCount": "1741"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-19T22:54:02&#43;01:00">19 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1738 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T13:08:20&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1741 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1596,8 +1596,9 @@ Schlüssel mit wartenden Aufgaben und ihren Ergebnissen, nicht die Dokumente; de
 gelesen. Ein Volume behält die Instanz trotzdem, damit ein Neustart wartende Aufgaben nicht verwirft, wie
 heute auch.</p>
 <p>Anders als auf <code>localhost</code> ist der Broker nach dem Umzug im Namespace erreichbar und bekommt deshalb ein
-Passwort. Es steht nicht im Repository, sondern in einem von Hand angelegten Secret <code>paperless-redis</code> mit
-dem Schlüssel <code>redis-password</code>, auf das <code>auth.existingSecret</code> zeigt (wie bei <code>nextcloud-redis</code>). Das Secret
+Passwort. Es steht nicht im Repository, sondern im Secret <code>paperless-redis</code> mit dem Schlüssel
+<code>redis-password</code>, auf das <code>auth.existingSecret</code> zeigt; ein Generator legt es unter
+<code>kv/paperless/generated/redis</code> in OpenBao an (<code>redis-secret.yaml</code>). Das Secret
 muss vor dem ersten Sync dieses Verzeichnisses vorhanden sein, sonst bleibt der Pod in
 <code>CreateContainerConfigError</code> stehen. Ohne <code>existingSecret</code> würde der Chart das Passwort per
 <code>randAlphaNum 16</code> rendern, und weil Argo CD mit <code>kustomize --enable-helm</code> ohne Clusterzugriff rendert, ist
@@ -1932,14 +1933,14 @@ zweite Zugangskennung. Die NetworkPolicies lassen Prometheus auf 9187 und 9121 z
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/openobserve/readme/">
+              href="/posts/homelab/k3s-prod/apps/localkit/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;OpenObserve
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Localkit
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-18T13:08:54&#43;01:00">18 Dezember 2026</time>
+                <time datetime="2026-12-21T13:02:29&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1955,7 +1956,7 @@ zweite Zugangskennung. Die NetworkPolicies lassen Prometheus auf 9187 und 9121 z
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-20T19:37:56&#43;01:00">20 Dezember 2026</time>
+                <time datetime="2026-12-21T14:20:29&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

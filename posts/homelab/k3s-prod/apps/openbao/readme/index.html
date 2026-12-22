@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-07T20:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-20T20:15:10+01:00">
+		<meta property="article:modified_time" content="2026-12-21T11:52:41+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Openbao">
 		<meta property="article:tag" content="Secrets">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-07T20:00:00\u002b01:00",
     "datePublished": "2026-12-07T20:00:00\u002b01:00",
     
-    "dateModified": "2026-12-20T20:15:10\u002b01:00",
+    "dateModified": "2026-12-21T11:52:41\u002b01:00",
     
     "keywords": ["kubernetes","openbao","secrets"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/",
-    "wordCount": "2735"
+    "wordCount": "2970"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-20T20:15:10&#43;01:00">Aktualisiert: 20 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2735 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T11:52:41&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2970 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1439,7 +1439,9 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </h3>
 <p>Über das Tailnet unter <code>https://openbao.hsn.zyria.de</code>, nur für <code>group:admin</code>. Das CA-Zertifikat einmal auf dem Rechner als vertrauenswürdig importieren:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao get secret openbao-ca -o <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.data.ca\.crt}&#39;</span> <span class="p">|</span> base64 -d &gt; openbao-ca.crt</span></span></code></pre></div></div>
-<p>CLI: <code>BAO_ADDR=https://openbao.hsn.zyria.de BAO_CACERT=openbao-ca.crt bao login -method=oidc</code>.</p>
+<p>Auf dem Mac stattdessen in den System-Schlüsselbund, dann entfällt <code>BAO_CACERT</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain openbao-ca.crt</span></span></code></pre></div></div>
+<p>CLI: <code>BAO_ADDR=https://openbao.hsn.zyria.de bao login -method=oidc -no-print</code>. Ohne <code>-no-print</code> gibt <code>bao login</code> das Token aus, und es landet im Verlauf des Terminals.</p>
 
 <h3 class="relative group">Konfiguration ändern
     <div id="konfiguration-ändern" class="anchor"></div>
@@ -1491,7 +1493,13 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </span></span><span class="line"><span class="ln">3</span><span class="cl">kubectl -n openbao <span class="nb">exec</span> openbao-export-read -- cat /snapshots/openbao-export-zyria.sops.json &gt; openbao-export-zyria.sops.json
 </span></span><span class="line"><span class="ln">4</span><span class="cl">kubectl -n openbao delete pod openbao-export-read
 </span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="nv">SOPS_AGE_KEY_FILE</span><span class="o">=</span>&lt;pfad-zum-privaten-schlüssel&gt; sops decrypt openbao-export-zyria.sops.json <span class="p">|</span> jq <span class="s1">&#39;keys&#39;</span></span></span></code></pre></div></div>
+<p>Liegt der private Schlüssel in einem Passwortmanager statt in einer Datei, nimmt <code>sops</code> ihn auch aus der Umgebungsvariable <code>SOPS_AGE_KEY</code>, ohne Zwischendatei auf der Platte. Der Wert ist die Zeile <code>AGE-SECRET-KEY-…</code> der Schlüsseldatei; die Zeilen mit <code>#</code> davor sind Kommentare mit dem öffentlichen Teil:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">SOPS_AGE_KEY</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>&lt;befehl, der den privaten schlüssel ausgibt&gt;<span class="k">)</span><span class="s2">&#34;</span> sops decrypt openbao-export-zyria.sops.json <span class="p">|</span> jq <span class="s1">&#39;keys&#39;</span></span></span></code></pre></div></div>
 <p>Zurückschreiben in eine neue Instanz (R6) geht je Pfad mit <code>bao kv put -mount=kv &lt;pfad&gt; @&lt;datei&gt;</code>, wobei die Datei <code>.[&quot;&lt;pfad&gt;&quot;].data.data</code> der entschlüsselten Ausgabe ist.</p>
+<p>Der Schlüssel ist ein Post-Quanten-Hybrid (<code>age1pq1…</code>, ML-KEM-768 mit X25519), den <code>age-keygen</code> ab age 1.4 standardmäßig erzeugt. Ver- und Entschlüsseln braucht ein <code>sops</code>, das diesen Typ kennt; geprüft ist sops 3.13.3, ältere Versionen nicht. Nach einem Update des sops-Images bestätigt ein Lauf von Hand mit Stichprobe, dass der Export lesbar bleibt.</p>
+<p>Schlüssel wechseln: Einen neuen Schlüssel erzeugt der Admin auf seinem Rechner, die Datei geht danach an den Ablageort des privaten Schlüssels und wird lokal gelöscht:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sh -c <span class="s1">&#39;umask 077; age-keygen -o openbao-export.agekey 2&gt;/dev/null &amp;&amp; age-keygen -y openbao-export.agekey&#39;</span></span></span></code></pre></div></div>
+<p>Die ausgegebene Zeile <code>age1…</code> gehört in <code>EXPORT_AGE_RECIPIENT</code> in <code>export-cronjob.yaml</code>. Nach dem Rollout einen Lauf von Hand starten und eine Stichprobe entschlüsseln. Jeder Lauf überschreibt die Datei auf dem PVC; ältere Exporte gibt es nur noch in den Longhorn-Backups des PVC, und die bleiben mit dem alten Schlüssel verschlüsselt. Den alten privaten Schlüssel deshalb aufbewahren, bis diese Backups abgelaufen sind.</p>
 
 <h3 class="relative group">Überwachung
     <div id="überwachung" class="anchor"></div>
@@ -1966,14 +1974,14 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/">
+              href="/posts/homelab/k3s-prod/apps/infra/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Ansible Semaphore
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Infra
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-07T14:01:00&#43;01:00">7 Dezember 2026</time>
+                <time datetime="2026-12-07T12:00:00&#43;01:00">7 Dezember 2026</time>
               </span>
             
           

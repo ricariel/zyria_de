@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-11-26T09:24:19+01:00">
-		<meta property="article:modified_time" content="2026-11-26T09:24:19+01:00">
+		<meta property="article:published_time" content="2026-12-21T10:37:07+01:00">
+		<meta property="article:modified_time" content="2026-12-21T10:37:07+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-11-26T09:24:19\u002b01:00",
-    "datePublished": "2026-11-26T09:24:19\u002b01:00",
+    "dateCreated": "2026-12-21T10:37:07\u002b01:00",
+    "datePublished": "2026-12-21T10:37:07\u002b01:00",
     
-    "dateModified": "2026-11-26T09:24:19\u002b01:00",
+    "dateModified": "2026-12-21T10:37:07\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/ucg-cert/readme/",
-    "wordCount": "536"
+    "wordCount": "531"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-11-26T09:24:19&#43;01:00">26 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>536 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>531 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1238,7 +1238,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       <ul>
         <li><a href="#zertifikats-api-von-unifi-os">Zertifikats-API von UniFi OS</a></li>
         <li><a href="#tls-zum-gateway">TLS zum Gateway</a></li>
-        <li><a href="#manuell-angelegtes-secret">Manuell angelegtes Secret</a></li>
+        <li><a href="#zugangsdaten">Zugangsdaten</a></li>
         <li><a href="#prüfen-und-manuell-auslösen">Prüfen und manuell auslösen</a></li>
         <li><a href="#grenzen">Grenzen</a></li>
       </ul>
@@ -1260,7 +1260,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       <ul>
         <li><a href="#zertifikats-api-von-unifi-os">Zertifikats-API von UniFi OS</a></li>
         <li><a href="#tls-zum-gateway">TLS zum Gateway</a></li>
-        <li><a href="#manuell-angelegtes-secret">Manuell angelegtes Secret</a></li>
+        <li><a href="#zugangsdaten">Zugangsdaten</a></li>
         <li><a href="#prüfen-und-manuell-auslösen">Prüfen und manuell auslösen</a></li>
         <li><a href="#grenzen">Grenzen</a></li>
       </ul>
@@ -1482,23 +1482,24 @@ Erzeugt UniFi OS ein neues Standardzertifikat, scheitert der Lauf; dann den
 neuen Fingerabdruck eintragen:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ssh root@&lt;gateway&gt; openssl x509 -in /data/unifi-core/config/unifi-core.crt -noout -fingerprint -sha256</span></span></code></pre></div></div>
 
-<h3 class="relative group">Manuell angelegtes Secret
-    <div id="manuell-angelegtes-secret" class="anchor"></div>
+<h3 class="relative group">Zugangsdaten
+    <div id="zugangsdaten" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#manuell-angelegtes-secret" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#zugangsdaten" aria-label="Anker">#</a>
     </span>
     
 </h3>
-<p>Das Secret <code>ucg-admin</code> liegt nicht im Repository und wird von Argo CD nicht
-verwaltet. Es enthält die Schlüssel <code>username</code> und <code>password</code> des lokalen
-UniFi-OS-Kontos.</p>
+<p>Das Secret <code>ucg-admin</code> legt das <code>ExternalSecret</code> in <code>external-secrets.yaml</code>
+aus OpenBao an, Pfad <code>kv/ucg-cert/ucg-admin</code>. Es enthält die Schlüssel
+<code>username</code> und <code>password</code> des lokalen UniFi-OS-Kontos.</p>
 <p>Das Konto in der Oberfläche des Gateways unter Admins &amp; Users anlegen: nur
 lokaler Zugang, Rolle Admin für UniFi OS, für die Apps so wenig wie möglich.
-Anlegen oder rotieren, ohne dass das Passwort auf dem Terminal landet:</p>
+Anlegen oder rotieren, ohne dass das Passwort auf dem Terminal landet
+(angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang):</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s2">&#34;UCG_PW?Password: &#34;</span><span class="p">;</span> <span class="nb">echo</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n ucg-cert create secret generic ucg-admin --from-literal<span class="o">=</span><span class="nv">username</span><span class="o">=</span>cert-manager --from-file<span class="o">=</span><span class="nv">password</span><span class="o">=</span>&lt;<span class="o">(</span><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$UCG_PW</span><span class="s2">&#34;</span><span class="o">)</span> --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -f -
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$UCG_PW</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv ucg-cert/ucg-admin <span class="nv">username</span><span class="o">=</span>cert-manager <span class="nv">password</span><span class="o">=</span>-
 </span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">unset</span> UCG_PW</span></span></code></pre></div></div>
 
 <h3 class="relative group">Prüfen und manuell auslösen
@@ -1766,14 +1767,14 @@ zurückfallen (getestet am 06.11.2026 mit UniFi OS 5.1.35).</li>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/ucg-dns/readme/">
+              href="/posts/homelab/k3s-prod/apps/unpoller/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;UCG DNS
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;unpoller
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-26T00:30:00&#43;01:00">26 November 2026</time>
+                <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1782,14 +1783,14 @@ zurückfallen (getestet am 06.11.2026 mit UniFi OS 5.1.35).</li>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/vpn-site-b/readme/">
+              href="/posts/homelab/k3s-prod/apps/solarchart-de/readme/">
               <span class="leading-6">
-                VPN Standort B - Tailscale Subnet Router&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                solarchart.de&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-11-26T12:51:54&#43;01:00">26 November 2026</time>
+                <time datetime="2026-12-21T10:37:07&#43;01:00">21 Dezember 2026</time>
               </span>
             
           

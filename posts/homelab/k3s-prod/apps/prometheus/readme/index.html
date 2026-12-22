@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T13:23:29+02:00">
-		<meta property="article:modified_time" content="2026-12-20T11:26:31+01:00">
+		<meta property="article:modified_time" content="2026-12-21T17:32:03+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Prometheus">
 		<meta property="article:tag" content="Monitoring">
@@ -313,12 +313,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T13:23:29\u002b02:00",
     "datePublished": "2025-10-17T13:23:29\u002b02:00",
     
-    "dateModified": "2026-12-20T11:26:31\u002b01:00",
+    "dateModified": "2026-12-21T17:32:03\u002b01:00",
     
     "keywords": ["kubernetes","prometheus","monitoring","alertmanager","grafana"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/prometheus/readme/",
-    "wordCount": "4666"
+    "wordCount": "5225"
   }]
   </script>
 
@@ -965,7 +965,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T13:23:29&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-20T11:26:31&#43;01:00">Aktualisiert: 20 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>4666 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T13:23:29&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T17:32:03&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>5225 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1188,6 +1188,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#alarmierung">Alarmierung</a>
           <ul>
             <li><a href="#eigene-regeln">Eigene Regeln</a></li>
+            <li><a href="#zähler-ohne-vorbelegung">Zähler ohne Vorbelegung</a></li>
           </ul>
         </li>
         <li><a href="#grafana">Grafana</a>
@@ -1227,6 +1228,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#alarmierung">Alarmierung</a>
           <ul>
             <li><a href="#eigene-regeln">Eigene Regeln</a></li>
+            <li><a href="#zähler-ohne-vorbelegung">Zähler ohne Vorbelegung</a></li>
           </ul>
         </li>
         <li><a href="#grafana">Grafana</a>
@@ -1453,6 +1455,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </ul>
 <p>Einige Hosts liegen außerhalb des Clusters und werden als <code>ScrapeConfig</code> geführt: die Virtualisierungsknoten in <code>proxmox-scrape.yaml</code> (Job <code>proxmox</code>). Er fragt den node-exporter auf Port 9100 ab, installiert von der Rolle <code>node_exporter</code> aus <code>ansible-main</code>. Die Ziele stehen mit ihrer lokalen IPv4-Adresse drin, weil die öffentlichen Namen für IPv4 auf den Router zeigen. Das Label <code>instance</code> trägt den Hostnamen. Die Jobs heißen bewusst nicht <code>node-exporter</code>: die Standardregeln und Dashboards für Nodes bleiben so auf die k3s-Nodes beschränkt.</p>
 <p>Jedes dieser Ziele trägt zusätzlich das Label <code>scope: host</code>. Die Regelgruppe <code>host-common</code> greift darauf zu, statt eine Liste von Jobnamen zu führen; ein neuer Host-Job ist damit ohne Änderung an den Regeln erfasst. Bis November 2026 filterten alle Hostregeln auf <code>job=&quot;proxmox&quot;</code> und ließen den damaligen Domaincontroller auf einer VM aus, obwohl er denselben node-exporter mit demselben Textfile-Collector betreibt. Dass das Label gesetzt ist, überwacht die Regel <code>HostScopeLabelMissing</code>.</p>
+<p>k3s-Nodes ohne VM darunter (Gruppe <code>baremetal</code> in <code>ansible/inventory.yaml</code>, zuerst worker1 ab dem Bare-Metal-Pilot im Dezember 2026) sind ebenfalls Hosts: Ihre Laufwerke, Neustarts und Dateisysteme gehören unter <code>host-common</code>. Sie bleiben im Job <code>node-exporter</code> des DaemonSets, der Port 9100 belegt; die Rolle <code>node_exporter</code> aus <code>ansible-main</code> installiert dort keinen eigenen Exporter (<code>node_exporter_install_exporter: false</code>), sondern schreibt nur die Textfiles <code>smartmon.prom</code>, <code>nvme.prom</code> und <code>reboot_required.prom</code> nach <code>/var/lib/prometheus/node-exporter</code>. Der DaemonSet liest dieses Verzeichnis (<code>--collector.textfile.directory</code>) und hängt es per <code>hostPath</code> mit <code>DirectoryOrCreate</code> ein, weil es auf den VM-Nodes fehlt und ein fehlendes Verzeichnis <code>node_textfile_scrape_error</code> auf 1 setzt, was die Chart-Regel <code>NodeTextFileCollectorScrapeError</code> auslöst. Das Label <code>scope: host</code> setzt ein Relabeling aus dem Node-Label <code>zyria.de/baremetal=true</code>; dafür hängt der ServiceMonitor die Node-Metadaten an (<code>attachMetadata.node</code>). Die VM-Nodes bleiben ohne <code>scope</code>, sonst meldeten <code>HostRebootMetricMissing</code> und <code>HostDriveMetricMissing</code> dort fehlende Metriken. <code>HostScopeLabelMissing</code> meldet einen Node im Job <code>node-exporter</code>, dessen DMI-Hersteller nicht <code>QEMU</code> ist und der kein <code>scope</code> trägt. Auf diesen Nodes greifen zusätzlich die Standardregeln des Charts für den Job <code>node-exporter</code>, ein volles Dateisystem kann also doppelt melden. <code>instance</code> ist dort die Node-IP mit Port, nicht der Hostname.</p>
 
 <h3 class="relative group">Anpassungen an k3s
     <div id="anpassungen-an-k3s" class="anchor"></div>
@@ -1563,7 +1566,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 			</tr>
 			<tr>
 					<td><code>host-common</code></td>
-					<td>für jeden Host mit <code>scope=&quot;host&quot;</code>: Neustart steht seit mehr als drei Tagen aus (ab 14 Tagen kritisch), Neustart-Metrik fehlt oder ist veraltet, wenig Platz auf einem Dateisystem (unter 15 %, in <code>/boot</code> unter 150 MB, in <code>/usr</code> unter 1,5 GB; kritisch unter 5 % oder in <code>/boot</code> unter 60 MB), node-exporter außerhalb des Clusters ohne <code>scope</code>-Label</td>
+					<td>für jeden Host mit <code>scope=&quot;host&quot;</code> (Proxmox, Agent-Host, k3s-Nodes ohne VM): Neustart steht seit mehr als drei Tagen aus (ab 14 Tagen kritisch), Neustart-Metrik fehlt oder ist veraltet, wenig Platz auf einem Dateisystem (unter 15 %, in <code>/boot</code> unter 150 MB, in <code>/usr</code> unter 1,5 GB; kritisch unter 5 % oder in <code>/boot</code> unter 60 MB), node-exporter außerhalb des Clusters oder auf einem k3s-Node ohne VM ohne <code>scope</code>-Label</td>
 			</tr>
 			<tr>
 					<td><code>host-common</code> (Laufwerke)</td>
@@ -1689,6 +1692,19 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </span></span><span class="line"><span class="ln">2</span><span class="cl">curl -s localhost:9090/api/v1/rules <span class="p">|</span> jq -r <span class="s1">&#39;.data.groups[].rules[] | select(.labels.severity == &#34;critical&#34;) | .name&#39;</span> <span class="p">|</span> sort -u</span></span></code></pre></div></div>
 <p>Die Datenbanken der Anwendungen tragen daneben je einen <code>...MetricsMissing</code>-Alarm mit <code>warning</code>, und die Instanzen, deren Ausfall niemand sofort merkt, melden auch ihr <code>...Down</code> nur als <code>warning</code> (crowdsec, hedgedoc, paperless, ansible-semaphore und alle Redis). Entschieden in pyrox/k3s-prod#1249. Abfragen über lange Zeiträume enthalten einen <code>offset</code>-Teil, der sie stumm hält, bis genug Verlauf vorliegt. Vor einer Änderung lassen sich die Regeln mit <code>promtool check rules</code> prüfen, nachdem die <code>groups</code> aus den PrometheusRule-Objekten in eine eigene Datei übernommen wurden.</p>
 
+<h4 class="relative group">Zähler ohne Vorbelegung
+    <div id="zähler-ohne-vorbelegung" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#z%c3%a4hler-ohne-vorbelegung" aria-label="Anker">#</a>
+    </span>
+    
+</h4>
+<p>Viele Exporter legen die Serie eines Zählers erst beim ersten Ereignis an, etwa je App und Phase in <code>argocd_app_sync_total</code> oder je Postfach in den Zählern von <code>crashwatch</code> (<code>apps/mailstack</code>). Die Serie beginnt dann bei 1 oder höher, und <code>increase(x[1h])</code> sieht diesen ersten Wert nie, weil es zwei Proben braucht; ein einzelner fehlgeschlagener Sync löste <code>ArgoCDSyncFailed</code> deshalb nicht aus. Regeln, bei denen ein einzelnes Ereignis oder ein einmaliger Schub alarmieren soll, zählen deshalb so:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-promql" data-lang="promql"><span class="line"><span class="ln">1</span><span class="cl"><span class="o">(</span><span class="err">x</span><span class="w"> </span><span class="ow">unless</span><span class="w"> </span><span class="k">ignoring</span><span class="w"> </span><span class="o">(</span><span class="nv">helm_sh_chart</span><span class="p">,</span><span class="w"> </span><span class="nv">app_kubernetes_io_version</span><span class="o">)</span><span class="w"> </span><span class="err">x</span><span class="w"> </span><span class="k">offset</span><span class="w"> </span><span class="s">1h</span><span class="o">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="kr">increase</span><span class="o">(</span><span class="err">x</span><span class="p">[</span><span class="s">1h</span><span class="p">]</span><span class="o">)</span></span></span></code></pre></div></div>
+<p>Eine Serie, die jünger als das Fenster ist, zählt mit ihrem ganzen Wert, eine ältere mit <code>increase()</code>. Das <code>ignoring</code> nimmt die Chart-Labels aus dem Vergleich, die über Service-Labels in die Serien kommen: Bei einem Update von Argo CD wechselt <code>helm_sh_chart</code> an jeder Serie, ohne dass der Controller neu startet und die Zähler zurücksetzt; am 08.12.2026 in cdp hätte der Zweig ohne <code>ignoring</code> 18 Apps als fehlgeschlagen gemeldet. Geprüft wurden am 21.12.2026 alle Regeln dieser Art in zyria und cdp, mit Urteil je Regel in pyrox/ops#156. Geändert sind <code>ArgoCDSyncFailed</code>, <code>MailstackLearnErrors</code> und <code>JunkRescueHigh</code>, früher schon <code>HeadscaleMapChangesDropped</code>, <code>SemaphoreTaskFailed</code> und <code>MatrixZustellungGescheitert</code>. Unverändert bleiben Regeln, deren Zähler mit 0 vorbelegt ist (kube-state-metrics, NVMe- und SMART-Werte), und solche, die einen andauernden Zustand melden (<code>GitSyncFailing</code>, <code>DovecotProcessCrashes</code>, <code>PostfixClientsTurnedAway</code>): Dort folgt der zweite Wert sofort. Vor einer neuen Regel mit <code>increase(...) &gt; 0</code> prüfen, ob die Serie ohne Ereignis schon mit 0 existiert. Ein Zähler, den ein Exporter kumuliert von außen übernimmt (unpoller vom UniFi-Controller), beginnt nach jedem Pod-Neustart beim alten Stand; dort würde der Zweig jeden Neustart melden.</p>
+
 <h3 class="relative group">Grafana
     <div id="grafana" class="anchor"></div>
     
@@ -1699,6 +1715,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Grafana ist über einen Ingress mit Zertifikat aus <code>certs.yaml</code> erreichbar, die DNS-Einträge legt der corenetworks-dns-operator aus <code>dns-records.yaml</code> an. Angemeldet wird über Authentik (OAuth2/OIDC). Mitglieder der Gruppe <code>authentik Admins</code> werden Admin, alle anderen Viewer. Der lokale Admin aus dem Secret <code>grafana-admin</code> bleibt als Zugang, falls Authentik ausfällt. Ohne Authentik ist er über <code>/login?disableAutoLogin=true</code> erreichbar.</p>
+<p>Grafana liefert <code>/metrics</code> (Version, Plugins, Zahl der Nutzer, Dashboards und Alarmregeln, HTTP-Handler) und <code>/api/health</code> (Version und Commit) ohne Anmeldung am selben Port wie die Oberfläche. Der Ingress mit Pfad <code>/</code> würde beides öffentlich ausliefern. Die IngressRoute <code>grafana-stats</code> in <code>traefik-routes.yaml</code> fängt <code>/metrics</code>, <code>/metrics/…</code> und genau <code>/api/health</code> mit Priorität 400 ab und antwortet über die Middleware <code>grafana-stats-deny</code> mit 403. Der ServiceMonitor <code>prometheus-grafana</code> scrapt den Service am Traefik vorbei, die Probes des Charts gehen an den Pod; beide sind nicht betroffen. Kein Kuma-Monitor nutzt <code>/api/health</code>. localnet scheidet als Sperre aus, siehe <a href="/posts/homelab/k3s-prod/apps/traefik/readme/" >traefik</a>.</p>
 <p>In Authentik wird dafür ein OAuth2/OpenID-Provider mit Application-Slug <code>grafana</code> angelegt. Redirect-URI ist <code>https://&lt;grafana-host&gt;/login/generic_oauth</code>. Der Provider muss den Claim <code>groups</code> liefern.</p>
 <p>Fällt die Zustellung nach Matrix aus, meldet der Receiver Alertmanager trotzdem Erfolg; <code>alertmanager_notifications_failed_total</code> zeigt das nicht. Die Regel <code>MatrixZustellungGescheitert</code> in <code>matrix-receiver-rules.yaml</code> wertet deshalb die Zähler des Receivers aus (gescheiterter Raumbeitritt, Senden oder Vorlage, oder Alarme empfangen ohne erfolgreiche Nachricht) und meldet mit Schweregrad <code>critical</code>. Sie wartet 5 Minuten (<code>for: 5m</code>). Gemessen vom 25.10. bis 26.11.2026 in zyria, cdp und hfmdk: 20 Auslösungen, davon 14 genau eine Minute lang (ein Alarm schon gezählt, die Erfolgsmeldung erst eine Auswertung später, oder ein neuer Receiver-Pod), die übrigen 6 zwischen 14 und 40 Minuten. Ohne Wartezeit ging jeder dieser Ausschläge als kritische Mail hinaus; mit ihr bleiben alle echten Ausfälle sichtbar. Ein ganzes Jahr ließ sich nicht messen, Prometheus hält 30 Tage.</p>
 <p>Die Datenquellen heißen <code>Prometheus</code> und <code>Alertmanager</code>. Links in die Alarmansicht von Grafana geben die Alertmanager-Datenquelle mit ihrem Namen an (<code>/alerting/groups?alertmanager=Alertmanager</code>). Mit der UID <code>alertmanager</code> zeigt Grafana stattdessen seinen eigenen, leeren Alertmanager an.</p>
@@ -1947,54 +1964,53 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Diese Secrets stehen nicht im Repository und werden von Hand im Namespace <code>prometheus</code> angelegt:</p>
+<p>Die Secrets entstehen aus OpenBao (<code>external-secrets.yaml</code>, Store <code>openbao</code>
+aus <code>components/openbao-secretstore</code>):</p>
 <table>
 	<thead>
 			<tr>
 					<th>Secret</th>
 					<th>Schlüssel</th>
+					<th>Pfad in OpenBao</th>
 					<th>Zweck</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>grafana-admin</code></td>
-					<td><code>admin-user</code>, <code>admin-password</code></td>
+					<td><code>admin-password</code> (<code>admin-user</code> per Template: <code>admin</code>)</td>
+					<td><code>kv/prometheus/generated/grafana-admin</code>, Generator in <code>generated.yaml</code></td>
 					<td>lokaler Grafana-Admin</td>
 			</tr>
 			<tr>
 					<td><code>grafana-oauth</code></td>
 					<td><code>GF_AUTH_GENERIC_OAUTH_CLIENT_ID</code>, <code>GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET</code></td>
-					<td>Client aus dem Authentik-Provider</td>
+					<td><code>kv/prometheus/generated/oidc/grafana</code> (<code>client_id</code>, <code>client_secret</code>)</td>
+					<td>Client aus dem Authentik-Provider <code>grafana</code></td>
 			</tr>
 			<tr>
 					<td><code>matrix-alertmanager-receiver</code></td>
 					<td><code>MATRIX_ACCESS_TOKEN</code>, <code>MATRIX_ROOM_ID</code></td>
+					<td><code>kv/prometheus/matrix-alertmanager-receiver</code></td>
 					<td>Access-Token des Bot-Kontos und Raum-ID (<code>!...:&lt;server&gt;</code>)</td>
 			</tr>
 			<tr>
 					<td><code>alertmanager-smtp</code></td>
 					<td><code>password</code></td>
+					<td><code>kv/prometheus/alertmanager-smtp</code></td>
 					<td>Kennwort des Sendekontos für Alertmanager</td>
 			</tr>
 			<tr>
 					<td><code>rspamd-read-pass</code></td>
 					<td><code>password</code></td>
-					<td>siehe <code>apps/mailstack/README.md</code></td>
+					<td><code>kv/shared/generated/rspamd-read-pass</code> über <code>openbao-shared</code>, geteilt mit mailstack</td>
+					<td>Lesezugriff auf rspamd</td>
 			</tr>
 	</tbody>
 </table>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl">kubectl -n prometheus create secret generic grafana-admin <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  --from-literal<span class="o">=</span>admin-user<span class="o">=</span>admin <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  --from-literal<span class="o">=</span>admin-password<span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="ln"> 4</span><span class="cl">
-</span></span><span class="line"><span class="ln"> 5</span><span class="cl">kubectl -n prometheus create secret generic grafana-oauth <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">GF_AUTH_GENERIC_OAUTH_CLIENT_ID</span><span class="o">=</span><span class="s1">&#39;&lt;client-id&gt;&#39;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET</span><span class="o">=</span><span class="s1">&#39;&lt;client-secret&gt;&#39;</span>
-</span></span><span class="line"><span class="ln"> 8</span><span class="cl">
-</span></span><span class="line"><span class="ln"> 9</span><span class="cl">kubectl -n prometheus create secret generic matrix-alertmanager-receiver <span class="se">\
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">MATRIX_ACCESS_TOKEN</span><span class="o">=</span><span class="s1">&#39;&lt;access-token&gt;&#39;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl">  --from-literal<span class="o">=</span><span class="nv">MATRIX_ROOM_ID</span><span class="o">=</span><span class="s1">&#39;&lt;room-id&gt;&#39;</span></span></span></code></pre></div></div>
+<p>Werte ändern, angemeldet wie in <code>apps/openbao/README.md</code>, Abschnitt Zugang;
+ESO holt sie binnen einer Stunde, Reloader startet die Pods neu:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s1">&#39;T?Access-Token: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -r <span class="s1">&#39;R?Raum-ID: &#39;</span> <span class="o">&amp;&amp;</span> jq -n --arg t <span class="s2">&#34;</span><span class="nv">$T</span><span class="s2">&#34;</span> --arg r <span class="s2">&#34;</span><span class="nv">$R</span><span class="s2">&#34;</span> <span class="s1">&#39;{MATRIX_ACCESS_TOKEN: $t, MATRIX_ROOM_ID: $r}&#39;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv prometheus/matrix-alertmanager-receiver - &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> T R</span></span></code></pre></div></div>
 <p>Das Bot-Konto muss dem Raum beigetreten sein, bevor es dort posten kann.</p>
 
 <h3 class="relative group">Kompatibilität

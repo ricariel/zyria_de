@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-15T08:10:43+01:00">
-		<meta property="article:modified_time" content="2026-12-15T08:10:43+01:00">
+		<meta property="article:published_time" content="2026-12-21T14:51:10+01:00">
+		<meta property="article:modified_time" content="2026-12-21T14:51:10+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-15T08:10:43\u002b01:00",
-    "datePublished": "2026-12-15T08:10:43\u002b01:00",
+    "dateCreated": "2026-12-21T14:51:10\u002b01:00",
+    "datePublished": "2026-12-21T14:51:10\u002b01:00",
     
-    "dateModified": "2026-12-15T08:10:43\u002b01:00",
+    "dateModified": "2026-12-21T14:51:10\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/mastodon/readme/",
-    "wordCount": "1742"
+    "wordCount": "1686"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-15T08:10:43&#43;01:00">15 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1742 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-21T14:51:10&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1686 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1461,7 +1461,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     </span>
     
 </h3>
-<p>Die Werte stehen in <code>values.yaml</code> in der Struktur des Charts; das Chart macht daraus die ConfigMap <code>mastodon-env</code> und die Secrets <code>mastodon-secrets</code>, <code>mastodon-oidc-auth</code> und <code>mastodon-deepl-auth</code>. Die Zugangsdaten von PostgreSQL, Redis und dem Mailkonto kommen per <code>existingSecret</code> aus <code>mastodon-keys</code>.</p>
+<p>Die Werte stehen in <code>values.yaml</code> in der Struktur des Charts; das Chart macht daraus die ConfigMap <code>mastodon-env</code>. Alle Geheimnisse kommen per <code>existingSecret</code> aus Secrets, die ESO aus OpenBao anlegt (siehe Secrets).</p>
 
 <h4 class="relative group">Wichtige Werte
     <div id="wichtige-werte" class="anchor"></div>
@@ -1622,24 +1622,59 @@ niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
     </span>
     
 </h3>
-<p>Das Secret <code>mastodon-keys</code> entsteht aus <code>secretGenerator</code> in <code>kustomization.yaml</code>; <code>SMTP_LOGIN</code> steht dort im Klartext, es ist kein Geheimnis. Dieser Befehl aus dem Wurzelverzeichnis des Repositories erzeugt die Passwörter von PostgreSQL und Redis, fragt das Passwort des Mailkontos verdeckt ab und schreibt alles in den Generator, ohne einen Wert auszugeben. Er braucht ein interaktives Terminal. Die Datenbank-Passwörter gelten nur beim ersten Start mit leerem Volume; danach ändert sie <code>ALTER ROLE</code>:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="k">$(</span>git rev-parse --show-toplevel<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;SMTP password notifications@kirchner.social: &#39;</span> <span class="o">&amp;&amp;</span> <span class="nb">read</span> -rs SMTP_PW <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">test</span> -n <span class="s2">&#34;</span><span class="si">${</span><span class="nv">SMTP_PW</span><span class="si">}</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">export</span> SMTP_PW <span class="nv">PG_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="nv">DB_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl">       <span class="nv">REDIS_PW</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>openssl rand -hex 24<span class="k">)</span><span class="s2">&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl">  <span class="o">&amp;&amp;</span> yq -i <span class="s1">&#39;.secretGenerator = [
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="s1">       {&#34;name&#34;: &#34;mastodon-keys&#34;, &#34;namespace&#34;: &#34;mastodon&#34;, &#34;literals&#34;: [
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="s1">         &#34;CUSTOM_USER=mastodon&#34;,
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="s1">         &#34;CUSTOM_DB=mastodon&#34;,
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="s1">         &#34;postgres-password=&#34; + strenv(PG_PW),
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="s1">         &#34;CUSTOM_PASSWORD=&#34; + strenv(DB_PW),
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="s1">         &#34;redis-password=&#34; + strenv(REDIS_PW),
-</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="s1">         &#34;SMTP_PASSWORD=&#34; + strenv(SMTP_PW),
-</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="s1">         &#34;SMTP_LOGIN=notifications@kirchner.social&#34;]}]
-</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="s1">     | (.secretGenerator[].literals[] | select(test(&#34;(?i)password=&#34;))) line_comment = &#34;gitleaks:allow&#34;&#39;</span> apps/mastodon/kustomization.yaml <span class="se">\
-</span></span></span><span class="line"><span class="ln">16</span><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">unset</span> SMTP_PW PG_PW DB_PW REDIS_PW <span class="se">\
-</span></span></span><span class="line"><span class="ln">17</span><span class="cl">  <span class="o">&amp;&amp;</span> git diff --stat</span></span></code></pre></div></div>
+<p>Alle Secrets entstehen aus OpenBao (<code>external-secrets.yaml</code>, Store <code>openbao</code> aus
+<code>components/openbao-secretstore</code>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Secret</th>
+					<th>Schlüssel</th>
+					<th>Pfad in OpenBao</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>mastodon-keys</code></td>
+					<td><code>postgres-password</code>, <code>CUSTOM_PASSWORD</code></td>
+					<td><code>kv/mastodon/generated/postgres</code> (Generator in <code>generated.yaml</code>)</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>redis-password</code></td>
+					<td><code>kv/mastodon/generated/redis</code> (Generator)</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>SMTP_PASSWORD</code></td>
+					<td><code>kv/mastodon/smtp</code>, Kennwort des AD-Kontos <code>mastodon</code></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td><code>CUSTOM_USER</code>, <code>CUSTOM_DB</code>, <code>SMTP_LOGIN</code></td>
+					<td>Template, keine Geheimnisse</td>
+			</tr>
+			<tr>
+					<td><code>mastodon-app-secrets</code></td>
+					<td><code>secret-key-base</code>, <code>vapid-*</code>, <code>are-*</code></td>
+					<td><code>kv/mastodon/mastodon-secrets</code>; nie neu erzeugen, sonst sind verschlüsselte Daten unlesbar und alle Sitzungen abgemeldet</td>
+			</tr>
+			<tr>
+					<td><code>mastodon-oidc</code></td>
+					<td><code>client-id</code>, <code>client-secret</code></td>
+					<td><code>kv/mastodon/generated/oidc/mastodon</code> (<code>client_id</code>, <code>client_secret</code>)</td>
+			</tr>
+			<tr>
+					<td><code>mastodon-deepl</code></td>
+					<td><code>api-key</code></td>
+					<td><code>kv/mastodon/deepl</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Die Datenbank-Passwörter gelten nur beim ersten Start mit leerem Volume;
+danach ändert man sie per <code>ALTER ROLE</code> und anschließend in OpenBao. Das
+Mailkennwort nach einem Wechsel im AD (angemeldet wie in
+<code>apps/openbao/README.md</code>, Abschnitt Zugang):</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">read</span> -rs <span class="s2">&#34;PW?SMTP-Kennwort des Kontos mastodon: &#34;</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="o">&amp;&amp;</span> <span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$PW</span><span class="s2">&#34;</span> <span class="p">|</span> bao kv put -mount<span class="o">=</span>kv mastodon/smtp <span class="nv">SMTP_PASSWORD</span><span class="o">=</span>- &gt;/dev/null <span class="o">&amp;&amp;</span> <span class="nb">unset</span> PW</span></span></code></pre></div></div>
 
 <h3 class="relative group">Installation
     <div id="installation" class="anchor"></div>
@@ -1900,14 +1935,14 @@ niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/music-assistant/readme/">
+              href="/posts/homelab/k3s-prod/apps/matrix/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Music Assistant
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Matrix
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-15T00:16:48&#43;01:00">15 Dezember 2026</time>
+                <time datetime="2026-12-21T14:20:29&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -1916,14 +1951,14 @@ niemand durchsetzt, denn ein Namespace ohne <code>enforce</code> läuft auf
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/cve-dashboard/readme/">
+              href="/posts/homelab/k3s-prod/apps/vpn-site-b/readme/">
               <span class="leading-6">
-                &ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                VPN Standort B - Tailscale Subnet Router&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-15T09:10:27&#43;01:00">15 Dezember 2026</time>
+                <time datetime="2026-12-21T18:54:57&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
