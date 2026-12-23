@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-10-17T11:57:17+02:00">
-		<meta property="article:modified_time" content="2026-12-22T01:07:36+01:00">
+		<meta property="article:modified_time" content="2026-12-22T22:53:51+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Forgejo">
 		<meta property="article:tag" content="Git">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-10-17T11:57:17\u002b02:00",
     "datePublished": "2025-10-17T11:57:17\u002b02:00",
     
-    "dateModified": "2026-12-22T01:07:36\u002b01:00",
+    "dateModified": "2026-12-22T22:53:51\u002b01:00",
     
     "keywords": ["kubernetes","forgejo","git"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/forgejo/readme/",
-    "wordCount": "2794"
+    "wordCount": "3041"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-22T01:07:36&#43;01:00">Aktualisiert: 22 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2794 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-10-17T11:57:17&#43;02:00">17 Oktober 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-22T22:53:51&#43;01:00">Aktualisiert: 22 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3041 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1388,9 +1388,11 @@ MariaDB: <a href="https://github.com/CloudPirates-io/helm-charts"  target="_blan
     </span>
     
 </h4>
-<p>Der Schutz ist auf KI-Trainings-Crawler und aggressive SEO-Indexer ausgerichtet
-und lässt Automatisierung bewusst unangetastet. Die Zuordnung erfolgt über die
-Router-Priorität in <code>traefik-routes.yaml</code>:</p>
+<p>Bots und Agents, die ihren Namen nennen, dürfen lesen: Startseiten, aktuelle
+Dateien, Issues, Pull Requests, Releases und Pakete, eine Anfrage je fünf
+Sekunden. Historie, Diffs und Archive bekommen sie nicht. Automatisierung bleibt
+unangetastet. Die Zuordnung erfolgt über die Router-Priorität in
+<code>traefik-routes.yaml</code>:</p>
 <table>
 	<thead>
 			<tr>
@@ -1402,10 +1404,22 @@ Router-Priorität in <code>traefik-routes.yaml</code>:</p>
 	</thead>
 	<tbody>
 			<tr>
+					<td>310</td>
+					<td>Bots auf Historie, Diffs, Archiven und Actions</td>
+					<td><code>ai-bot-deny</code></td>
+					<td>403</td>
+			</tr>
+			<tr>
 					<td>300</td>
-					<td>bekannte KI-/Indexer-User-Agents</td>
+					<td>Bots und Agents mit Namen</td>
 					<td><code>ai-bot-guard</code></td>
-					<td>1/s, Burst 5</td>
+					<td>12/min, Burst 10</td>
+			</tr>
+			<tr>
+					<td>250</td>
+					<td>Browser (<code>GET</code>, <code>HEAD</code>) auf Historie, Dateiansicht, Archiven, Issues, Pull Requests und Actions</td>
+					<td><code>baseline</code>, dann Anubis</td>
+					<td>50/s, Burst 100</td>
 			</tr>
 			<tr>
 					<td>200</td>
@@ -1421,15 +1435,38 @@ Router-Priorität in <code>traefik-routes.yaml</code>:</p>
 			</tr>
 	</tbody>
 </table>
-<p>Der KI-Bot-Router hat die höchste Priorität und greift damit auch auf
+<p>Die Bot-Router haben die höchste Priorität und greifen damit auch auf
 API-Pfaden. Forgejo Actions, <code>git clone/push</code> und die Paket-Registry laufen über
 die Automatisierungs-Spur und werden praktisch nicht gebremst.</p>
-<p>Statt zu drosseln lässt sich für KI-Bots auch hart mit 403 abweisen: dazu im
-Router <code>forgejo-ai-bots</code> die Middleware von <code>ai-bot-guard</code> auf <code>ai-bot-deny</code>
-umstellen.</p>
-<p>Die Bot-Liste steht als Regex in <code>traefik-routes.yaml</code>. Bewusst nicht enthalten
-sind Googlebot/Bingbot (halten sich an robots.txt) sowie generische Clients wie
-<code>curl</code> oder <code>python-requests</code> (werden von legitimem Tooling genutzt).</p>
+<p>Die Limits zählen je Adresse und helfen nicht gegen Crawler, die sich als
+Browser ausgeben und ihre Anfragen auf sehr viele Adressen verteilen. Seiten
+wie <code>commit</code>, <code>blame</code>, <code>src</code>, <code>archive</code>, <code>pulls</code>, <code>issues</code> und <code>actions</code>
+liefert Forgejo Browsern deshalb erst, wenn sie eine Rechenaufgabe von
+<a href="https://github.com/TecharoHQ/anubis"  target="_blank" rel="noreferrer">Anubis</a> gelöst haben.</p>
+<ul>
+<li><strong>Umfang</strong>: legt der Router <code>forgejo-anubis</code> in <code>traefik-routes.yaml</code> fest.
+Startseiten der Repositories, <code>raw/branch/</code>, Statusabzeichen (<code>badge.svg</code>), API,
+Git und Registry laufen nicht über Anubis, ebenso Clients ohne
+Browser-Kennung.</li>
+<li><strong>Prüfung</strong>: <code>anubis-policy.yaml</code>. Ohne JavaScript bleiben die Seiten zu.
+Das Cookie gilt eine Woche und nur für die Adresse, die die Aufgabe gelöst
+hat; nach einem Netzwechsel oder einem Neustart von Anubis kommt sie erneut.</li>
+<li><strong>Betrieb</strong>: ein Pod (<code>values-anubis.yaml</code>), ohne Volume und Secret. Fällt
+er aus, antworten nur diese Seiten mit 502 oder 503.</li>
+<li><strong>Überwachung</strong>: Metriken auf Port 9090, Job <code>forgejo-anubis</code>. Ob der Schutz
+wirkt, zeigen die ausgelieferten Bytes je Pfad im Access-Log von Traefik.</li>
+<li><strong>Abschalten</strong>: den Router <code>forgejo-anubis</code> entfernen, dann bedienen Ingress
+und Automatisierungs-Router die Seiten wieder direkt.</li>
+</ul>
+<p><code>robots.txt</code> in diesem Verzeichnis nennt dieselben Regeln und überdeckt die
+Datei auf dem Volume. Ihr <code>Crawl-delay</code> gehört zu <code>ai-bot-ratelimit</code>, ihre
+Pfade zur 403-Regel des Routers <code>forgejo-ai-bots</code>; beides gemeinsam ändern. Eine
+Änderung startet Forgejo neu, weil der Name der ConfigMap ihren Hash trägt.</p>
+<p>Die Bot-Liste steht als Regex in <code>traefik-routes.yaml</code>, in zwei Regeln gleich.
+Neben Namen erkennt sie <code>compatible; ...bot</code> und <code>&lt;Name&gt;bot/</code> am Anfang der
+Kennung. Generische Clients wie <code>curl</code> oder <code>python-requests</code> und Renovate
+trifft sie nicht. Die Kennung ist fälschbar: Wer sich als Bot ausgibt, spart
+die Rechenaufgabe, bleibt aber am Limit und an der Pfadsperre hängen.</p>
 
 <h4 class="relative group">Wichtige Einstellungen
     <div id="wichtige-einstellungen" class="anchor"></div>
@@ -1497,8 +1534,7 @@ verkleinert. Ohne die Einstellung wachsen sie nur; am 21.12.2026 belegten sie
 <code>pyrox/zyria-design</code>. Dort werden sie aus <code>tokens.json</code> erzeugt
 (<code>dist/forgejo/</code>) und kommen per Sync-PR (Branch <code>design/sync</code>, <code>sync.py</code> in
 zyria-design) nach <code>theme/</code>; in diesem Verzeichnis nicht von Hand ändern. Die ConfigMap <code>forgejo-theme</code> wird nach
-<code>/data/gitea/public/assets/css</code> eingehängt, also neben das <code>robots.txt</code>, das
-dort auf dem Volume liegt.</p>
+<code>/data/gitea/public/assets/css</code> eingehängt.</p>
 <p>Logo und Favicon kommen ebenfalls aus <code>pyrox/zyria-design</code> (<code>dist/logo/</code>) und
 liegen in <code>assets/img/</code>. Die ConfigMap <code>forgejo-img</code> wird nach
 <code>/data/gitea/public/assets/img</code> eingehängt; Forgejo nimmt dort gefundene
