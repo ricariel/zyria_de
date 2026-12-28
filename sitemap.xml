@@ -45,6 +45,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/pxe/readme/</loc>
+    <lastmod>2026-12-27T21:48:21+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://zyria.de/posts/homelab/k3s-prod/</loc>
+    <lastmod>2026-12-27T12:30:06+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/fluent-bit/readme/</loc>
     <lastmod>2026-12-21T20:22:53+01:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -101,12 +113,6 @@
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/home-assistant/readme/</loc>
     <lastmod>2026-12-21T12:50:20+01:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zyria.de/posts/homelab/k3s-prod/</loc>
-    <lastmod>2026-12-21T12:24:32+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
