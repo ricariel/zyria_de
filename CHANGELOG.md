@@ -3,6 +3,27 @@
 All notable changes to this repository.
 Generated automatically from [Conventional Commits](https://www.conventionalcommits.org) via [git-cliff](https://git-cliff.org).
 
+## [2026.52] - 2026-12-28 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.51...2026.52))
+
+### ⬆️ Dependencies
+
+- **deps**: Lock file maintenance
+- **deps**: Lock file maintenance
+
+### 🔧 CI/Build
+
+- **workflows**: Sync the workflow copies with the templates ([58f53de](https://git.zyria.de/pyrox/zyria_de/commit/58f53de7ad0ca541b9f9854033fcbc6fff333eef))
+
+### 🧹 Miscellaneous
+
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+- **hugo**: Update the modules
+
 ## [2026.51] - 2026-12-21 ([compare with the previous version](https://git.zyria.de/pyrox/zyria_de/compare/2026.50...2026.51))
 
 ### 🐛 Bug Fixes
