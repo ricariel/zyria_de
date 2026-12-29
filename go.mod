@@ -6,7 +6,7 @@ require (
 	git.zyria.de/pyrox/hugo-default-coder v1.0.3 // indirect
 	git.zyria.de/pyrox/hugo-legal v1.0.2 // indirect
 	git.zyria.de/pyrox/hugo-shortcodes v1.0.3 // indirect
-	git.zyria.de/pyrox/k3s-prod v0.0.0-20261228040047-a641178e7435 // indirect
+	git.zyria.de/pyrox/k3s-prod v0.0.0-20261229043121-4d7030e650a3 // indirect
 	github.com/hugomods/shortcodes v0.25.1 // indirect
 	github.com/nunocoracao/blowfish/v2 v2.106.0 // indirect
 )
