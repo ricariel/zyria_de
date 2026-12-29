@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-13T15:19:44+01:00">
-		<meta property="article:modified_time" content="2026-12-13T15:19:44+01:00">
+		<meta property="article:published_time" content="2026-12-28T21:20:33+01:00">
+		<meta property="article:modified_time" content="2026-12-28T21:20:33+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-13T15:19:44\u002b01:00",
-    "datePublished": "2026-12-13T15:19:44\u002b01:00",
+    "dateCreated": "2026-12-28T21:20:33\u002b01:00",
+    "datePublished": "2026-12-28T21:20:33\u002b01:00",
     
-    "dateModified": "2026-12-13T15:19:44\u002b01:00",
+    "dateModified": "2026-12-28T21:20:33\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/samba-ad/readme/",
-    "wordCount": "1593"
+    "wordCount": "1729"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-13T15:19:44&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1593 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-28T21:20:33&#43;01:00">28 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1729 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1237,6 +1237,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <li><a href="#samba-ad">Samba AD</a>
       <ul>
         <li><a href="#adressen">Adressen</a></li>
+        <li><a href="#firewall">Firewall</a></li>
         <li><a href="#neben-dem-dc">Neben dem DC</a></li>
         <li><a href="#sicherung-und-wiederherstellung">Sicherung und Wiederherstellung</a></li>
         <li><a href="#tls">TLS</a></li>
@@ -1265,6 +1266,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <li><a href="#samba-ad">Samba AD</a>
       <ul>
         <li><a href="#adressen">Adressen</a></li>
+        <li><a href="#firewall">Firewall</a></li>
         <li><a href="#neben-dem-dc">Neben dem DC</a></li>
         <li><a href="#sicherung-und-wiederherstellung">Sicherung und Wiederherstellung</a></li>
         <li><a href="#tls">TLS</a></li>
@@ -1422,30 +1424,25 @@ auf <code>CN=Infrastructure</code> der Partition. Danach beide DNS-Partitionen p
 			<tr>
 					<th>DC</th>
 					<th>Aufgabe</th>
-					<th>Bevorzugter Knoten</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
 					<td><code>dc1</code></td>
 					<td>gibt sysvol an dc2 ab, sichert; tritt mit leerem Volume dc2 bei</td>
-					<td>worker1</td>
 			</tr>
 			<tr>
 					<td><code>dc2</code></td>
 					<td>tritt dc1 bei, holt sysvol von dc1</td>
-					<td>worker2</td>
 			</tr>
 	</tbody>
 </table>
 <p>Die beiden DCs schließen sich gegenseitig von einem Knoten aus (harte
-Anti-Affinität). Der bevorzugte Knoten ist nur eine Präferenz
-(<code>dcs[].preferredNode</code>): Startet ein DC neu, während der andere auf seinem
-Wunschknoten läuft, tauschen beide die Plätze und bleiben dort, bis einer
-wieder neu startet. Das ist ohne Folgen, weil Adresse und MAC mitwandern.
-Fällt ein Knoten aus, bedient der andere DC weiter, und der betroffene
-startet nach rund fünf Minuten auf einem anderen Knoten neu, mit derselben
-Adresse und MAC.</p>
+Anti-Affinität). Einen bevorzugten Knoten haben sie nicht
+(<code>dcs[].preferredNode</code> bleibt leer), sie können auf jedem Knoten laufen, auch
+auf einem mit etcd. Fällt ein Knoten aus, bedient der andere DC weiter, und
+der betroffene startet nach rund fünf Minuten auf einem anderen Knoten neu,
+mit derselben Adresse und MAC.</p>
 
 <h3 class="relative group">Adressen
     <div id="adressen" class="anchor"></div>
@@ -1479,9 +1476,35 @@ deshalb Rückrouten über <code>net1</code> für die privaten Netze und das Tail
 Kommt ein weiteres Netz dazu, gehört es dorthin.</li>
 </ol>
 <p>NetworkPolicies und die nftables der Knoten greifen auf <code>net1</code> nicht. Jeder
-DC steht im Servernetz wie ein eigener Rechner; die Proxmox-Firewall der
+DC steht im Servernetz wie ein eigener Rechner und filtert selbst (nächster
+Abschnitt); die Proxmox-Firewall der
 k3s-VMs lässt die AD-Ports aus den internen Netzen über <code>guests_internal</code>
 zu.</p>
+
+<h3 class="relative group">Firewall
+    <div id="firewall" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#firewall" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Ein Init-Container lädt vor dem Start von Samba nftables-Regeln für <code>net1</code> in
+den Pod (<code>firewall</code> in <code>values.yaml</code>, Ports und Verhalten in der README des
+Charts). Laden sie nicht, startet der DC nicht. Mit <code>enforce: false</code> wird nichts
+gesperrt, der DC merkt sich nur sieben Tage lang Quelle, Protokoll und Port
+aller Zugriffe ohne passende Regel. Ein Neustart des Pods leert diese Liste.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">k<span class="o">()</span> <span class="o">{</span> kubectl --kubeconfig ~/.kube/prod.zyria.de -n samba-ad <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span><span class="p">;</span> <span class="o">}</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">k debug <span class="s2">&#34;</span><span class="k">$(</span>k get pod -l app.kubernetes.io/instance<span class="o">=</span>dc1 -o name<span class="k">)</span><span class="s2">&#34;</span> -it <span class="se">\
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl">  --profile<span class="o">=</span>netadmin --image<span class="o">=</span>git.zyria.de/pyrox/samba-ad-dc:1.6.0 -- <span class="se">\
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl">  nft list table inet samba_firewall</span></span></code></pre></div></div>
+<p>Geschlossen wird erst, wenn diese Liste auf beiden DCs erklärt ist: zuerst dc2
+mit <code>firewallEnforce: true</code> an seinem Eintrag in <code>dcs</code>, danach beide mit
+<code>enforce: true</code>. Ein Netz, das in <code>firewall.clients</code> fehlt, verliert dann
+Anmeldung, DNS und Kerberos an diesem DC. Im Notfall öffnet
+<code>nft delete table inet samba_firewall</code> an derselben Stelle den DC sofort, bis
+sein Pod neu startet.</p>
 
 <h3 class="relative group">Neben dem DC
     <div id="neben-dem-dc" class="anchor"></div>
@@ -1989,14 +2012,14 @@ und gibt sie an das LAN, das Cluster und das UCG (<code>apps/ucg-dns</code>) wei
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/unbound/readme/">
+              href="/posts/homelab/k3s-prod/apps/fluent-bit/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Unbound
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;Fluent Bit
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-13T12:38:02&#43;01:00">13 Dezember 2026</time>
+                <time datetime="2026-12-21T20:22:53&#43;01:00">21 Dezember 2026</time>
               </span>
             
           
@@ -2005,14 +2028,14 @@ und gibt sie an das LAN, das Cluster und das UCG (<code>apps/ucg-dns</code>) wei
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/music-assistant/readme/">
+              href="/posts/homelab/k3s-prod/apps/pxe/readme/">
               <span class="leading-6">
-                Music Assistant&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                PXE-Boot-Menü&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-15T00:16:48&#43;01:00">15 Dezember 2026</time>
+                <time datetime="2026-12-29T05:11:40&#43;01:00">29 Dezember 2026</time>
               </span>
             
           

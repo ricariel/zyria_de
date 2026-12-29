@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-07T20:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-21T11:52:41+01:00">
+		<meta property="article:modified_time" content="2026-12-28T20:49:29+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Openbao">
 		<meta property="article:tag" content="Secrets">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-07T20:00:00\u002b01:00",
     "datePublished": "2026-12-07T20:00:00\u002b01:00",
     
-    "dateModified": "2026-12-21T11:52:41\u002b01:00",
+    "dateModified": "2026-12-28T20:49:29\u002b01:00",
     
     "keywords": ["kubernetes","openbao","secrets"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/",
-    "wordCount": "2970"
+    "wordCount": "3424"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-21T11:52:41&#43;01:00">Aktualisiert: 21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2970 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-28T20:49:29&#43;01:00">Aktualisiert: 28 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3424 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1150,6 +1150,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#snapshots">Snapshots</a></li>
         <li><a href="#export">Export</a></li>
         <li><a href="#überwachung">Überwachung</a></li>
+        <li><a href="#ein-mitglied-ersetzen">Ein Mitglied ersetzen</a></li>
         <li><a href="#notfall-raft-verloren-oder-ohne-quorum">Notfall: Raft verloren oder ohne Quorum</a></li>
         <li><a href="#notfall-cluster-neu-aufgebaut">Notfall: Cluster neu aufgebaut</a></li>
         <li><a href="#notfall-kein-login-mehr">Notfall: kein Login mehr</a></li>
@@ -1182,6 +1183,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
         <li><a href="#snapshots">Snapshots</a></li>
         <li><a href="#export">Export</a></li>
         <li><a href="#überwachung">Überwachung</a></li>
+        <li><a href="#ein-mitglied-ersetzen">Ein Mitglied ersetzen</a></li>
         <li><a href="#notfall-raft-verloren-oder-ohne-quorum">Notfall: Raft verloren oder ohne Quorum</a></li>
         <li><a href="#notfall-cluster-neu-aufgebaut">Notfall: Cluster neu aufgebaut</a></li>
         <li><a href="#notfall-kein-login-mehr">Notfall: kein Login mehr</a></li>
@@ -1559,6 +1561,48 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">kubernetes_container_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;openbao&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">str_match</span><span class="p">(</span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#34;type&#34;:&#34;response&#34;&#39;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="k">HAVING</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span></span></span></code></pre></div></div>
+
+<h3 class="relative group">Ein Mitglied ersetzen
+    <div id="ein-mitglied-ersetzen" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#ein-mitglied-ersetzen" aria-label="Anker">#</a>
+    </span>
+    
+</h3>
+<p>Gilt, wenn ein Mitglied sein Volume verliert, etwa beim Neuaufsetzen eines Nodes, und die beiden anderen laufen. Das leere Mitglied tritt mit derselben node_id von selbst wieder bei, entsperrt sich selbst und holt den Stand vom Leader. Das gilt auch für <code>openbao-0</code> und für einen bisherigen Leader.</p>
+<ol>
+<li>
+<p>Snapshot ziehen (Abschnitt Snapshots) und prüfen, dass alle drei Mitglieder gesund sind: Die Metrik <code>vault_autopilot_failure_tolerance</code> des Leaders steht auf 1, und <code>bao status</code> zeigt in jedem Pod denselben Raft-Index.</p>
+</li>
+<li>
+<p>Ist das betroffene Mitglied Leader, vorher <code>bao operator step-down</code>. Ohne das fehlt für 12 bis 17 Sekunden ein Leader.</p>
+</li>
+<li>
+<p>PVC und Pod löschen, danach das alte PV und sein Longhorn-Volume, die wegen <code>reclaimPolicy: Retain</code> stehen bleiben. Beim Entfernen eines Nodes erledigt das <code>k3s_node_remove.yml</code> aus <code>ansible-main</code>. Von Hand, hier für <code>openbao-0</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao get pvc data-openbao-0 -o <span class="nv">jsonpath</span><span class="o">=</span><span class="s1">&#39;{.spec.volumeName}{&#34;\n&#34;}&#39;</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">kubectl -n openbao delete pvc data-openbao-0 --wait<span class="o">=</span><span class="nb">false</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">kubectl -n openbao delete pod openbao-0 --force --grace-period<span class="o">=</span><span class="m">0</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">kubectl delete pv &lt;Name aus dem ersten Befehl&gt;
+</span></span><span class="line"><span class="ln">5</span><span class="cl">kubectl -n longhorn-system delete volumes.longhorn.io &lt;Name aus dem ersten Befehl&gt;</span></span></code></pre></div></div>
+</li>
+<li>
+<p>Nach 30 bis 60 Sekunden ist der Pod bereit. Wie in Schritt 1 prüfen; <code>bao operator raft list-peers</code> reicht nicht, weil es auch ein fehlendes Mitglied weiter als Voter zeigt.</p>
+</li>
+</ol>
+<p>Solange ein Mitglied fehlt, keinen anderen Pod löschen, und <code>bao operator raft remove-peer</code> nicht auf ein Mitglied anwenden, das läuft. Der Pod bliebe <code>Ready</code> und entsperrt, wäre aber auch nach einem Neustart kein Mitglied mehr und lieferte über den Service <code>openbao</code> alte Werte; keiner der Alarme unter Überwachung bemerkt das. Abhilfe ist Schritt 3 für dieses Mitglied. Für den Wiederbeitritt ist <code>remove-peer</code> nicht nötig. Soll es doch sein, etwa weil ein Mitglied nicht beitritt, dann nur, solange dessen Pod nicht läuft; der neue Pod tritt danach als Non-Voter bei und wird nach wenigen Sekunden Voter.</p>
+<p>Fehlt <code>openbao-0</code> und startet dann <code>openbao-1</code> oder <code>openbao-2</code> neu, blockieren sie sich gegenseitig: Das StatefulSet legt wegen <code>OrderedReady</code> den zweiten Pod erst an, wenn <code>openbao-0</code> bereit ist, und der kann ohne Quorum nicht beitreten. Hat der zweite Pod sein Volume noch, legt man ihn von Hand aus der Vorlage eines vorhandenen Pods an, und das StatefulSet übernimmt ihn. Hier für <code>openbao-1</code>:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl -n openbao get pod openbao-0 -o json <span class="p">|</span> jq <span class="s1">&#39;
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="s1">  .metadata = {name: &#34;openbao-1&#34;, namespace: &#34;openbao&#34;, labels: (.metadata.labels
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="s1">    | with_entries(select(.key | test(&#34;^openbao-|^vault-&#34;) | not))
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="s1">    | .&#34;statefulset.kubernetes.io/pod-name&#34; = &#34;openbao-1&#34;
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="s1">    | .&#34;apps.kubernetes.io/pod-index&#34; = &#34;1&#34;)}
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="s1">  | del(.status, .spec.nodeName) | .spec.hostname = &#34;openbao-1&#34;
+</span></span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="s1">  | (.spec.volumes[] | select(.name == &#34;data&#34;).persistentVolumeClaim.claimName) = &#34;data-openbao-1&#34;
+</span></span></span><span class="line"><span class="ln">8</span><span class="cl"><span class="s1">&#39;</span> <span class="p">|</span> kubectl create -f -</span></span></code></pre></div></div>
+<p>Danach bildet sich das Quorum, und <code>openbao-0</code> tritt bei. Ist auch das zweite Volume verloren, gilt der folgende Notfall.</p>
+<p>Geprüft am 28.12.2026 mit OpenBao 2.7.4 und Chart 0.30.9 in einem Wegwerf-Namespace mit drei Mitgliedern; Messwerte in <a href="https://git.zyria.de/pyrox/ansible-main/issues/484"  target="_blank" rel="noreferrer">pyrox/ansible-main#484</a>.</p>
 
 <h3 class="relative group">Notfall: Raft verloren oder ohne Quorum
     <div id="notfall-raft-verloren-oder-ohne-quorum" class="anchor"></div>
