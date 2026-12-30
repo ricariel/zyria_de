@@ -9,7 +9,7 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Tue, 29 Dec 2026 05:11:40 +0100</lastBuildDate><atom:link href="https://zyria.de/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:24 +0100</lastBuildDate><atom:link href="https://zyria.de/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Erste Hilfe</title>
@@ -52,12 +52,52 @@
     </item>
     
     <item>
-      <title>Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes</title>
+      <title>Ansible Semaphore</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</link>
+      <pubDate>Tue, 29 Dec 2026 23:18:01 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</guid>
+      <description>Dieses Dokument beschreibt die Bereitstellung von Ansible Semaphore, einer webbasierten Benutzeroberfläche zur Verwaltung und Ausführung von Ansible Playbooks.</description>
+      
+    </item>
+    
+    <item>
+      <title></title>
       <link>https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/</link>
-      <pubDate>Sun, 27 Oct 2024 10:00:00 +0100</pubDate>
+      <pubDate>Tue, 29 Dec 2026 22:43:25 +0100</pubDate>
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/</guid>
-      <description>Ein technischer Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines Kubernetes-Clusters (k3s/Longhorn/ArgoCD) zur Vermeidung von Datenkorruption.</description>
+      <description>&lt;h1 class=&#34;relative group&#34;&gt;Herunterfahren einzelner Nodes&#xA;    &lt;div id=&#34;herunterfahren-einzelner-nodes&#34; class=&#34;anchor&#34;&gt;&lt;/div&gt;&#xA;    &#xA;    &lt;span&#xA;        class=&#34;absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none&#34;&gt;&#xA;        &lt;a class=&#34;text-primary-300 dark:text-neutral-700 !no-underline&#34; href=&#34;#herunterfahren-einzelner-nodes&#34; aria-label=&#34;Anker&#34;&gt;#&lt;/a&gt;&#xA;    &lt;/span&gt;&#xA;    &#xA;&lt;/h1&gt;&#xA;&lt;p&gt;Den ganzen Standort fahren &lt;code&gt;playbooks/site_shutdown.yml&lt;/code&gt; und&#xA;&lt;code&gt;playbooks/site_startup.yml&lt;/code&gt; aus &lt;code&gt;ansible-main&lt;/code&gt; geordnet herunter und wieder an,&#xA;siehe &lt;a href=&#34;https://zyria.de/posts/homelab/k3s-prod/ansible/readme/&#34; &gt;&lt;code&gt;README.md&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Oft fährt eine einzelne Node von außen herunter, etwa wenn ein&#xA;Proxmox-Host nach unattended-upgrades neu startet und dabei seine Gäste&#xA;stoppt. Bis zum 17.09.2026 beendete k3s dabei die Pods nicht: Longhorn und die&#xA;Workloads liefen weiter, bis systemd sie hart abschoss, und die&#xA;eazybusiness-Datenbank verlor den Storage unter laufenden Schreibvorgängen.&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenObserve</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</link>
+      <pubDate>Tue, 29 Dec 2026 14:46:13 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</guid>
+      <description>OpenObserve speichert die Container-Logs, die Fluent Bit einliefert, 90 Tage lang auf einem Longhorn-Volume, macht sie durchsuchbar und liefert die Traefik-Access-Logs für ein Replay in CrowdSec. Anmeldung per Single Sign-on über Dex und Authentik.</description>
+      
+    </item>
+    
+    <item>
+      <title>tang</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/tang/readme/</link>
+      <pubDate>Tue, 29 Dec 2026 13:57:40 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/tang/readme/</guid>
+      <description>Zwei Repliken mit einem gemeinsamen Schlüsselpaar aus OpenBao hinter einer eigenen MetalLB-Adresse im Servernetz, nicht über Traefik.</description>
+      
+    </item>
+    
+    <item>
+      <title>VPN Standort A - Tailscale Subnet Router</title>
+      <link>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</link>
+      <pubDate>Tue, 29 Dec 2026 13:57:40 +0100</pubDate>
+      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
+      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</guid>
+      <description>Ein Pod baut einen WireGuard-Tunnel zu einem entfernten Standort auf und annonciert die dahinterliegenden Netze via Headscale ins Tailnet.</description>
       
     </item>
     
@@ -88,26 +128,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/fluent-bit/readme/</guid>
       <description>Fluent Bit läuft als DaemonSet auf jedem Knoten, liest Container-Logs und das Journal, reichert sie mit Kubernetes-Metadaten an und schickt sie an OpenObserve; eine einzelne Instanz liefert die Kubernetes-Ereignisse.</description>
-      
-    </item>
-    
-    <item>
-      <title>OpenObserve</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</link>
-      <pubDate>Mon, 21 Dec 2026 20:22:53 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/openobserve/readme/</guid>
-      <description>OpenObserve speichert die Container-Logs, die Fluent Bit einliefert, 90 Tage lang auf einem Longhorn-Volume, macht sie durchsuchbar und liefert die Traefik-Access-Logs für ein Replay in CrowdSec. Anmeldung per Single Sign-on über Dex und Authentik.</description>
-      
-    </item>
-    
-    <item>
-      <title>Ansible Semaphore</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</link>
-      <pubDate>Mon, 21 Dec 2026 19:56:40 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</guid>
-      <description>Dieses Dokument beschreibt die Bereitstellung von Ansible Semaphore, einer webbasierten Benutzeroberfläche zur Verwaltung und Ausführung von Ansible Playbooks.</description>
       
     </item>
     
@@ -178,26 +198,6 @@
       <author>fabrice@zyria.de (Fabrice Kirchner)</author>
       <guid>https://zyria.de/posts/homelab/k3s-prod/apps/home-assistant/readme/</guid>
       <description>Home Assistant ist das Gehirn des Smart Homes. Im selben Namespace laufen Mosquitto (MQTT-Broker), python-matter-server und ein OpenThread Border Router (OTBR) als eigenständige Deployments.</description>
-      
-    </item>
-    
-    <item>
-      <title>tang</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/tang/readme/</link>
-      <pubDate>Mon, 21 Dec 2026 12:24:32 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/tang/readme/</guid>
-      <description>Zwei Repliken mit einem gemeinsamen Schlüsselpaar aus OpenBao hinter einer eigenen MetalLB-Adresse im Servernetz, nicht über Traefik.</description>
-      
-    </item>
-    
-    <item>
-      <title>VPN Standort A - Tailscale Subnet Router</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</link>
-      <pubDate>Mon, 21 Dec 2026 12:15:32 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/apps/vpn-site-a/readme/</guid>
-      <description>Ein Pod baut einen WireGuard-Tunnel zu einem entfernten Standort auf und annonciert die dahinterliegenden Netze via Headscale ins Tailnet.</description>
       
     </item>
     

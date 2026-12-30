@@ -9,17 +9,7 @@
     <managingEditor>fabrice@zyria.de (Fabrice Kirchner)</managingEditor>
     <webMaster>fabrice@zyria.de (Fabrice Kirchner)</webMaster>
     
-    <lastBuildDate>Tue, 22 Dec 2026 01:25:42 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/longhorn/index.xml" rel="self" type="application/rss+xml" />
-    
-    <item>
-      <title>Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes</title>
-      <link>https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/</link>
-      <pubDate>Sun, 27 Oct 2024 10:00:00 +0100</pubDate>
-      <author>fabrice@zyria.de (Fabrice Kirchner)</author>
-      <guid>https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/</guid>
-      <description>Ein technischer Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines Kubernetes-Clusters (k3s/Longhorn/ArgoCD) zur Vermeidung von Datenkorruption.</description>
-      
-    </item>
+    <lastBuildDate>Tue, 29 Dec 2026 07:11:08 +0100</lastBuildDate><atom:link href="https://zyria.de/tags/longhorn/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Longhorn</title>

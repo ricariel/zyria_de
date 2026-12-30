@@ -104,8 +104,8 @@
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-12-21T12:24:32+01:00">
-		<meta property="article:modified_time" content="2026-12-21T12:24:32+01:00">
+		<meta property="article:published_time" content="2026-12-29T13:57:40+01:00">
+		<meta property="article:modified_time" content="2026-12-29T13:57:40+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
 		<meta property="article:tag" content="Gitops">
@@ -311,15 +311,15 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
     "copyrightYear": "2026",
-    "dateCreated": "2026-12-21T12:24:32\u002b01:00",
-    "datePublished": "2026-12-21T12:24:32\u002b01:00",
+    "dateCreated": "2026-12-29T13:57:40\u002b01:00",
+    "datePublished": "2026-12-29T13:57:40\u002b01:00",
     
-    "dateModified": "2026-12-21T12:24:32\u002b01:00",
+    "dateModified": "2026-12-29T13:57:40\u002b01:00",
     
     "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/tang/readme/",
-    "wordCount": "704"
+    "wordCount": "746"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-21T12:24:32&#43;01:00">21 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>704 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-29T13:57:40&#43;01:00">29 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>746 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1451,7 +1451,7 @@ des Images und <code>tang-show-keys 8080</code> funktionieren.</li>
 			</tr>
 			<tr>
 					<td>NetworkPolicy</td>
-					<td>Port 8080 nur aus dem Servernetz (IPv4 und IPv6, <code>networkpolicy.yaml</code>) und dem Namespace <code>uptime-kuma</code></td>
+					<td>Port 8080 nur aus dem Servernetz (IPv4 und IPv6, <code>networkpolicy.yaml</code>) und den Namespaces <code>uptime-kuma</code> und <code>vpn-site-a</code></td>
 			</tr>
 			<tr>
 					<td>Speicher</td>
@@ -1487,11 +1487,16 @@ umgehbar, Notiz <code>traefik</code>).</p>
 zeigen auf andere Ziele.</li>
 <li>Kette <code>UBIOS_WAN_CUSTOM1_USER</code> (WAN zum Servernetz), IPv4 und IPv6: Accept nur
 für einzelne Adressen und Ports (WireGuard, Traefik, Mailstack, die geteilte
-Dienstadresse, abe für die cdp-Hosts), danach <code>RELATED,ESTABLISHED</code>, am Ende <code>DROP</code>. Keine der beiden
-tang-Adressen steht in einer Regel oder einem ipset einer Accept-Regel.</li>
+Dienstadresse, ein tang-Host für die cdp-Hosts, seit 28.12.2026 ned), danach
+<code>RELATED,ESTABLISHED</code>, am Ende <code>DROP</code>. Keine der beiden tang-Adressen steht
+in einer Regel oder einem ipset einer Accept-Regel.</li>
 <li>Die Fritzbox reicht als Exposed Host alles an das UCG (Notiz <code>zyria-wan-und-fritzbox</code>);
 jeder Weg aus dem Internet ins Servernetz läuft damit durch diese Kette.</li>
 </ul>
+<p>Der Container <code>tang-relay</code> in <code>apps/vpn-site-a</code> reicht den Dienst an das Netz
+hinter diesem Tunnel weiter, für den Kaltstart der dortigen Knoten. Wer dort im
+Netz ist, erreicht damit denselben Schlüssel, an den auch die Proxmox-Hosts
+gebunden sind.</p>
 <p>Neue Weiterleitungen oder IPv6-Regeln am UCG dürfen die tang-Adressen nie
 einschließen, auch nicht über eine Regel auf das ganze Servernetz.</p>
 
@@ -1530,7 +1535,7 @@ anderen tang-Server tragen dann weiter; neu binden per Rolle.</p>
 </h3>
 <p>Der Server läuft nur, wenn der Cluster läuft. Er hilft also beim Neustart eines
 einzelnen Proxmox-Hosts, nie beim Kaltstart aller Hosts, denn die k3s-VMs laufen
-auf genau diesen Hosts. Darum bleiben die tang-Server auf moe, ned, abe, marge,
+auf genau diesen Hosts. Darum bleiben die tang-Server auf moe, ned, marge,
 homer und cl07 (Hetzner) bestehen; mindestens einer davon muss außerhalb des
 Clusters bleiben.</p>
 <p>Hosts des Clusters selbst binden sich nicht an ihn: worker1 als Bare-Metal-Node
@@ -1778,7 +1783,7 @@ MetalLB für die Adresse.</p>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-21T12:15:32&#43;01:00">21 Dezember 2026</time>
+                <time datetime="2026-12-29T13:57:40&#43;01:00">29 Dezember 2026</time>
               </span>
             
           
@@ -1787,14 +1792,14 @@ MetalLB für die Adresse.</p>
           
             <a
               class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/home-assistant/readme/">
+              href="/posts/homelab/k3s-prod/apps/openobserve/readme/">
               <span class="leading-6">
-                Home Assistant&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+                OpenObserve&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
               </span>
             </a>
             
               <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-21T12:50:20&#43;01:00">21 Dezember 2026</time>
+                <time datetime="2026-12-29T14:46:13&#43;01:00">29 Dezember 2026</time>
               </span>
             
           

@@ -15,8 +15,8 @@
 
   
   
-    <title>Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes &middot; Zyria</title>
-    <meta name="title" content="Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes &middot; Zyria">
+    <title> &middot; Zyria</title>
+    <meta name="title" content=" &middot; Zyria">
   
 
   
@@ -31,10 +31,10 @@
     
   
   
-    <meta name="description" content="Ein technischer Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines Kubernetes-Clusters (k3s/Longhorn/ArgoCD) zur Vermeidung von Datenkorruption.">
+    <meta name="description" content="Öffentliches Notizbuch von Fabrice Kirchner: Homelab, Kubernetes, Ansible und Self-Hosting">
   
   
-    <meta name="keywords" content="k3s,longhorn,argocd,ansible,recovery,">
+    <meta name="keywords" content="kubernetes,k3s,gitops,argocd,helm,kustomize,homelab,produktion,">
   
   
   
@@ -99,23 +99,26 @@
   
   <meta property="og:url" content="https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/">
 	<meta property="og:site_name" content="Zyria">
-	<meta property="og:title" content="Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes">
-	<meta property="og:description" content="Ein technischer Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines Kubernetes-Clusters (k3s/Longhorn/ArgoCD) zur Vermeidung von Datenkorruption.">
+	<meta property="og:title" content="Zyria">
+	<meta property="og:description" content="Herunterfahren einzelner Nodes # Den ganzen Standort fahren playbooks/site_shutdown.yml und playbooks/site_startup.yml aus ansible-main geordnet herunter und wieder an, siehe README.md.
+Oft fährt eine einzelne Node von außen herunter, etwa wenn ein Proxmox-Host nach unattended-upgrades neu startet und dabei seine Gäste stoppt. Bis zum 17.09.2026 beendete k3s dabei die Pods nicht: Longhorn und die Workloads liefen weiter, bis systemd sie hart abschoss, und die eazybusiness-Datenbank verlor den Storage unter laufenden Schreibvorgängen.">
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2024-10-27T10:00:00+01:00">
-		<meta property="article:modified_time" content="2026-11-02T10:51:18+01:00">
+		<meta property="article:published_time" content="2026-12-29T22:43:25+01:00">
+		<meta property="article:modified_time" content="2026-12-29T22:43:25+01:00">
+		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="K3s">
-		<meta property="article:tag" content="Longhorn">
+		<meta property="article:tag" content="Gitops">
 		<meta property="article:tag" content="Argocd">
-		<meta property="article:tag" content="Ansible">
-		<meta property="article:tag" content="Recovery">
+		<meta property="article:tag" content="Helm">
+		<meta property="article:tag" content="Kustomize">
 
   
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes">
-	<meta name="twitter:description" content="Ein technischer Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines Kubernetes-Clusters (k3s/Longhorn/ArgoCD) zur Vermeidung von Datenkorruption.">
+	<meta name="twitter:title" content="Zyria">
+	<meta name="twitter:description" content="Herunterfahren einzelner Nodes # Den ganzen Standort fahren playbooks/site_shutdown.yml und playbooks/site_startup.yml aus ansible-main geordnet herunter und wieder an, siehe README.md.
+Oft fährt eine einzelne Node von außen herunter, etwa wenn ein Proxmox-Host nach unattended-upgrades neu startet und dabei seine Gäste stoppt. Bis zum 17.09.2026 beendete k3s dabei die Pods nicht: Longhorn und die Workloads liefen weiter, bis systemd sie hart abschoss, und die eazybusiness-Datenbank verlor den Storage unter laufenden Schreibvorgängen.">
 
   
   
@@ -298,8 +301,8 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "@context": "https://schema.org",
     "@type": "Article",
     "articleSection": "Beiträge",
-    "name": "Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes",
-    "headline": "Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes",
+    "name": "",
+    "headline": "",
     
     "inLanguage": "de-de",
     "url" : "https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/",
@@ -309,16 +312,16 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
       "image": "https://zyria.de/images/chibi-head.jpg",
       "sameAs": ["https://git.casa-due-pur.de/fabrice.kirchner", "https://git.zyria.de/pyrox", "https://github.com/ricariel", "https://www.linkedin.com/in/fabrice-kirchner-bb5408163/", "https://www.xing.com/profile/Fabrice_Kirchner", "https://kirchner.social/@fabrice", "https://codeberg.org/ricariel"]
     },
-    "copyrightYear": "2024",
-    "dateCreated": "2024-10-27T10:00:00\u002b01:00",
-    "datePublished": "2024-10-27T10:00:00\u002b01:00",
+    "copyrightYear": "2026",
+    "dateCreated": "2026-12-29T22:43:25\u002b01:00",
+    "datePublished": "2026-12-29T22:43:25\u002b01:00",
     
-    "dateModified": "2026-11-02T10:51:18\u002b01:00",
+    "dateModified": "2026-12-29T22:43:25\u002b01:00",
     
-    "keywords": ["k3s","longhorn","argocd","ansible","recovery"],
+    "keywords": ["kubernetes","k3s","gitops","argocd","helm","kustomize","homelab","produktion"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/ansible/shutdown-startup/",
-    "wordCount": "2270"
+    "wordCount": "426"
   }]
   </script>
 
@@ -900,7 +903,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   
   <li class="hidden">
     <a class="hover:underline decoration-neutral-300 dark:underline-neutral-600" href="/posts/homelab/k3s-prod/ansible/shutdown-startup/"
-      >Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes</a
+      >posts</a
     ><span class="px-1 text-primary-500">/</span>
   </li>
 
@@ -909,7 +912,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 
       
       <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes
+        
       </h1>
       <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
         
@@ -938,8 +941,6 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   
 
   
-    
-  
 
   
     
@@ -965,7 +966,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2024-10-27T10:00:00&#43;01:00">27 Oktober 2024</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-11-02T10:51:18&#43;01:00">Aktualisiert: 2 November 2026</time><span class="px-2 text-primary-500">&middot;</span><span>2270 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-29T22:43:25&#43;01:00">29 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>426 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1025,7 +1026,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             
               
-                <a class="relative mt-[0.5rem] me-2" href="/categories/infrastructure/">
+                <a class="relative mt-[0.5rem] me-2" href="/categories/k3s-prod/">
                   
                   <span class="flex cursor-pointer">
   
@@ -1038,7 +1039,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <span
       class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
   
-    Infrastructure
+    K3s-Prod
   </span>
 </span>
 
@@ -1046,16 +1047,18 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
               
             
           
+        
+      
+        
+      
+        
+          
             
               
-                <a class="relative mt-[0.5rem] me-2" href="/categories/kubernetes/">
-                  
+                <a class="relative mt-[0.5rem] me-2" href="/tags/kubernetes/">
                   <span class="flex cursor-pointer">
   
   
-  
-    
-    
   
   
     <span
@@ -1068,12 +1071,6 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
                 </a>
               
             
-          
-        
-      
-        
-      
-        
           
             
               
@@ -1096,7 +1093,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             
               
-                <a class="relative mt-[0.5rem] me-2" href="/tags/longhorn/">
+                <a class="relative mt-[0.5rem] me-2" href="/tags/gitops/">
                   <span class="flex cursor-pointer">
   
   
@@ -1105,7 +1102,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <span
       class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
   
-    Longhorn
+    Gitops
   </span>
 </span>
 
@@ -1134,7 +1131,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             
               
-                <a class="relative mt-[0.5rem] me-2" href="/tags/ansible/">
+                <a class="relative mt-[0.5rem] me-2" href="/tags/helm/">
                   <span class="flex cursor-pointer">
   
   
@@ -1143,7 +1140,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <span
       class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
   
-    Ansible
+    Helm
   </span>
 </span>
 
@@ -1153,7 +1150,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
           
             
               
-                <a class="relative mt-[0.5rem] me-2" href="/tags/recovery/">
+                <a class="relative mt-[0.5rem] me-2" href="/tags/kustomize/">
                   <span class="flex cursor-pointer">
   
   
@@ -1162,7 +1159,45 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     <span
       class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
   
-    Recovery
+    Kustomize
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/homelab/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Homelab
+  </span>
+</span>
+
+                </a>
+              
+            
+          
+            
+              
+                <a class="relative mt-[0.5rem] me-2" href="/tags/produktion/">
+                  <span class="flex cursor-pointer">
+  
+  
+  
+  
+    <span
+      class="rounded-md border border-primary-400 px-1 py-[1px] text-xs font-normal text-primary-700 dark:border-primary-600 dark:text-primary-400">
+  
+    Produktion
   </span>
 </span>
 
@@ -1201,51 +1236,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     class="min-w-[220px] py-2 border-dotted border-s-1 -ms-5 ps-5 dark:border-neutral-600">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#executive-summary"><strong>Executive Summary</strong></a></li>
-    <li><a href="#1-einleitung-die-notwendigkeit-deterministischer-shutdown-prozeduren"><strong>1. Einleitung: Die Notwendigkeit deterministischer Shutdown-Prozeduren</strong></a>
-      <ul>
-        <li><a href="#11-das-problem-der-persistenz-in-verteilten-systemen"><strong>1.1 Das Problem der Persistenz in verteilten Systemen</strong></a></li>
-        <li><a href="#12-der-gitops-konflikt"><strong>1.2 Der GitOps-Konflikt</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#2-architektur-analyse-und-abhängigkeitsgraph"><strong>2. Architektur-Analyse und Abhängigkeitsgraph</strong></a>
-      <ul>
-        <li><a href="#21-die-k3s-control-plane-und-agent-topologie"><strong>2.1 Die k3s Control Plane und Agent Topologie</strong></a></li>
-        <li><a href="#22-longhorn-distributed-storage-mechanik"><strong>2.2 Longhorn Distributed Storage Mechanik</strong></a></li>
-        <li><a href="#23-argocd-reconciliation-loops"><strong>2.3 ArgoCD Reconciliation Loops</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#3-strategische-planung-des-shutdown-protokolls"><strong>3. Strategische Planung des Shutdown-Protokolls</strong></a>
-      <ul>
-        <li><a href="#phase-1-globale-gitops-suspension"><strong>Phase 1: Globale GitOps-Suspension</strong></a></li>
-        <li><a href="#phase-2-applikations-dekommissionierung-workload-draining"><strong>Phase 2: Applikations-Dekommissionierung (Workload Draining)</strong></a></li>
-        <li><a href="#phase-3-verifikation-der-speicher-detachment-abtrennung"><strong>Phase 3: Verifikation der Speicher-Detachment (Abtrennung)</strong></a></li>
-        <li><a href="#phase-4-infrastruktur-shutdown"><strong>Phase 4: Infrastruktur-Shutdown</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#4-automatisierung-via-ansible"><strong>4. Automatisierung via Ansible</strong></a>
-      <ul>
-        <li><a href="#voraussetzungen"><strong>Voraussetzungen</strong></a></li>
-        <li><a href="#das-shutdown-playbook-shutdown_clusteryml"><strong>Das Shutdown-Playbook (shutdown_cluster.yml)</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#5-das-recovery-protokoll-wiederanfahren"><strong>5. Das Recovery-Protokoll (Wiederanfahren)</strong></a>
-      <ul>
-        <li><a href="#das-startup-playbook-startup_clusteryml"><strong>Das Startup-Playbook (startup_cluster.yml)</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#6-deep-dive-fehleranalyse-und-edge-cases"><strong>6. Deep Dive: Fehleranalyse und Edge Cases</strong></a>
-      <ul>
-        <li><a href="#blockierende-finalizers-auf-pvcs"><strong>Blockierende Finalizers auf PVCs</strong></a></li>
-        <li><a href="#die-argocd-fighting-back-race-condition"><strong>Die “ArgoCD Fighting Back” Race Condition</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#7-ungeplanter-shutdown-einzelner-nodes"><strong>7. Ungeplanter Shutdown einzelner Nodes</strong></a>
-      <ul>
-        <li><a href="#liegengebliebene-pods-nach-dem-neustart"><strong>Liegengebliebene Pods nach dem Neustart</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#8-fazit"><strong>8. Fazit</strong></a></li>
+    <li><a href="#liegengebliebene-pods-nach-dem-neustart">Liegengebliebene Pods nach dem Neustart</a></li>
   </ul>
 </nav>
   </div>
@@ -1259,51 +1250,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     class="py-2 border-dotted border-neutral-300 border-s-1 -ms-5 ps-5 dark:border-neutral-600">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#executive-summary"><strong>Executive Summary</strong></a></li>
-    <li><a href="#1-einleitung-die-notwendigkeit-deterministischer-shutdown-prozeduren"><strong>1. Einleitung: Die Notwendigkeit deterministischer Shutdown-Prozeduren</strong></a>
-      <ul>
-        <li><a href="#11-das-problem-der-persistenz-in-verteilten-systemen"><strong>1.1 Das Problem der Persistenz in verteilten Systemen</strong></a></li>
-        <li><a href="#12-der-gitops-konflikt"><strong>1.2 Der GitOps-Konflikt</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#2-architektur-analyse-und-abhängigkeitsgraph"><strong>2. Architektur-Analyse und Abhängigkeitsgraph</strong></a>
-      <ul>
-        <li><a href="#21-die-k3s-control-plane-und-agent-topologie"><strong>2.1 Die k3s Control Plane und Agent Topologie</strong></a></li>
-        <li><a href="#22-longhorn-distributed-storage-mechanik"><strong>2.2 Longhorn Distributed Storage Mechanik</strong></a></li>
-        <li><a href="#23-argocd-reconciliation-loops"><strong>2.3 ArgoCD Reconciliation Loops</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#3-strategische-planung-des-shutdown-protokolls"><strong>3. Strategische Planung des Shutdown-Protokolls</strong></a>
-      <ul>
-        <li><a href="#phase-1-globale-gitops-suspension"><strong>Phase 1: Globale GitOps-Suspension</strong></a></li>
-        <li><a href="#phase-2-applikations-dekommissionierung-workload-draining"><strong>Phase 2: Applikations-Dekommissionierung (Workload Draining)</strong></a></li>
-        <li><a href="#phase-3-verifikation-der-speicher-detachment-abtrennung"><strong>Phase 3: Verifikation der Speicher-Detachment (Abtrennung)</strong></a></li>
-        <li><a href="#phase-4-infrastruktur-shutdown"><strong>Phase 4: Infrastruktur-Shutdown</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#4-automatisierung-via-ansible"><strong>4. Automatisierung via Ansible</strong></a>
-      <ul>
-        <li><a href="#voraussetzungen"><strong>Voraussetzungen</strong></a></li>
-        <li><a href="#das-shutdown-playbook-shutdown_clusteryml"><strong>Das Shutdown-Playbook (shutdown_cluster.yml)</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#5-das-recovery-protokoll-wiederanfahren"><strong>5. Das Recovery-Protokoll (Wiederanfahren)</strong></a>
-      <ul>
-        <li><a href="#das-startup-playbook-startup_clusteryml"><strong>Das Startup-Playbook (startup_cluster.yml)</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#6-deep-dive-fehleranalyse-und-edge-cases"><strong>6. Deep Dive: Fehleranalyse und Edge Cases</strong></a>
-      <ul>
-        <li><a href="#blockierende-finalizers-auf-pvcs"><strong>Blockierende Finalizers auf PVCs</strong></a></li>
-        <li><a href="#die-argocd-fighting-back-race-condition"><strong>Die “ArgoCD Fighting Back” Race Condition</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#7-ungeplanter-shutdown-einzelner-nodes"><strong>7. Ungeplanter Shutdown einzelner Nodes</strong></a>
-      <ul>
-        <li><a href="#liegengebliebene-pods-nach-dem-neustart"><strong>Liegengebliebene Pods nach dem Neustart</strong></a></li>
-      </ul>
-    </li>
-    <li><a href="#8-fazit"><strong>8. Fazit</strong></a></li>
+    <li><a href="#liegengebliebene-pods-nach-dem-neustart">Liegengebliebene Pods nach dem Neustart</a></li>
   </ul>
 </nav>
   </div>
@@ -1421,550 +1368,19 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 
         <div class="article-content max-w-prose mb-20">
           
-<h2 class="relative group"><strong>Executive Summary</strong>
-    <div id="executive-summary" class="anchor"></div>
+<h1 class="relative group">Herunterfahren einzelner Nodes
+    <div id="herunterfahren-einzelner-nodes" class="anchor"></div>
     
     <span
         class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#executive-summary" aria-label="Anker">#</a>
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#herunterfahren-einzelner-nodes" aria-label="Anker">#</a>
     </span>
     
-</h2>
-<p>Der Betrieb von Kubernetes-Clustern, die stateful Workloads (zustandsbehaftete Anwendungen) beherbergen, erfordert rigorose Protokolle für das
-Lebenszyklusmanagement. Im Gegensatz zu stateless Umgebungen, in denen Nodes als ephemere Ressourcen behandelt werden können, verlangen Cluster, die auf
-verteiltem Blockspeicher basieren - im Speziellen Longhorn -, eine präzise Orchestrierung während der Shutdown-Prozeduren, um Datenkorruption und Inkonsistenzen
-auf Volume-Ebene zu verhindern. Zusätzlich führt die Integration von GitOps-Prinzipien durch ArgoCD eine weitere Komplexitätsebene ein: Die Reconciliation-Loops
-(Abgleichschleifen) müssen kontrolliert ausgesetzt werden, um eine automatisierte, ungewollte Wiederherstellung von Diensten während kritischer Wartungsfenster
-zu unterbinden.  Dieser Artikel liefert eine technische Analyse und einen prozeduralen Leitfaden für das geordnete Herunterfahren und Wiederanfahren eines
-Kubernetes-Clusters, der auf dem Stack k3s, Longhorn und ArgoCD basiert.</p>
-
-<h2 class="relative group"><strong>1. Einleitung: Die Notwendigkeit deterministischer Shutdown-Prozeduren</strong>
-    <div id="1-einleitung-die-notwendigkeit-deterministischer-shutdown-prozeduren" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#1-einleitung-die-notwendigkeit-deterministischer-shutdown-prozeduren" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>In der modernen Container-Orchestrierung wird oft angenommen, dass Systeme resilient gegen plötzliche Ausfälle sind. Während Kubernetes hervorragende
-Mechanismen zur Selbstheilung bietet, gilt dies primär für den Ausfall einzelner Komponenten in einem hochverfügbaren Verbund. Der komplette Shutdown eines
-Clusters - etwa für Stromwartungen, Rechenzentrumsumzüge oder Hardware-Upgrades - stellt jedoch ein fundamental anderes Szenario dar. Hierbei werden alle
-Redundanzebenen gleichzeitig entfernt.</p>
-
-<h3 class="relative group"><strong>1.1 Das Problem der Persistenz in verteilten Systemen</strong>
-    <div id="11-das-problem-der-persistenz-in-verteilten-systemen" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#11-das-problem-der-persistenz-in-verteilten-systemen" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Bei der Verwendung von Local-Storage oder verteilten Speichersystemen wie Longhorn liegt die Datenhoheit nicht bei einem externen SAN, sondern direkt auf den Compute-Nodes. Ein unkontrolliertes Ausschalten (&ldquo;Hard Power-off&rdquo;) eines Nodes, während ein Longhorn-Volume noch als Attached markiert ist, führt unweigerlich zu &ldquo;Stale Handles&rdquo; in der Metadaten-Datenbank (etcd). Das System glaubt beim Neustart, das Volume sei noch auf dem alten Node gemountet, und verhindert aus Sicherheitsgründen (RWO - ReadWriteOnce Schutz) das erneute Mounten. Dies führt zu langen Ausfallzeiten, die manuelle Eingriffe in die Custom Resource Definitions (CRDs) erfordern.</p>
-
-<h3 class="relative group"><strong>1.2 Der GitOps-Konflikt</strong>
-    <div id="12-der-gitops-konflikt" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#12-der-gitops-konflikt" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>ArgoCD fungiert als autonomer Agent, der den Cluster-Zustand permanent gegen ein Git-Repository prüft. In einem Wartungsszenario, bei dem ein Administrator
-Workloads herunterfährt (skaliert auf 0), interpretiert ArgoCD dies als &ldquo;Configuration Drift&rdquo; - eine Abweichung vom Soll-Zustand. Ist &ldquo;Self-Heal&rdquo; aktiviert,
-wird ArgoCD sofort versuchen, die Workloads wieder zu starten. Dies erzeugt eine Race Condition zwischen dem Shutdown-Skript und dem GitOps-Controller.</p>
-
-<h2 class="relative group"><strong>2. Architektur-Analyse und Abhängigkeitsgraph</strong>
-    <div id="2-architektur-analyse-und-abhängigkeitsgraph" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#2-architektur-analyse-und-abh%c3%a4ngigkeitsgraph" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Um ein robustes Protokoll zu entwickeln, muss zunächst das Zusammenspiel der drei Kernkomponenten verstanden werden: Der Orchestrator (k3s), die Storage-Engine (Longhorn) und der Continuous-Delivery-Controller (ArgoCD).</p>
-
-<h3 class="relative group"><strong>2.1 Die k3s Control Plane und Agent Topologie</strong>
-    <div id="21-die-k3s-control-plane-und-agent-topologie" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#21-die-k3s-control-plane-und-agent-topologie" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>k3s operiert als konsolidierte Kubernetes-Distribution. In einer typischen Deployment-Struktur ist die Service-Architektur in den k3s-server (Control Plane und API Server) und den k3s-agent (Worker Node) unterteilt.</p>
-<ul>
-<li><strong>Prozess-Lebenszyklus:</strong> Der Shutdown ist kritisch, da das Kubelet für die geordnete Beendigung von Pods verantwortlich ist. Sendet das Betriebssystem ein SIGKILL an den k3s-Prozess, bevor das Kubelet Zeit hatte, Container-Pre-Stop-Hooks auszuführen, werden Datenbank-Buffer nicht auf die Disk geflusht.</li>
-<li><strong>Systemd Integration:</strong> Ein systemctl stop k3s triggert zwar das Beenden der Kubernetes-Dienste, garantiert aber nicht, dass alle von containerd verwalteten Container sauber beendet wurden.</li>
-</ul>
-
-<h3 class="relative group"><strong>2.2 Longhorn Distributed Storage Mechanik</strong>
-    <div id="22-longhorn-distributed-storage-mechanik" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#22-longhorn-distributed-storage-mechanik" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Longhorn operiert als Microservices-basiertes verteiltes Blockspeichersystem.</p>
-<ul>
-<li><strong>Risiko des unsauberen Shutdowns:</strong> Wird ein Node ausgeschaltet, während ein Longhorn-Volume noch verbunden (attached) ist, hat die Engine keine Zeit, die Verbindung sauber zu schließen. In der etcd-Datenbank verbleibt das Volume im Status Attached oder Faulted.</li>
-<li><strong>RWO Restriktion:</strong> Die meisten Longhorn-Volumes sind ReadWriteOnce (RWO). Wenn der Cluster nicht sauber heruntergefahren wird, bleibt der Lock auf dem Volume bestehen.</li>
-</ul>
-
-<h3 class="relative group"><strong>2.3 ArgoCD Reconciliation Loops</strong>
-    <div id="23-argocd-reconciliation-loops" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#23-argocd-reconciliation-loops" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>ArgoCD erzwingt den im Git definierten Zustand.</p>
-<ul>
-<li><strong>Konfliktpotenzial:</strong> Wenn ein Administrator manuell Deployments herunterskaliert, um Longhorn-Volumes freizugeben, erkennt ArgoCD dies als &ldquo;Out of Sync&rdquo;.</li>
-<li><strong>Lösung:</strong> Der erste Schritt jedes Wartungsprotokolls muss die globale Suspension des Reconciliation-Loops sein.</li>
-</ul>
-
-<h2 class="relative group"><strong>3. Strategische Planung des Shutdown-Protokolls</strong>
-    <div id="3-strategische-planung-des-shutdown-protokolls" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#3-strategische-planung-des-shutdown-protokolls" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Das Shutdown-Prozedere wird durch eine strikte Abhängigkeitskette definiert.</p>
-
-<h3 class="relative group"><strong>Phase 1: Globale GitOps-Suspension</strong>
-    <div id="phase-1-globale-gitops-suspension" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#phase-1-globale-gitops-suspension" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Wir nutzen das Skalieren des argocd-application-controller StatefulSets auf Null. Dies &ldquo;friert&rdquo; den Cluster-Zustand effektiv ein und garantiert, dass keine Hintergrundprozesse versuchen, Ressourcen zu modifizieren.</p>
-
-<h3 class="relative group"><strong>Phase 2: Applikations-Dekommissionierung (Workload Draining)</strong>
-    <div id="phase-2-applikations-dekommissionierung-workload-draining" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#phase-2-applikations-dekommissionierung-workload-draining" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Ist ArgoCD pausiert, müssen zustandsbehaftete Workloads auf Null skaliert werden. Dies fungiert als Trigger für das Container Storage Interface (CSI), um ControllerUnpublishVolume-Aufrufe an Longhorn zu senden.</p>
-<ul>
-<li><strong>Identifikation:</strong> Wir stoppen alle Deployments und StatefulSets in User-Namespaces.</li>
-<li><strong>Verifikation:</strong> Ein Pod im Status Terminating kann immer noch einen Lock auf ein Longhorn-Volume halten.</li>
-</ul>
-
-<h3 class="relative group"><strong>Phase 3: Verifikation der Speicher-Detachment (Abtrennung)</strong>
-    <div id="phase-3-verifikation-der-speicher-detachment-abtrennung" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#phase-3-verifikation-der-speicher-detachment-abtrennung" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Dies ist der wichtigste Sicherheitscheck. Die Longhorn API muss abgefragt werden. Wenn irgendein Volume status.state: attached meldet, muss der Node-Shutdown abgebrochen werden.</p>
-<ul>
-<li><strong>Wichtig:</strong> Longhorn-Systemkomponenten (Manager, Driver) müssen weiterlaufen, bis alle User-Volumes abgetrennt sind.</li>
-</ul>
-
-<h3 class="relative group"><strong>Phase 4: Infrastruktur-Shutdown</strong>
-    <div id="phase-4-infrastruktur-shutdown" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#phase-4-infrastruktur-shutdown" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<ol>
-<li><strong>Stop Agents:</strong> Verhindert neues Scheduling.</li>
-<li><strong>Stop Server:</strong> Terminiert die Control Plane.</li>
-<li><strong>OS Shutdown:</strong> shutdown -h now.</li>
-</ol>
-
-<h2 class="relative group"><strong>4. Automatisierung via Ansible</strong>
-    <div id="4-automatisierung-via-ansible" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#4-automatisierung-via-ansible" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Die manuelle Ausführung ist fehleranfällig. Nachfolgend die Ansible-Implementierung.</p>
-
-<h3 class="relative group"><strong>Voraussetzungen</strong>
-    <div id="voraussetzungen" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#voraussetzungen" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<ul>
-<li>Ansible Core + kubernetes.core Collection.</li>
-<li>Python-Libraries: kubernetes, jsonpatch, PyYAML.</li>
-<li>Gültige kubeconfig.</li>
-</ul>
-
-<h3 class="relative group"><strong>Das Shutdown-Playbook (shutdown_cluster.yml)</strong>
-    <div id="das-shutdown-playbook-shutdown_clusteryml" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#das-shutdown-playbook-shutdown_clusteryml" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-
-
-  
-
-
-
-
-  
-
-
-
-
-
-
-  
-  
-  
-
-
-
-
-
-
-  <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ansible" data-lang="ansible"><span class="line"><span class="ln">  1</span><span class="cl"><span class="nn">---</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  2</span><span class="cl">- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Graceful Cluster Shutdown Protocol (Geordnetes Herunterfahren)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  3</span><span class="cl"><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l">localhost</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  4</span><span class="cl"><span class="w">  </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l">local</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  5</span><span class="cl"><span class="w">  </span><span class="nt">gather_facts</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  6</span><span class="cl"><span class="w">  </span><span class="nt">vars</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  7</span><span class="cl"><span class="w">    </span><span class="c"># Pfad zur Kubeconfig - Anpassen falls notwendig</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  8</span><span class="cl"><span class="w">    </span><span class="nt">kubeconfig_path</span><span class="p">:</span><span class="w"> </span><span class="l">/Users/fabrice/.kube/prod.zyria.de</span><span class="w">
-</span></span></span><span class="line"><span class="ln">  9</span><span class="cl"><span class="w">    </span><span class="nt">longhorn_ns</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;longhorn-system&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 10</span><span class="cl"><span class="w">    </span><span class="nt">argocd_ns</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;argocd&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 11</span><span class="cl"><span class="w">    </span><span class="nt">detachment_timeout</span><span class="p">:</span><span class="w"> </span><span class="m">300</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 12</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 13</span><span class="cl"><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 14</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 15</span><span class="cl"><span class="w">    </span><span class="c"># Phase 1: ArgoCD Reconciliation Suspendieren</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 16</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 17</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Prüfe Status des ArgoCD Application Controllers</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 18</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_info</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 19</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 20</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">StatefulSet</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 21</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">argocd_ns</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 22</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">argocd-application-controller</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 23</span><span class="cl"><span class="w">      </span><span class="nt">register</span><span class="p">:</span><span class="w"> </span><span class="l">argocd_controller_state</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 24</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 25</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Skaliere ArgoCD Application Controller auf 0 (Pause Reconciliation)</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 26</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_scale</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 27</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 28</span><span class="cl"><span class="w">        </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l">apps/v1</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 29</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">StatefulSet</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 30</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">argocd-application-controller</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 31</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">argocd_ns</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 32</span><span class="cl"><span class="w">        </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 33</span><span class="cl"><span class="w">        </span><span class="nt">wait</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 34</span><span class="cl"><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l">argocd_controller_state.resources | length &gt; 0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 35</span><span class="cl"><span class="w">      </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">argocd]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 36</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 37</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 38</span><span class="cl"><span class="w">    </span><span class="c"># Phase 2: Skalieren der Stateful Workloads</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 39</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 40</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Hole alle Deployments im Cluster</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 41</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_info</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 42</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 43</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Deployment</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 44</span><span class="cl"><span class="w">      </span><span class="nt">register</span><span class="p">:</span><span class="w"> </span><span class="l">all_deployments</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 45</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 46</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Hole alle StatefulSets im Cluster</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 47</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_info</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 48</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 49</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">StatefulSet</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 50</span><span class="cl"><span class="w">      </span><span class="nt">register</span><span class="p">:</span><span class="w"> </span><span class="l">all_statefulsets</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 51</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 52</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Skaliere alle User-Deployments auf 0 herunter</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 53</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_scale</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 54</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 55</span><span class="cl"><span class="w">        </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l">apps/v1</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 56</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Deployment</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 57</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.name</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 58</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.namespace</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 59</span><span class="cl"><span class="w">        </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 60</span><span class="cl"><span class="w">        </span><span class="nt">wait</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 61</span><span class="cl"><span class="w">      </span><span class="nt">loop</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">all_deployments.resources</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 62</span><span class="cl"><span class="w">      </span><span class="nt">loop_control</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 63</span><span class="cl"><span class="w">        </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.namespace</span> <span class="cp">}}</span><span class="s2">/</span><span class="cp">{{</span> <span class="nv">item.metadata.name</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 64</span><span class="cl"><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 65</span><span class="cl"><span class="w">        </span>- <span class="l">item.metadata.namespace not in [&#39;kube-system&#39;, &#39;longhorn-system&#39;, &#39;argocd&#39;, &#39;monitoring&#39;]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 66</span><span class="cl"><span class="w">        </span>- <span class="l">item.spec.replicas &gt; 0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 67</span><span class="cl"><span class="w">      </span><span class="nt">failed_when</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 68</span><span class="cl"><span class="w">      </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">workloads]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 69</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 70</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Skaliere alle User-StatefulSets auf 0 herunter</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 71</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_scale</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 72</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 73</span><span class="cl"><span class="w">        </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l">apps/v1</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 74</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">StatefulSet</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 75</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.name</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 76</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.namespace</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 77</span><span class="cl"><span class="w">        </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 78</span><span class="cl"><span class="w">        </span><span class="nt">wait</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 79</span><span class="cl"><span class="w">      </span><span class="nt">loop</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">all_statefulsets.resources</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 80</span><span class="cl"><span class="w">      </span><span class="nt">loop_control</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 81</span><span class="cl"><span class="w">        </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">item.metadata.namespace</span> <span class="cp">}}</span><span class="s2">/</span><span class="cp">{{</span> <span class="nv">item.metadata.name</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 82</span><span class="cl"><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 83</span><span class="cl"><span class="w">        </span>- <span class="l">item.metadata.namespace not in [&#39;kube-system&#39;, &#39;longhorn-system&#39;, &#39;argocd&#39;, &#39;monitoring&#39;]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 84</span><span class="cl"><span class="w">        </span>- <span class="l">item.spec.replicas &gt; 0</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 85</span><span class="cl"><span class="w">      </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">workloads]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 86</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln"> 87</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 88</span><span class="cl"><span class="w">    </span><span class="c"># Phase 3: Verifikation des Longhorn Volume Detachments</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 89</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 90</span><span class="cl"><span class="c">#    - name: Warte darauf, dass alle Longhorn Volumes den Status &#39;detached&#39; haben</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 91</span><span class="cl"><span class="c">#      kubernetes.core.k8s_info:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 92</span><span class="cl"><span class="c">#        kubeconfig: &#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="c">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 93</span><span class="cl"><span class="c">#        api_version: longhorn.io/v1beta2</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 94</span><span class="cl"><span class="c">#        kind: Volume</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 95</span><span class="cl"><span class="c">#        namespace: &#34;</span><span class="cp">{{</span> <span class="nv">longhorn_ns</span> <span class="cp">}}</span><span class="c">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 96</span><span class="cl"><span class="c">#      register: longhorn_volumes</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 97</span><span class="cl"><span class="c">#      until: &#34;longhorn_volumes.resources | json_query(&#39;[?status.state!=\\&#39;detached\\&#39;]&#39;) | length == 0&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 98</span><span class="cl"><span class="c">#      retries: &#34;</span><span class="cp">{{</span> <span class="o">(</span><span class="nv">detachment_timeout</span> <span class="o">/</span> <span class="m">10</span><span class="o">)</span> <span class="o">|</span> <span class="nf">int</span> <span class="cp">}}</span><span class="c">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 99</span><span class="cl"><span class="c">#      delay: 10</span><span class="w">
-</span></span></span><span class="line"><span class="ln">100</span><span class="cl"><span class="c">#      tags: [storage]</span><span class="w">
-</span></span></span><span class="line"><span class="ln">101</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">102</span><span class="cl"><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">103</span><span class="cl"><span class="c"># Phase 4: Stop k3s Services auf den physischen Nodes</span><span class="w">
-</span></span></span><span class="line"><span class="ln">104</span><span class="cl"><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">105</span><span class="cl">- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Stop k3s Services und Shutdown Nodes</span><span class="w">
-</span></span></span><span class="line"><span class="ln">106</span><span class="cl"><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l">all</span><span class="w">
-</span></span></span><span class="line"><span class="ln">107</span><span class="cl"><span class="w">  </span><span class="nt">become</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="ln">108</span><span class="cl"><span class="w">  </span><span class="nt">gather_facts</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span></span></span><span class="line"><span class="ln">109</span><span class="cl"><span class="w">  </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">infrastructure]</span><span class="w">
-</span></span></span><span class="line"><span class="ln">110</span><span class="cl"><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">111</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Stoppe k3s-agent (Worker Nodes)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">112</span><span class="cl"><span class="w">      </span><span class="nt">ansible.builtin.systemd</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">113</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">k3s-agent</span><span class="w">
-</span></span></span><span class="line"><span class="ln">114</span><span class="cl"><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l">stopped</span><span class="w">
-</span></span></span><span class="line"><span class="ln">115</span><span class="cl"><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&#39;k3s_agent&#39; in group_names&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">116</span><span class="cl"><span class="w">      </span><span class="nt">failed_when</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span></span></span><span class="line"><span class="ln">117</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">118</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Stoppe k3s (Server/Master Nodes)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">119</span><span class="cl"><span class="w">      </span><span class="nt">ansible.builtin.systemd</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">120</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">k3s</span><span class="w">
-</span></span></span><span class="line"><span class="ln">121</span><span class="cl"><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l">stopped</span><span class="w">
-</span></span></span><span class="line"><span class="ln">122</span><span class="cl"><span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&#39;k3s_server&#39; in group_names&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">123</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">124</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Shutdown Operating System</span><span class="w">
-</span></span></span><span class="line"><span class="ln">125</span><span class="cl"><span class="w">      </span><span class="nt">community.general.shutdown</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">126</span><span class="cl"><span class="w">        </span><span class="nt">delay</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
-</span></span></span><span class="line"><span class="ln">127</span><span class="cl"><span class="w">        </span><span class="nt">msg</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;Automatischer Shutdown durch Ansible Playbook&#34;</span><span class="w">
-</span></span></span></code></pre></div>
-
-
-
-<h2 class="relative group"><strong>5. Das Recovery-Protokoll (Wiederanfahren)</strong>
-    <div id="5-das-recovery-protokoll-wiederanfahren" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#5-das-recovery-protokoll-wiederanfahren" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Das Starten des Clusters erfordert die Umkehrung der Reihenfolge. Das Speichersystem muss gesund sein, bevor die Anwendungen hochskaliert werden.</p>
-
-<h3 class="relative group"><strong>Das Startup-Playbook (startup_cluster.yml)</strong>
-    <div id="das-startup-playbook-startup_clusteryml" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#das-startup-playbook-startup_clusteryml" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-
-
-  
-
-
-
-
-  
-
-
-
-
-
-
-  
-  
-  
-
-
-
-
-
-
-  <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ansible" data-lang="ansible"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nn">---</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c"># - name: Graceful Cluster Startup Protocol (Startvorgang)</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="c">#   hosts: all</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="c">#   become: true</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="c">#   tags: [infrastructure]</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="c">#   tasks:</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="c">#     # ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="c">#     # Phase 1: Nodes Booten und k3s Starten</span><span class="w">
-</span></span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="c">#     # ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="c">#     # Voraussetzung: Nodes sind via Wake-on-LAN oder physisch gestartet</span><span class="w">
-</span></span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="c">#</span><span class="w">
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="c">#     - name: Starte k3s (Server/Master)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="c">#       ansible.builtin.systemd:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">14</span><span class="cl"><span class="c">#         name: k3s</span><span class="w">
-</span></span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="c">#         state: started</span><span class="w">
-</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="c">#         enabled: true</span><span class="w">
-</span></span></span><span class="line"><span class="ln">17</span><span class="cl"><span class="c">#       when: &#34;&#39;k3s_server&#39; in group_names&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="c">#</span><span class="w">
-</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="c">#     - name: Starte k3s-agent (Worker)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">20</span><span class="cl"><span class="c">#       ansible.builtin.systemd:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">21</span><span class="cl"><span class="c">#         name: k3s-agent</span><span class="w">
-</span></span></span><span class="line"><span class="ln">22</span><span class="cl"><span class="c">#         state: started</span><span class="w">
-</span></span></span><span class="line"><span class="ln">23</span><span class="cl"><span class="c">#         enabled: true</span><span class="w">
-</span></span></span><span class="line"><span class="ln">24</span><span class="cl"><span class="c">#       when: &#34;&#39;k3s_agent&#39; in group_names&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">26</span><span class="cl">- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Orchestrate Workload Recovery</span><span class="w">
-</span></span></span><span class="line"><span class="ln">27</span><span class="cl"><span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l">localhost</span><span class="w">
-</span></span></span><span class="line"><span class="ln">28</span><span class="cl"><span class="w">  </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l">local</span><span class="w">
-</span></span></span><span class="line"><span class="ln">29</span><span class="cl"><span class="w">  </span><span class="nt">gather_facts</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span></span></span><span class="line"><span class="ln">30</span><span class="cl"><span class="w">  </span><span class="nt">vars</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">31</span><span class="cl"><span class="w">    </span><span class="nt">kubeconfig_path</span><span class="p">:</span><span class="w"> </span><span class="l">/Users/fabrice/.kube/prod.zyria.de</span><span class="w">
-</span></span></span><span class="line"><span class="ln">32</span><span class="cl"><span class="w">    </span><span class="nt">longhorn_ns</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;longhorn-system&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">33</span><span class="cl"><span class="w">    </span><span class="nt">argocd_ns</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;argocd&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">34</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">35</span><span class="cl"><span class="w">  </span><span class="nt">tasks</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">36</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="w">    </span><span class="c"># Phase 2: Verifikation der Storage-Gesundheit</span><span class="w">
-</span></span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">39</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Warte bis Longhorn Nodes &#39;Ready&#39; sind</span><span class="w">
-</span></span></span><span class="line"><span class="ln">40</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_info</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">41</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">42</span><span class="cl"><span class="w">        </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l">longhorn.io/v1beta2</span><span class="w">
-</span></span></span><span class="line"><span class="ln">43</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Node</span><span class="w">
-</span></span></span><span class="line"><span class="ln">44</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">longhorn_ns</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">45</span><span class="cl"><span class="w">      </span><span class="nt">register</span><span class="p">:</span><span class="w"> </span><span class="l">lh_nodes</span><span class="w">
-</span></span></span><span class="line"><span class="ln">46</span><span class="cl"><span class="w">      </span><span class="nt">until</span><span class="p">:</span><span class="w"> </span><span class="l">lh_nodes.resources | length &gt; 0</span><span class="w">
-</span></span></span><span class="line"><span class="ln">47</span><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">30</span><span class="w">
-</span></span></span><span class="line"><span class="ln">48</span><span class="cl"><span class="w">      </span><span class="nt">delay</span><span class="p">:</span><span class="w"> </span><span class="m">10</span><span class="w">
-</span></span></span><span class="line"><span class="ln">49</span><span class="cl"><span class="w">      </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">storage]</span><span class="w">
-</span></span></span><span class="line"><span class="ln">50</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">51</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Warte auf Longhorn System Pods</span><span class="w">
-</span></span></span><span class="line"><span class="ln">52</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_info</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">53</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">54</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Pod</span><span class="w">
-</span></span></span><span class="line"><span class="ln">55</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">longhorn_ns</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">56</span><span class="cl"><span class="w">        </span><span class="nt">field_selectors</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">57</span><span class="cl"><span class="w">          </span>- <span class="l">status.phase=Running</span><span class="w">
-</span></span></span><span class="line"><span class="ln">58</span><span class="cl"><span class="w">      </span><span class="nt">register</span><span class="p">:</span><span class="w"> </span><span class="l">lh_pods</span><span class="w">
-</span></span></span><span class="line"><span class="ln">59</span><span class="cl"><span class="w">      </span><span class="nt">until</span><span class="p">:</span><span class="w"> </span><span class="l">lh_pods.resources | length &gt;= 3</span><span class="w">
-</span></span></span><span class="line"><span class="ln">60</span><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">30</span><span class="w">
-</span></span></span><span class="line"><span class="ln">61</span><span class="cl"><span class="w">      </span><span class="nt">delay</span><span class="p">:</span><span class="w"> </span><span class="m">10</span><span class="w">
-</span></span></span><span class="line"><span class="ln">62</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">63</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">64</span><span class="cl"><span class="w">    </span><span class="c"># Phase 3: ArgoCD Reaktivierung</span><span class="w">
-</span></span></span><span class="line"><span class="ln">65</span><span class="cl"><span class="w">    </span><span class="c"># ---------------------------------------------------------</span><span class="w">
-</span></span></span><span class="line"><span class="ln">66</span><span class="cl"><span class="w">    </span><span class="c"># Durch das Hochskalieren erkennt ArgoCD den Drift (0 vs 1 im Git)</span><span class="w">
-</span></span></span><span class="line"><span class="ln">67</span><span class="cl"><span class="w">    </span><span class="c"># und stellt die Applikationen automatisch wieder her.</span><span class="w">
-</span></span></span><span class="line"><span class="ln">68</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">69</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Skaliere ArgoCD Application Controller auf 1</span><span class="w">
-</span></span></span><span class="line"><span class="ln">70</span><span class="cl"><span class="w">      </span><span class="nt">kubernetes.core.k8s_scale</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">71</span><span class="cl"><span class="w">        </span><span class="nt">kubeconfig</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">kubeconfig_path</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">72</span><span class="cl"><span class="w">        </span><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l">apps/v1</span><span class="w">
-</span></span></span><span class="line"><span class="ln">73</span><span class="cl"><span class="w">        </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">StatefulSet</span><span class="w">
-</span></span></span><span class="line"><span class="ln">74</span><span class="cl"><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">argocd-application-controller</span><span class="w">
-</span></span></span><span class="line"><span class="ln">75</span><span class="cl"><span class="w">        </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;</span><span class="cp">{{</span> <span class="nv">argocd_ns</span> <span class="cp">}}</span><span class="s2">&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="ln">76</span><span class="cl"><span class="w">        </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="w">
-</span></span></span><span class="line"><span class="ln">77</span><span class="cl"><span class="w">        </span><span class="nt">wait</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="ln">78</span><span class="cl"><span class="w">      </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">argocd]</span><span class="w">
-</span></span></span><span class="line"><span class="ln">79</span><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="ln">80</span><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">Warte auf ArgoCD Reconciliation</span><span class="w">
-</span></span></span><span class="line"><span class="ln">81</span><span class="cl"><span class="w">      </span><span class="nt">ansible.builtin.debug</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="ln">82</span><span class="cl"><span class="w">        </span><span class="nt">msg</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;ArgoCD Controller neugestartet. Auto-Sync wird nun initiiert.&#34;</span><span class="w">
-</span></span></span></code></pre></div>
-
-
-
-<h2 class="relative group"><strong>6. Deep Dive: Fehleranalyse und Edge Cases</strong>
-    <div id="6-deep-dive-fehleranalyse-und-edge-cases" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#6-deep-dive-fehleranalyse-und-edge-cases" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-
-<h3 class="relative group"><strong>Blockierende Finalizers auf PVCs</strong>
-    <div id="blockierende-finalizers-auf-pvcs" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#blockierende-finalizers-auf-pvcs" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Ein häufiges Problem beim Shutdown ist, dass Ressourcen im Status Terminating hängen bleiben. Ein Pod im Status Terminating kann immer noch einen Lock auf ein Longhorn-Volume halten. Das Ansible Playbook verlässt sich darauf, dass k8s_scale den Controller zwingt, die Pods zu entfernen. Reagiert das Kubelet auf einem Node nicht, bleibt das Pod-Objekt bestehen.</p>
-
-<h3 class="relative group"><strong>Die &ldquo;ArgoCD Fighting Back&rdquo; Race Condition</strong>
-    <div id="die-argocd-fighting-back-race-condition" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#die-argocd-fighting-back-race-condition" aria-label="Anker">#</a>
-    </span>
-    
-</h3>
-<p>Wird der argocd-application-controller nicht auf 0 skaliert <em>bevor</em> die Anwendungen heruntergefahren werden, entsteht eine Race Condition:</p>
-<ol>
-<li>Ansible skaliert deployment/my-app auf 0.</li>
-<li>ArgoCD erkennt Drift (Live: 0, Git: 1) und patched zurück auf 1.</li>
-<li>Longhorn versucht, das Volume neu zu attachen, während Ansible den Node herunterfährt.</li>
-<li><strong>Resultat:</strong> Volume-Korruption.</li>
-</ol>
-
-<h2 class="relative group"><strong>7. Ungeplanter Shutdown einzelner Nodes</strong>
-    <div id="7-ungeplanter-shutdown-einzelner-nodes" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#7-ungeplanter-shutdown-einzelner-nodes" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Die Playbooks oben decken das geplante Herunterfahren des ganzen Clusters ab.
-Häufiger fährt eine einzelne Node von außen herunter, etwa wenn ein
+</h1>
+<p>Den ganzen Standort fahren <code>playbooks/site_shutdown.yml</code> und
+<code>playbooks/site_startup.yml</code> aus <code>ansible-main</code> geordnet herunter und wieder an,
+siehe <a href="/posts/homelab/k3s-prod/ansible/readme/" ><code>README.md</code></a>.</p>
+<p>Oft fährt eine einzelne Node von außen herunter, etwa wenn ein
 Proxmox-Host nach unattended-upgrades neu startet und dabei seine Gäste
 stoppt. Bis zum 17.09.2026 beendete k3s dabei die Pods nicht: Longhorn und die
 Workloads liefen weiter, bis systemd sie hart abschoss, und die
@@ -2026,11 +1442,8 @@ dem gemounteten ext4 (<code>Couldn't clean up the journal</code>). Seitdem hält
 DaemonSet <code>longhorn-unmount-guard</code> aus <code>apps/longhorn/unmount-guard.yaml</code>
 Stufe 1 offen, bis kein Longhorn-Dateisystem mehr gemountet ist, höchstens
 230 Sekunden.</p>
-<p>Das Playbook <code>shutdown_cluster.yaml</code> stoppt k3s, bevor das Betriebssystem
-herunterfährt. Die Staffelung greift dort nicht, stört aber auch nicht, weil
-die Workloads zu diesem Zeitpunkt schon auf 0 skaliert sind.</p>
 
-<h3 class="relative group"><strong>Liegengebliebene Pods nach dem Neustart</strong>
+<h2 class="relative group">Liegengebliebene Pods nach dem Neustart
     <div id="liegengebliebene-pods-nach-dem-neustart" class="anchor"></div>
     
     <span
@@ -2038,7 +1451,7 @@ die Workloads zu diesem Zeitpunkt schon auf 0 skaliert sind.</p>
         <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#liegengebliebene-pods-nach-dem-neustart" aria-label="Anker">#</a>
     </span>
     
-</h3>
+</h2>
 <p>Pods, die während des Herunterfahrens noch auf der Node angelegt werden, lehnt
 der kubelet mit <code>NodeShutdown</code> ab. Sie bleiben als <code>Failed</code>, <code>Error</code> oder
 <code>ContainerStatusUnknown</code> stehen. Bei Deployments ist das nur Kosmetik, der
@@ -2054,24 +1467,6 @@ immer <code>multus</code>, <code>whereabouts</code> und <code>node-exporter</cod
 sofort einen neuen Pod an:</p>
 <div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">kubectl delete pod -n &lt;namespace&gt; &lt;pod&gt;</span></span></code></pre></div></div>
 
-<h2 class="relative group"><strong>8. Fazit</strong>
-    <div id="8-fazit" class="anchor"></div>
-    
-    <span
-        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
-        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#8-fazit" aria-label="Anker">#</a>
-    </span>
-    
-</h2>
-<p>Das sichere Herunterfahren eines k3s-Clusters mit persistentem Speicher ist fundamental eine Übung im <strong>Abhängigkeitsmanagement</strong>. Die Hierarchie lautet:</p>
-<ol>
-<li><strong>GitOps Layer (ArgoCD):</strong> Muss zuerst verstummen.</li>
-<li><strong>Application Layer:</strong> Muss terminiert werden (Volume Release).</li>
-<li><strong>Storage Layer (Longhorn):</strong> Muss Detachment bestätigen.</li>
-<li><strong>Infrastruktur Layer (k3s/OS):</strong> Darf erst am Ende ausgeschaltet werden.</li>
-</ol>
-<p>Durch die Kapselung dieser Logik in Ansible Playbooks wird das Risiko von &ldquo;Split-Brain&rdquo;-Szenarien in der Storage-Engine signifikant reduziert.</p>
-
           
           
           
@@ -2081,7 +1476,7 @@ sofort einen neuen Pod an:</p>
                 class="email-link m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
                 href="#"
                 data-email="ZmFicmljZUB6eXJpYS5kZQ=="
-                data-subject="Antwort auf Operational Lifecycle Management: Orchestrierter Shutdown für Kubernetes">
+                data-subject="Antwort auf ">
                 Per E-Mail antworten
               </a>
               <noscript>
@@ -2303,19 +1698,32 @@ sofort einen neuen Pod an:</p>
           
             <a
               class="flex text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
-              href="/posts/homelab/k3s-prod/apps/pxe/readme/">
+              href="/posts/homelab/k3s-prod/apps/openobserve/readme/">
               <span class="leading-6">
-                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;PXE-Boot-Menü
+                <span class="inline-block rtl:rotate-180">&larr;</span>&ensp;OpenObserve
               </span>
             </a>
             
               <span class="ms-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                <time datetime="2026-12-29T05:11:40&#43;01:00">29 Dezember 2026</time>
+                <time datetime="2026-12-29T14:46:13&#43;01:00">29 Dezember 2026</time>
               </span>
             
           
         </span>
         <span class="flex flex-col items-end">
+          
+            <a
+              class="flex text-right text-neutral-700 hover:text-primary-600 dark:text-neutral dark:hover:text-primary-400"
+              href="/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/">
+              <span class="leading-6">
+                Ansible Semaphore&ensp;<span class="inline-block rtl:rotate-180">&rarr;</span>
+              </span>
+            </a>
+            
+              <span class="me-6 mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <time datetime="2026-12-29T23:18:01&#43;01:00">29 Dezember 2026</time>
+              </span>
+            
           
         </span>
       </div>

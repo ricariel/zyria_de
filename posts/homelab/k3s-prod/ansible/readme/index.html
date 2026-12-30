@@ -100,12 +100,12 @@
   <meta property="og:url" content="https://zyria.de/posts/homelab/k3s-prod/ansible/readme/">
 	<meta property="og:site_name" content="Zyria">
 	<meta property="og:title" content="Ansible Konfiguration für k3s-prod">
-	<meta property="og:description" content="Playbooks zum Aufsetzen, Herunterfahren und Wiederanfahren des k3s-Clusters">
+	<meta property="og:description" content="Inventar des k3s-Clusters und die Wege, ihn auszurollen, abzuschalten und wieder anzufahren">
 	<meta property="og:locale" content="de_de">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2025-08-13T17:04:53+02:00">
-		<meta property="article:modified_time" content="2026-12-13T11:11:32+01:00">
+		<meta property="article:modified_time" content="2026-12-30T00:00:24+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Ansible">
 		<meta property="article:tag" content="Automatisierung">
@@ -113,7 +113,7 @@
   
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Ansible Konfiguration für k3s-prod">
-	<meta name="twitter:description" content="Playbooks zum Aufsetzen, Herunterfahren und Wiederanfahren des k3s-Clusters">
+	<meta name="twitter:description" content="Inventar des k3s-Clusters und die Wege, ihn auszurollen, abzuschalten und wieder anzufahren">
 
   
   
@@ -298,7 +298,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "articleSection": "Beiträge",
     "name": "Ansible Konfiguration für k3s-prod",
     "headline": "Ansible Konfiguration für k3s-prod",
-    "description": "Playbooks zum Aufsetzen, Herunterfahren und Wiederanfahren des k3s-Clusters",
+    "description": "Inventar des k3s-Clusters und die Wege, ihn auszurollen, abzuschalten und wieder anzufahren",
     "inLanguage": "de-de",
     "url" : "https://zyria.de/posts/homelab/k3s-prod/ansible/readme/",
     "author" : {
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2025-08-13T17:04:53\u002b02:00",
     "datePublished": "2025-08-13T17:04:53\u002b02:00",
     
-    "dateModified": "2026-12-13T11:11:32\u002b01:00",
+    "dateModified": "2026-12-30T00:00:24\u002b01:00",
     
     "keywords": ["kubernetes","ansible","automatisierung"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/ansible/readme/",
-    "wordCount": "1724"
+    "wordCount": "1744"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2025-08-13T17:04:53&#43;02:00">13 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-13T11:11:32&#43;01:00">Aktualisiert: 13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1724 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2025-08-13T17:04:53&#43;02:00">13 August 2025</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-30T00:00:24&#43;01:00">Aktualisiert: 30 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>1744 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1332,9 +1332,10 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Ansible ist hier für die Ebene <strong>unterhalb</strong> von Kubernetes zuständig: k3s auf
-den Knoten installieren, die Basis-Manifeste anwenden, den Cluster geordnet
-herunter- und wieder hochfahren. Alles, was danach im Cluster läuft, kommt
-über ArgoCD aus dem Verzeichnis <code>apps/</code>.</p>
+den Knoten installieren, den Cluster geordnet herunter- und wieder
+hochfahren. In diesem Verzeichnis liegt nur das Inventar samt Dokumentation,
+die Playbooks kommen aus der Collection und aus <code>ansible-main</code>. Alles, was
+danach im Cluster läuft, kommt über ArgoCD aus dem Verzeichnis <code>apps/</code>.</p>
 
 <h3 class="relative group">Herkunft und Anpassung
     <div id="herkunft-und-anpassung" class="anchor"></div>
@@ -1347,8 +1348,9 @@ herunter- und wieder hochfahren. Alles, was danach im Cluster läuft, kommt
 </h3>
 <p>Die Grundlage ist die Collection
 <a href="https://github.com/k3s-io/k3s-ansible"  target="_blank" rel="noreferrer">k3s-io/k3s-ansible</a>, eingebunden über
-<code>requirements.yml</code> im Wurzelverzeichnis. Die Playbooks hier rufen deren
-<code>k3s.orchestration.site</code> auf und ergänzen, was darüber hinaus gebraucht wird.</p>
+<code>requirements.yml</code> im Wurzelverzeichnis. Ihr Playbook
+<code>k3s.orchestration.site</code> wird direkt mit <code>inventory.yaml</code> aufgerufen; ein
+eigenes Deploy-Playbook gibt es nicht.</p>
 
 <h3 class="relative group">Verzeichnisstruktur
     <div id="verzeichnisstruktur" class="anchor"></div>
@@ -1372,28 +1374,12 @@ herunter- und wieder hochfahren. Alles, was danach im Cluster läuft, kommt
 					<td>Knoten des Clusters, getrennt nach <code>server</code> und <code>agent</code>, samt k3s-Version und Cluster-Token</td>
 			</tr>
 			<tr>
-					<td><code>deploy.yaml</code></td>
-					<td>Installiert k3s und wendet anschließend <code>apps/k3s</code> per Kustomize an</td>
-			</tr>
-			<tr>
-					<td><code>backup_encryption_key.yaml</code></td>
-					<td>Hält den Schlüssel der Secrets-Verschlüsselung als Vault-Datei <code>secrets-encryption-key.vault</code> im Repository aktuell</td>
-			</tr>
-			<tr>
-					<td><code>create_user.yaml</code></td>
-					<td>Erzeugt einen Kubernetes-Benutzer samt eigener <code>kubeconfig</code></td>
-			</tr>
-			<tr>
-					<td><code>shutdown_cluster.yaml</code></td>
-					<td>Fährt den Cluster geordnet herunter</td>
-			</tr>
-			<tr>
-					<td><code>startup_cluster.yaml</code></td>
-					<td>Fährt ihn wieder an</td>
+					<td><code>secrets-encryption-key.vault</code></td>
+					<td>Schlüssel der Secrets-Verschlüsselung, mit Ansible Vault verschlüsselt</td>
 			</tr>
 			<tr>
 					<td><code>shutdown-startup.md</code></td>
-					<td>Warum die Reihenfolge wichtig ist, ausführlich</td>
+					<td>Was beim Herunterfahren einer einzelnen Node geschieht und was danach zu prüfen ist</td>
 			</tr>
 	</tbody>
 </table>
@@ -1402,7 +1388,7 @@ k3s-Kanal <code>stable</code> (eigene Datenquelle in <code>renovate.json5</code>
 hebt der system-upgrade-controller (<code>apps/system-upgrade-controller</code>) aus
 demselben Kanal, ohne Freigabe und meist vor dem Renovate-PR. Er tauscht nur
 das Binary; <code>config.yaml</code> und damit alles aus <code>server_config_yaml</code> und
-<code>agent_config_yaml</code> rollt allein <code>deploy.yaml</code> aus. Die Collection installiert
+<code>agent_config_yaml</code> rollt allein ein Lauf der Collection aus. Sie installiert
 k3s nur, wenn die Version auf der Node älter ist als <code>k3s_version</code>, und stuft
 nie zurück. Der Wert wirkt deshalb vor allem bei neu aufgesetzten Nodes und
 hält sie auf dem Stand der übrigen. Weil die Datenquelle keinen
@@ -1429,17 +1415,19 @@ entfällt, der Kanal <code>stable</code> übernimmt diese Rolle.</p>
     </span>
     
 </h4>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/deploy.yaml</span></span></code></pre></div></div>
-<p><code>deploy.yaml</code> macht zwei Dinge nacheinander: Es importiert das Playbook der
-Collection, das k3s auf allen Knoten des Inventars installiert und verbindet,
-und wendet danach <code>apps/k3s</code> an, die virtuelle IP des API-Servers. Die
-Standard-StorageClass kommt nicht mehr von hier, sondern von Longhorn; das
-k3s-Addon <code>local-storage</code> ist abgeschaltet, siehe <code>apps/k3s/README.md</code>.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook k3s.orchestration.site -i ansible/inventory.yaml --limit &lt;node&gt;</span></span></code></pre></div></div>
+<p>Das Playbook der Collection installiert k3s auf den Knoten des Inventars und
+verbindet sie. Ohne <code>--limit</code> laufen die Server mit Änderung gleichzeitig neu
+an. Die virtuelle IP des API-Servers aus <code>apps/k3s</code> rollt Argo CD aus. Die
+Standard-StorageClass kommt von Longhorn; das k3s-Addon <code>local-storage</code> ist
+abgeschaltet, siehe <code>apps/k3s/README.md</code>.</p>
+<p>Ob das Inventar zum Stand auf den Servern passt, zeigt vorher
+<code>playbooks/k3s_precheck.yml</code> aus <code>ansible-main</code>, nur lesend. Es scheitert,
+wenn das Token nicht passt, und nennt jeden Schlüssel der <code>config.yaml</code>, der
+sich ändern würde:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook -i &lt;dieses Repository&gt;/ansible/inventory.yaml playbooks/k3s_precheck.yml</span></span></code></pre></div></div>
 <p>Das Cluster-Token in <code>inventory.yaml</code> ist mit Ansible Vault verschlüsselt. Ohne
 das Vault-Passwort läuft kein Playbook.</p>
-<p>Nur k3s installieren, ohne den anschließenden Kustomize-Schritt — dafür lässt
-sich das Playbook der Collection auch direkt aufrufen:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook k3s.orchestration.site -i ansible/inventory.yaml -u root</span></span></code></pre></div></div>
 
 <h4 class="relative group">Kubelet-Konfiguration
     <div id="kubelet-konfiguration" class="anchor"></div>
@@ -1473,19 +1461,20 @@ Repository schreibt, sondern Playbooks aus <code>ansible-main</code>:</p>
 			</tr>
 	</tbody>
 </table>
-<p>Beide Playbooks müssen vor <code>deploy.yaml</code> gelaufen sein, sonst startet kubelet
-nicht. Die Werte der Image-Garbage-Collection stehen im Inventar von
-<code>ansible-main</code> (<code>k3s_image_gc_high_threshold</code>, <code>k3s_image_gc_low_threshold</code>,
-<code>k3s_image_maximum_gc_age</code>), ohne sie gelten die kubelet-Standards.</p>
+<p>Beide Playbooks müssen vor <code>k3s.orchestration.site</code> gelaufen sein, sonst
+startet kubelet nicht. Die Werte der Image-Garbage-Collection stehen im
+Inventar von <code>ansible-main</code> (<code>k3s_image_gc_high_threshold</code>,
+<code>k3s_image_gc_low_threshold</code>, <code>k3s_image_maximum_gc_age</code>), ohne sie gelten die
+kubelet-Standards.</p>
 <p>kubelet liest die Dateien nur beim Start. Die Collection startet k3s
-beziehungsweise k3s-agent bei jedem Lauf von <code>deploy.yaml</code> auf jeder Node des
-Laufs neu, auch ohne Änderung an der <code>config.yaml</code>. Eine Änderung an diesen
-Dateien greift deshalb mit dem nächsten Lauf; ohne Lauf genügt es, k3s
-beziehungsweise k3s-agent auf jeder Node nacheinander neu zu starten. Die
+beziehungsweise k3s-agent nur neu, wenn sich Binary, Unit, Umgebungsdatei,
+<code>config.yaml</code> oder <code>registries.yaml</code> seit ihrem letzten Neustart geändert
+haben (Fingerabdruck in <code>/etc/rancher/k3s/k3s-ansible-restart.state</code>). Die
+beiden Dateien gehören nicht dazu: Nach einer Änderung an ihnen k3s
+beziehungsweise k3s-agent auf jeder Node nacheinander neu starten. Die
 Container laufen dabei weiter.</p>
-<p>Weil jeder Lauf neu startet, <code>deploy.yaml</code> immer mit <code>--limit</code> auf eine Node
-ausführen und vor der nächsten prüfen, dass etcd einen Leader hat und die Node
-<code>Ready</code> meldet. Ohne <code>--limit</code> laufen die Server parallel neu an.</p>
+<p>Einen Lauf immer mit <code>--limit</code> auf eine Node begrenzen und vor der nächsten
+prüfen, dass etcd einen Leader hat und die Node <code>Ready</code> meldet.</p>
 
 <h4 class="relative group">Pause-Image
     <div id="pause-image" class="anchor"></div>
@@ -1515,7 +1504,7 @@ behoben. Sobald eine k3s-Version mit dem Fix ausgerollt ist, kann
 <code>pause-image</code> wieder entfallen; bis dahin hält Renovate die Version aktuell.
 Das Upgrade durch den system-upgrade-controller lässt die Zeile in der
 <code>config.yaml</code> stehen. Entfernt ist sie erst, wenn sie aus dem Inventar
-gestrichen und per <code>deploy.yaml</code> Node für Node ausgerollt ist.</p>
+gestrichen und Node für Node ausgerollt ist.</p>
 
 <h4 class="relative group">Registries
     <div id="registries" class="anchor"></div>
@@ -1604,15 +1593,14 @@ nicht. Wozu sie dient und wie sich Personen anmelden, steht in
 ein; ein Lauf von <code>playbooks/k3s.yml</code> genügt. Nur der Schalter selbst und der
 Abschnitt <code>anonymous</code> brauchen einen Neustart von k3s.</p>
 <p>Die Collection schreibt <code>config.yaml</code> im Check-Modus nicht, <code>--check --diff</code>
-zeigt dort also nichts. Außerdem startet sie bei jedem Lauf jeden Server neu,
-auch ohne Änderung, und die übrigen Server laufen weiter, wenn einer
-scheitert. Einen geänderten Schalter deshalb Server für Server ausrollen und
-nach jedem Schritt prüfen, dass der Node <code>Ready</code> ist und <code>etcd</code> gesund:</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/deploy.yaml --limit control0.zyria.de
-</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/deploy.yaml --limit control2.zyria.de
-</span></span><span class="line"><span class="ln">3</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/deploy.yaml --limit control3.zyria.de</span></span></code></pre></div></div>
-<p><code>--limit</code> lässt die Agents und den abschließenden Kustomize-Schritt aus;
-<code>apps/k3s</code> rollt Argo CD aus.</p>
+zeigt dort also nichts; den Unterschied zeigt <code>playbooks/k3s_precheck.yml</code>.
+Scheitert ein Server, laufen die übrigen weiter. Einen geänderten Schalter
+deshalb Server für Server ausrollen und nach jedem Schritt prüfen, dass der
+Node <code>Ready</code> ist und <code>etcd</code> gesund:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook k3s.orchestration.site -i ansible/inventory.yaml --limit control0.zyria.de
+</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook k3s.orchestration.site -i ansible/inventory.yaml --limit control2.zyria.de
+</span></span><span class="line"><span class="ln">3</span><span class="cl">ansible-playbook k3s.orchestration.site -i ansible/inventory.yaml --limit control3.zyria.de</span></span></code></pre></div></div>
+<p><code>--limit</code> auf einen Server lässt die Agents aus.</p>
 
 <h4 class="relative group">Verschlüsselung der Secrets
     <div id="verschlüsselung-der-secrets" class="anchor"></div>
@@ -1649,13 +1637,14 @@ sind Snapshot und Secrets unbrauchbar. Umgekehrt genügen Snapshot und Token,
 um alle Secrets zu lesen.</p>
 <p>Eine dritte Kopie, unabhängig von Proxmox-Sicherung und Snapshots, liegt als
 <code>secrets-encryption-key.vault</code> neben <code>inventory.yaml</code>, verschlüsselt mit
-demselben Vault wie das Token. <code>backup_encryption_key.yaml</code> liest den
-Schlüssel vom ersten Server und schreibt die Datei nur, wenn er sich geändert
-hat; der Schlüssel erscheint dabei nicht in der Ausgabe. Nach jedem
-<code>rotate-keys</code> laufen lassen und die Datei committen. Mit <code>--check</code> prüft das
-Playbook nur und scheitert, wenn die Kopie fehlt oder veraltet ist.</p>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook ansible/backup_encryption_key.yaml
-</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook ansible/backup_encryption_key.yaml --check</span></span></code></pre></div></div>
+demselben Vault wie das Token. <code>playbooks/k3s_encryption_key.yml</code> aus
+<code>ansible-main</code> liest den Schlüssel vom ersten Server und schreibt die Datei
+nur, wenn er sich geändert hat; der Schlüssel erscheint dabei nicht in der
+Ausgabe. Nach jedem <code>rotate-keys</code> laufen lassen und die Datei committen. Mit
+<code>--check</code> prüft das Playbook nur und scheitert, wenn die Kopie fehlt oder
+veraltet ist.</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook -i &lt;dieses Repository&gt;/ansible/inventory.yaml playbooks/k3s_encryption_key.yml
+</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook -i &lt;dieses Repository&gt;/ansible/inventory.yaml playbooks/k3s_encryption_key.yml --check</span></span></code></pre></div></div>
 <p>Gebraucht wird die Kopie nur, wenn ein Snapshot sich nicht mit dem Token
 entschlüsseln lässt; dann gehört sie vor dem Start von k3s mit Rechten 600
 nach <code>/var/lib/rancher/k3s/server/cred/encryption-config.json</code>. Dieser Weg ist
@@ -1670,9 +1659,13 @@ nicht erprobt.</p>
     </span>
     
 </h4>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook ansible/create_user.yaml</span></span></code></pre></div></div>
-<p>Fragt Benutzer- und Gruppenname interaktiv ab und legt die fertige <code>kubeconfig</code>
-unter <code>user_configs/&lt;name&gt;/config</code> ab.</p>
+<p>Einen Benutzer mit Client-Zertifikat und <code>cluster-admin</code>, als Notzugang ohne
+Authentik, legt <code>playbooks/kube_user.yml</code> aus <code>ansible-main</code> an. Der Aufruf
+läuft dort, mit der Kubeconfig dieses Clusters:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nv">KUBECONFIG</span><span class="o">=</span>&lt;Kubeconfig&gt; ansible-playbook -i localhost, playbooks/kube_user.yml</span></span></code></pre></div></div>
+<p>Es fragt Benutzer- und Gruppenname ab und legt Schlüssel, Zertifikat und
+<code>kubeconfig</code> unter <code>~/.kube/users/&lt;API-Server&gt;/&lt;name&gt;/</code> ab, außerhalb jedes
+Repositorys.</p>
 
 <h4 class="relative group">Herunterfahren und Wiederanfahren
     <div id="herunterfahren-und-wiederanfahren" class="anchor"></div>
@@ -1683,15 +1676,16 @@ unter <code>user_configs/&lt;name&gt;/config</code> ab.</p>
     </span>
     
 </h4>
-<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/shutdown_cluster.yaml
-</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook -i ansible/inventory.yaml ansible/startup_cluster.yaml</span></span></code></pre></div></div>
-<p>Die Reihenfolge ist nicht beliebig. Longhorn repliziert Volumes synchron über
-mehrere Knoten; werden die Knoten einfach abgeschaltet, können Volumes
-inkonsistent zurückbleiben. Zugleich muss ArgoCD ausgesetzt werden, damit es
-während der Wartung nicht selbständig alles wieder hochzieht.</p>
-<p>Beides erledigen die Playbooks — die Begründung im Einzelnen steht in
-<a href="/posts/homelab/k3s-prod/ansible/shutdown-startup/" ><code>shutdown-startup.md</code></a>. Diesen Text vor dem ersten Einsatz
-lesen.</p>
+<p>Den ganzen Standort, also Cluster, übrige VMs und Proxmox-Hosts, fahren zwei
+Playbooks aus <code>ansible-main</code> herunter und wieder an:</p>
+<div class="highlight-wrapper"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">ansible-playbook playbooks/site_shutdown.yml --check
+</span></span><span class="line"><span class="ln">2</span><span class="cl">ansible-playbook playbooks/site_shutdown.yml -e <span class="nv">site_shutdown_confirmed</span><span class="o">=</span><span class="nb">true</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">ansible-playbook playbooks/site_startup.yml</span></span></code></pre></div></div>
+<p><code>--check</code> prüft alles und zeigt den Plan, ohne etwas zu ändern. Die Hosts
+schaltet danach jemand von Hand wieder ein. Ablauf und Variablen stehen im Kopf
+der beiden Playbooks. Nur das Cluster abzuschalten ist nicht vorgesehen.</p>
+<p>Was beim Herunterfahren einer einzelnen Node geschieht, steht in
+<a href="/posts/homelab/k3s-prod/ansible/shutdown-startup/" ><code>shutdown-startup.md</code></a>.</p>
 
 <h3 class="relative group">Abhängigkeiten
     <div id="abhängigkeiten" class="anchor"></div>
@@ -1709,7 +1703,7 @@ Controller</li>
 <li>Root-Zugang per SSH auf alle Knoten des Inventars. Den Schlüssel sinnvoll
 über einen <code>ssh-agent</code> bereitstellen, statt ihn je Aufruf anzugeben</li>
 <li>Das Ansible-Vault-Passwort</li>
-<li><code>kubectl</code> und <code>helm</code> auf dem Controller, für den Kustomize-Schritt</li>
+<li><code>kubectl</code> auf dem Controller, für <code>playbooks/kube_user.yml</code></li>
 </ul>
 
 <h3 class="relative group">Weiterführende Dokumentation

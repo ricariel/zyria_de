@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-07T20:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-28T20:49:29+01:00">
+		<meta property="article:modified_time" content="2026-12-29T06:12:30+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Openbao">
 		<meta property="article:tag" content="Secrets">
@@ -311,12 +311,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-07T20:00:00\u002b01:00",
     "datePublished": "2026-12-07T20:00:00\u002b01:00",
     
-    "dateModified": "2026-12-28T20:49:29\u002b01:00",
+    "dateModified": "2026-12-29T06:12:30\u002b01:00",
     
     "keywords": ["kubernetes","openbao","secrets"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/openbao/readme/",
-    "wordCount": "3424"
+    "wordCount": "3548"
   }]
   </script>
 
@@ -963,7 +963,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-28T20:49:29&#43;01:00">Aktualisiert: 28 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3424 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-07T20:00:00&#43;01:00">7 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-29T06:12:30&#43;01:00">Aktualisiert: 29 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>3548 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1572,6 +1572,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     
 </h3>
 <p>Gilt, wenn ein Mitglied sein Volume verliert, etwa beim Neuaufsetzen eines Nodes, und die beiden anderen laufen. Das leere Mitglied tritt mit derselben node_id von selbst wieder bei, entsperrt sich selbst und holt den Stand vom Leader. Das gilt auch für <code>openbao-0</code> und für einen bisherigen Leader.</p>
+<p>Es gilt auch, wenn der Node ganz wegfällt: Das Volume ist an seinen Node gebunden (<code>strict-local</code>), deshalb bleibt der Pod <code>Pending</code>, bis Schritt 3 PVC und Volume löscht. Danach entsteht er auf einem anderen Node und tritt dort ohne <code>remove-peer</code> bei. Das Mitglied fehlt schon ab dem Leeren des Nodes, und so lange verträgt OpenBao keinen weiteren Ausfall. Der neue Node darf kein anderes Mitglied tragen und braucht Platz in Longhorn; ist er über <code>storage-over-provisioning-percentage</code> verplant, bleibt der Pod in <code>ContainerCreating</code>, und das Volume meldet <code>disks are unavailable</code>. Das Mitglied bleibt danach auf dem neuen Node, vor dem nächsten Umbau also prüfen, wo die drei liegen.</p>
 <ol>
 <li>
 <p>Snapshot ziehen (Abschnitt Snapshots) und prüfen, dass alle drei Mitglieder gesund sind: Die Metrik <code>vault_autopilot_failure_tolerance</code> des Leaders steht auf 1, und <code>bao status</code> zeigt in jedem Pod denselben Raft-Index.</p>
@@ -1602,7 +1603,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
 </span></span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="s1">  | (.spec.volumes[] | select(.name == &#34;data&#34;).persistentVolumeClaim.claimName) = &#34;data-openbao-1&#34;
 </span></span></span><span class="line"><span class="ln">8</span><span class="cl"><span class="s1">&#39;</span> <span class="p">|</span> kubectl create -f -</span></span></code></pre></div></div>
 <p>Danach bildet sich das Quorum, und <code>openbao-0</code> tritt bei. Ist auch das zweite Volume verloren, gilt der folgende Notfall.</p>
-<p>Geprüft am 28.12.2026 mit OpenBao 2.7.4 und Chart 0.30.9 in einem Wegwerf-Namespace mit drei Mitgliedern; Messwerte in <a href="https://git.zyria.de/pyrox/ansible-main/issues/484"  target="_blank" rel="noreferrer">pyrox/ansible-main#484</a>.</p>
+<p>Geprüft am 28.12.2026 mit OpenBao 2.7.4 und Chart 0.30.9 in einem Wegwerf-Namespace mit drei Mitgliedern, am 29.12.2026 auch der Wechsel auf einen anderen Node nach mehreren Minuten <code>Pending</code> (für einen Standby und <code>openbao-0</code>); Messwerte in <a href="https://git.zyria.de/pyrox/ansible-main/issues/484"  target="_blank" rel="noreferrer">pyrox/ansible-main#484</a>.</p>
 
 <h3 class="relative group">Notfall: Raft verloren oder ohne Quorum
     <div id="notfall-raft-verloren-oder-ohne-quorum" class="anchor"></div>

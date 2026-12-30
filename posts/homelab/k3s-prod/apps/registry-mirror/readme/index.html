@@ -105,7 +105,7 @@
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-12-13T12:00:00+01:00">
-		<meta property="article:modified_time" content="2026-12-22T01:57:03+01:00">
+		<meta property="article:modified_time" content="2026-12-29T07:11:08+01:00">
 		<meta property="article:tag" content="Kubernetes">
 		<meta property="article:tag" content="Registry">
 		<meta property="article:tag" content="Cache">
@@ -312,12 +312,12 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
     "dateCreated": "2026-12-13T12:00:00\u002b01:00",
     "datePublished": "2026-12-13T12:00:00\u002b01:00",
     
-    "dateModified": "2026-12-22T01:57:03\u002b01:00",
+    "dateModified": "2026-12-29T07:11:08\u002b01:00",
     
     "keywords": ["kubernetes","registry","cache","ci"],
     
     "mainEntityOfPage": "https://zyria.de/posts/homelab/k3s-prod/apps/registry-mirror/readme/",
-    "wordCount": "924"
+    "wordCount": "932"
   }]
   </script>
 
@@ -964,7 +964,7 @@ href="/site.webmanifest.min.e231d7c2a5ac29753d1781895bdd4b9a0e5900e75bcee133bb47
   <div class="flex flex-row flex-wrap items-center">
     
     
-      <time datetime="2026-12-13T12:00:00&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-22T01:57:03&#43;01:00">Aktualisiert: 22 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>924 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
+      <time datetime="2026-12-13T12:00:00&#43;01:00">13 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><time datetime="2026-12-29T07:11:08&#43;01:00">Aktualisiert: 29 Dezember 2026</time><span class="px-2 text-primary-500">&middot;</span><span>932 Wörter</span><span class="px-2 text-primary-500">&middot;</span>
 
 
   
@@ -1478,7 +1478,7 @@ hinter ihnen, damit der Cache eine Kopie hält statt zwei.</p>
 <li><strong>Tags bleiben aktuell</strong>: <code>manifestCheckInterval</code> steht auf dem Standard 0. Jeder Abruf per Tag fragt das Upstream per HEAD nach dem aktuellen Digest und lädt nur bei Abweichung neu. Bei Docker Hub zählt HEAD nicht gegen das Pull-Limit. Antwortet das Upstream nicht innerhalb von <code>manifestCheckTimeout</code> (10s), liefert Zot den gespeicherten Stand; lokal geprüft mit einem Container ohne Netz.</li>
 <li><strong>Digests bleiben gleich</strong>: <code>http.compat: docker2s2</code> lässt Docker-v2-Manifeste unverändert. Ohne die Einstellung antwortet Zot für sie mit 503 (etwa <code>rancher/mirrored-pause</code>), und die im Repository gepinnten Digests passten nicht. Lokal geprüft: Index-Digest über Zot gleich dem Upstream, auch der Abruf per Digest geht.</li>
 <li><strong>Platz</strong>: Retention behält Tags und ungetaggte Manifeste, die in den letzten 30 Tagen über Zot abgerufen wurden (<code>pulledWithin: 720h</code>); der Rest geht nach 24 Stunden Wartezeit mit der täglichen Garbage Collection. Ungetaggte Manifeste zählen mit, weil Nodes Images mit <code>tag@sha256:...</code> per Digest ziehen. Ein entferntes Image holt Zot beim nächsten Abruf neu.</li>
-<li><strong>Volume</strong>: PVC <code>zot-data</code> (50Gi, <code>storage.yaml</code>) Longhorn mit einem Replikat und in der Gruppe <code>no-backup</code> (<code>apps/longhorn/README.md</code>, Abschnitt Replikazahl je Volume). Ein Cache braucht weder Snapshots noch Backups. Die Replikazahl ist nach jedem Neuanlegen des PVC von Hand wieder auf 1 zu setzen. Das Chart legt das PVC nicht selbst an (<code>pvc.create: false</code>), weil <code>volumeClaimTemplates</code> die Longhorn-Labels nicht tragen.</li>
+<li><strong>Volume</strong>: PVC <code>zot-data</code> (50Gi, <code>storage.yaml</code>) Longhorn mit einem Replikat und in der Gruppe <code>no-backup</code> (<code>apps/longhorn/README.md</code>, Abschnitt Replikazahl je Volume). Ein Cache braucht weder Snapshots noch Backups; die Gruppe <code>trim</code> gibt gelöschte Blöcke wöchentlich frei. Die Replikazahl ist nach jedem Neuanlegen des PVC von Hand wieder auf 1 zu setzen. Das Chart legt das PVC nicht selbst an (<code>pvc.create: false</code>), weil <code>volumeClaimTemplates</code> die Longhorn-Labels nicht tragen.</li>
 <li><strong>Feste ClusterIP</strong>: am Cluster als frei geprüft (Begründung in <code>values.yaml</code>). Ein Server-Dry-Run beweist das nicht, nur die Service-Liste.</li>
 <li><strong>Keine NetworkPolicy</strong>: Der Dienst ist nur als ClusterIP erreichbar und liefert nur öffentliche Images aus.</li>
 </ul>
