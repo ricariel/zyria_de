@@ -39,6 +39,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/unbound/readme/</loc>
+    <lastmod>2026-12-31T10:52:17+01:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/ansible-semaphore/readme/</loc>
     <lastmod>2026-12-29T23:18:01+01:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -173,12 +179,6 @@
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/music-assistant/readme/</loc>
     <lastmod>2026-12-15T00:16:48+01:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://zyria.de/posts/homelab/k3s-prod/apps/unbound/readme/</loc>
-    <lastmod>2026-12-13T12:38:02+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -478,7 +478,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/nextcloud/readme/</loc>
-    <lastmod>2026-12-21T13:50:04+01:00</lastmod>
+    <lastmod>2026-12-31T10:52:17+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -532,7 +532,7 @@
   </url>
   <url>
     <loc>https://zyria.de/posts/homelab/k3s-prod/apps/prometheus/readme/</loc>
-    <lastmod>2026-12-29T15:14:43+01:00</lastmod>
+    <lastmod>2026-12-31T10:52:22+01:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
